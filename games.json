@@ -26,7 +26,15 @@
     "mp4s": "/games/alphapotato/highlight-v4s.mp4",
     "webms": "/games/alphapotato/highlight-v4s.webm"
    },
-   "badge": "開發中"
+   "badge": "開發中",
+   "badge_en": "In development",
+   "lang_note_en": "Game text: Traditional Chinese",
+   "notes_en": [
+    "Create an account with Google: sign in on a new phone or browser and keep playing",
+    "Get 10 keys for creating an account with Google (one time only)",
+    "Deleting your account now requires typing 刪除 (delete) to confirm, to prevent mistakes",
+    "Save codes moved into 帳號管理 (Account management); old save codes still work"
+   ]
   }
  ]
 }

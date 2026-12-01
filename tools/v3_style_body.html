@@ -59,36 +59,25 @@ svg{display:block}
 .tree.back.r{--wdl:-.55s}
 .tree .sw{animation:10s step-end var(--wdl) infinite}
 @@WINDCSS@@
-/* 陣風：一陣葉子從左邊被吹進來、翻滾著橫越畫面，時間對上樹被吹彎的那一下 */
-.gusts{position:absolute;inset:0;pointer-events:none}
-.gusts i{position:absolute;left:0;top:var(--y);width:calc(var(--tp)*2px);height:calc(var(--tp)*1px);background:var(--c);opacity:0;
-  animation:gustleaf 10s var(--gd) infinite steps(8),tumble var(--tb) infinite steps(1)}
-@keyframes gustleaf{0%{transform:translate(-10vw,0);opacity:0}1%{opacity:1}
-  5%{transform:translate(22vw,calc(var(--tp)*var(--a1)*1px))}
-  10%{transform:translate(55vw,calc(var(--tp)*var(--a2)*1px))}
-  15%{transform:translate(88vw,calc(var(--tp)*var(--a3)*1px))}
-  16%{opacity:1}19%,100%{transform:translate(112vw,calc(var(--tp)*var(--a4)*1px));opacity:0}}
-.petals{position:absolute;inset:0;pointer-events:none}
-.petals i{position:absolute;top:-8px;left:var(--x);width:calc(var(--tp)*2px);height:calc(var(--tp)*1px);background:var(--c,#6fbf5a);
-  animation:fall var(--d) var(--dl) infinite steps(18),tumble var(--tb) var(--dl) infinite steps(1)}
-@keyframes tumble{50%{rotate:90deg}}
-/* 螢火蟲：從地面慢慢往上飄、一閃一閃 */
-.petals b{position:absolute;bottom:calc(var(--tp)*6px);left:var(--x);width:calc(var(--tp)*1px + 2px);height:calc(var(--tp)*1px + 2px);background:#ffe27a;box-shadow:0 0 0 2px rgba(255,214,90,.25);
-  animation:fly var(--d) var(--dl) infinite;animation-timing-function:steps(60)}
-@keyframes fly{0%{transform:translate(0,0);opacity:0}15%,35%,55%,75%{opacity:1}25%,45%,65%{opacity:.35}100%{transform:translate(var(--dx),calc(var(--fh,420px)*-.6));opacity:0}}
-/* 落葉順風往右飄、左右搖擺 */
-@keyframes fall{0%{transform:translate(0,0);opacity:0}8%{opacity:1}
-  25%{transform:translate(calc(var(--dx)*.22 + var(--wb)),calc(var(--fh,420px)*.25))}
-  50%{transform:translate(calc(var(--dx)*.5 - var(--wb)),calc(var(--fh,420px)*.5))}
-  75%{transform:translate(calc(var(--dx)*.76 + var(--wb)),calc(var(--fh,420px)*.75))}
-  88%{opacity:1}100%{transform:translate(var(--dx),var(--fh,420px));opacity:0}}
+/* 亮光子：canvas 畫的發光粒子（像落葉一樣擺盪飄下、會翻面閃光、落地後熄掉）＋往上飄的螢火蟲；程式在 v3_script.html */
+.motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .title{position:relative;z-index:2;margin:0;line-height:0;display:flex;justify-content:center}
 .title svg{flex:none;width:calc(var(--w)*var(--p)*1px);height:calc(var(--h)*var(--p)*1px)}
 .t-wide{display:none!important}
 @media (min-width:820px){.t-wide{display:block!important}.t-stack{display:none!important}}
 .lt{animation:bob 3.2s infinite;animation-delay:calc(var(--i)*.14s);animation-timing-function:steps(1)}
 @keyframes bob{0%,24%,100%{transform:translateY(0)}8%,16%{transform:translateY(-1px)}}
-@media (prefers-reduced-motion:reduce){.lt,.cloud,.petals i,.tree .sw{animation:none}.petals,.gusts{display:none}}
+@media (prefers-reduced-motion:reduce){.lt,.cloud,.tree .sw{animation:none}.motes{display:none}}
+
+/* 語言：中文／English 兩種文字都寫在頁面裡，依 <html lang> 只顯示一種（切換不用重新載入） */
+html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!important}
+.lang{position:absolute;z-index:4;top:calc(env(safe-area-inset-top) + 12px);right:calc(env(safe-area-inset-right) + 12px);display:flex;align-items:center;padding:2px;background:rgba(10,10,10,.8);box-shadow:inset 0 0 0 2px #2e2b26}
+.lang svg{width:18px;height:18px;margin:0 4px 0 6px;color:#8a8478}
+.lang button{position:relative;height:28px;padding:0 10px;border:0;background:none;font:inherit;font-size:12px;line-height:1;color:#9a9487;cursor:pointer}
+.lang button::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.lang button:hover{color:#fff}
+html:not([lang="en"]) .lang [data-set="zh"],html[lang="en"] .lang [data-set="en"]{color:#1f1606;background:#f2c84b}
+.lang button:focus-visible{outline:2px solid #f2c84b;outline-offset:2px}
 
 /* 標語＋裝置 */
 .hero-text{width:100%;padding:0 var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -134,6 +123,7 @@ main{width:100%;padding:clamp(36px,6vh,56px) var(--pad) 0;display:flex;flex-wrap
 .ka-meta .sep{display:block;width:4px;height:4px;background:#55504a}
 .ka-meta [data-on]{display:inline-flex;align-items:center;gap:8px}
 .ka-tag{padding:3px 8px;color:#f2c84b;box-shadow:inset 0 0 0 2px #f2c84b}
+.ka-note{margin:-6px 0 0;color:var(--mute)}
 .led{display:block;width:8px;height:8px;background:#6e695e}
 .led.on{background:#3fae3a;animation:led 1.6s steps(1) infinite}
 @keyframes led{50%{background:#8fdc7f}}
@@ -188,28 +178,28 @@ footer a:hover{color:#fff}
   <div class="scene">
     @@treeBL@@@@treeBR@@
     @@treeL@@@@treeR@@
-    <div class="gusts" aria-hidden="true">@@gusts@@</div>
     <div class="ground"></div>
-    <div class="petals" aria-hidden="true">@@petals@@</div>
+    <canvas class="motes" aria-hidden="true"></canvas>
     <h1 class="title"><span class="sr">Potato Pai</span>@@WIDE@@@@STACK@@</h1>
+    <div class="lang" role="group" aria-label="語言 Language"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h3v1H3zM1 1h2v1H1zM4 1h1v1H4zM6 1h2v1H6zM1 2h1v1H1zM4 2h1v1H4zM7 2h1v1H7zM0 3h9v1H0zM0 4h1v1H0zM4 4h1v1H4zM8 4h1v1H8zM0 5h9v1H0zM1 6h1v1H1zM4 6h1v1H4zM7 6h1v1H7zM1 7h2v1H1zM4 7h1v1H4zM6 7h2v1H6zM3 8h3v1H3z"/></svg><button type="button" data-set="zh" lang="zh-Hant" aria-pressed="true">中文</button><button type="button" data-set="en" lang="en" aria-pressed="false">EN</button></div>
   </div>
   <div class="hero-text">
-    <p class="pitch soft">免下載，打開網頁就能玩</p>
+    <p class="pitch soft"><span data-l="zh">免下載，打開網頁就能玩</span><span data-l="en">No download, just play</span></p>
     <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
-    <ul class="devices" aria-label="支援的裝置與方向">
-      <li>@@phone@@<em>手機</em></li>
-      <li>@@pc@@<em>電腦</em></li>
-      <li>@@tall@@<em>直屏</em></li>
-      <li>@@wide_ic@@<em>橫屏</em></li>
+    <ul class="devices" aria-label="支援的裝置與方向" data-aria-en="Supported devices and orientations">
+      <li>@@phone@@<em><span data-l="zh">手機</span><span data-l="en">Phone</span></em></li>
+      <li>@@pc@@<em><span data-l="zh">電腦</span><span data-l="en">PC</span></em></li>
+      <li>@@tall@@<em><span data-l="zh">直屏</span><span data-l="en">Portrait</span></em></li>
+      <li>@@wide_ic@@<em><span data-l="zh">橫屏</span><span data-l="en">Landscape</span></em></li>
     </ul>
   </div>
 </header>
 
-<main id="games" aria-label="遊戲"></main>
+<main id="games" aria-label="遊戲" data-aria-en="Games"></main>
 
 <footer>
-  <nav><a href="/privacy/">隱私權政策</a><i class="dot" aria-hidden="true"></i><a href="mailto:potatopai.0930@gmail.com">聯絡我們 potatopai.0930@gmail.com</a></nav>
-  <div class="meta"><span class="cr"><svg class="copy" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 0h5v1H2zM1 1h1v1H1zM7 1h1v1H7zM0 2h1v5H0zM8 2h1v5H8zM3 2h3v1H3zM2 3h1v3H2zM3 6h3v1H3zM1 7h1v1H1zM7 7h1v1H7zM2 8h5v1H2z"/></svg><span class="sr">©</span>2026 Potato Pai 保留所有權利</span><i class="dot" aria-hidden="true"></i><span>瀏覽 <b id="views" style="font-weight:normal;color:#d8d1bf">—</b> 次</span></div>
+  <nav><a href="/privacy/"><span data-l="zh">隱私權政策</span><span data-l="en">Privacy Policy</span></a><i class="dot" aria-hidden="true"></i><a href="mailto:potatopai.0930@gmail.com"><span data-l="zh">聯絡我們</span><span data-l="en">Contact</span> potatopai.0930@gmail.com</a></nav>
+  <div class="meta"><span class="cr"><svg class="copy" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 0h5v1H2zM1 1h1v1H1zM7 1h1v1H7zM0 2h1v5H0zM8 2h1v5H8zM3 2h3v1H3zM2 3h1v3H2zM3 6h3v1H3zM1 7h1v1H1zM7 7h1v1H7zM2 8h5v1H2z"/></svg><span class="sr">©</span><span>2026 Potato Pai<span data-l="zh"> 保留所有權利</span><span data-l="en">. All rights reserved.</span></span></span><i class="dot" aria-hidden="true"></i><span><span data-l="zh">瀏覽 </span><b id="views" style="font-weight:normal;color:#d8d1bf">—</b><span data-l="zh"> 次</span><span data-l="en"> views</span></span></div>
 </footer>
 
 <div class="mask" id="mask" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -217,7 +207,7 @@ footer a:hover{color:#fff}
     <h3 id="mTitle"></h3>
     <p class="when" id="mWhen"></p>
     <ul id="mNotes"></ul>
-    <div class="sheet-btns"><button class="ka-ghost" id="mClose" type="button">關閉</button><a class="ka-play" id="mPlay" href="#">開始玩</a></div>
+    <div class="sheet-btns"><button class="ka-ghost" id="mClose" type="button"><span data-l="zh">關閉</span><span data-l="en">Close</span></button><a class="ka-play" id="mPlay" href="#"><span data-l="zh">開始玩</span><span data-l="en">Play</span></a></div>
   </div></div>
 </div>
 

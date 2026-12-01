@@ -2,6 +2,11 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<script>/* 語言：網址 ?lang= ＞ 上次選的 ＞ 瀏覽器語言（中文用中文，其他用英文） */
+(function(){var l=null,q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}try{l=localStorage.getItem("pp_lang")}catch(e){}
+if(q==="en"||q==="zh"){l=q;try{localStorage.setItem("pp_lang",q)}catch(e){}}
+if(l!=="en"&&l!=="zh"){var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";l=/^zh/i.test(n)?"zh":"en"}
+document.documentElement.lang=l==="en"?"en":"zh-Hant";if(l==="en")document.title="Privacy Policy · Potato Pai"})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>隱私權政策 · Potato Pai</title>
 <meta name="description" content="Potato Pai 隱私權政策：我們存了什麼、存多久、怎麼刪除。">
@@ -42,11 +47,19 @@ footer{margin-top:auto;padding:clamp(40px,8vh,80px) var(--pad) 28px;max-width:72
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 footer a{text-decoration:none}
 footer a:hover{color:var(--paper)}
+html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lang{display:flex;align-items:center;padding:2px;border-radius:6px;background:var(--ink2);box-shadow:inset 0 0 0 1px var(--line2)}
+.lang button{height:30px;padding:0 12px;border:0;border-radius:4px;background:none;font:inherit;font-size:13px;color:var(--mute);cursor:pointer}
+.lang button:hover{color:var(--paper)}
+html:not([lang="en"]) .lang [data-set="zh"],html[lang="en"] .lang [data-set="en"]{background:var(--gold);color:var(--ink)}
+.note{margin:12px 0 0;color:var(--mute);font-size:14px;line-height:1.7}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <a class="home" href="/">Potato Pai</a>
+  <div class="top"><a class="home" href="/">Potato Pai</a><div class="lang" role="group" aria-label="語言 Language"><button type="button" data-set="zh" lang="zh-Hant">中文</button><button type="button" data-set="en" lang="en">EN</button></div></div>
+  <div data-l="zh">
   <h1>隱私權政策</h1>
   <p class="upd">最後更新：2026 年 11 月 27 日</p>
   <p class="lead">Potato Pai（potatopai.com）是個人經營的遊戲網站。這份說明告訴你：我們存了什麼、存多久、怎麼刪除。</p>
@@ -117,10 +130,101 @@ footer a:hover{color:var(--paper)}
     <h2>之後的變更</h2>
     <p>這份說明有變更時，會更新上方的「最後更新」日期。</p>
   </section>
+  </div>
+
+  <div data-l="en" lang="en">
+  <h1>Privacy Policy</h1>
+  <p class="upd">Last updated: November 27, 2026</p>
+  <p class="lead">Potato Pai (potatopai.com) is a game website run by an individual. This page explains what we store, how long we keep it, and how to delete it.</p>
+  <p class="note">This English version is a translation for convenience. If it differs from the Chinese version, the Chinese version prevails.</p>
+
+  <section>
+    <h2>What we store</h2>
+    <p>When you play games on potatopai.com, our servers store the following to back up your progress:</p>
+    <ul style="margin-top:10px">
+      <li><b>Game saves</b>: player name, characters, progress, achievements, and your leaderboard player ID.</li>
+      <li><b>Save info</b>: save version and when it was updated.</li>
+      <li><b>Account times</b>: when the account was created and when you were last online.</li>
+      <li><b>Sign-in token</b>: a randomly generated cookie (pp_s) in your browser. The server stores only a cryptographic hash of it, never the original value.</li>
+      <li><b>Abuse prevention</b>: when an account is created, we record a hash of the IP address and delete it after 1 day.</li>
+      <li><b>Google account</b> (only if you choose to create your account with Google): your Google account ID and email address. We take only these two, not your name, profile photo or contacts, and we never touch anything in your Google Drive.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What we don't store</h2>
+    <ul>
+      <li>No passwords, and not your real IP address.</li>
+      <li>No ads, and no tracking of what you do on other websites.</li>
+      <li>We don't sell or share your data with any third party.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How we use your Google account data</h2>
+    <ul>
+      <li>Only to sign you in, so you can get the same cloud save back on different devices.</li>
+      <li>No marketing emails. It is never sold or provided to any third party.</li>
+      <li>Your email address is shown only to you, on your account page. Leaderboards still show your in-game name.</li>
+      <li>This site's use and transfer of information received from Google APIs adheres to the <a class="lk" href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Where your data is stored</h2>
+    <p>Data is stored on Cloudflare's servers (Cloudflare D1).</p>
+  </section>
+
+  <section>
+    <h2>How long we keep it</h2>
+    <ul>
+      <li>Older saves replaced by a newer save: kept for 30 days, then deleted.</li>
+      <li>Guest accounts (not created with Google): if an account has been signed out and no one can sign in to it anymore, it is deleted after 30 days. Accounts that haven't been online for 365 days are also deleted.</li>
+      <li>Accounts created with Google: not deleted automatically for being inactive.</li>
+      <li>Signing out only signs out that device. Your account is kept.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How to delete your data</h2>
+    <p>In the game, go to 帳號 (Account) → 帳號管理 (Account management) → 刪除帳號 (Delete account). This <b>immediately</b> deletes your cloud save, older saves, leaderboard records, and your Google account ID and email address.</p>
+  </section>
+
+  <section>
+    <h2>Data on your device</h2>
+    <p>The game also saves your progress in your own browser (localStorage). Clearing your browser data deletes this part.</p>
+  </section>
+
+  <section>
+    <h2>Contact us</h2>
+    <p>If you have any questions about this policy or your data, email <a class="lk" href="mailto:potatopai.0930@gmail.com">potatopai.0930@gmail.com</a>.</p>
+  </section>
+
+  <section>
+    <h2>Changes</h2>
+    <p>When this policy changes, we will update the "Last updated" date above.</p>
+  </section>
+  </div>
 </main>
 <footer>
-  <span class="cr"><svg class="copy" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 0h5v1H2zM1 1h1v1H1zM7 1h1v1H7zM0 2h1v5H0zM8 2h1v5H8zM3 2h3v1H3zM2 3h1v3H2zM3 6h3v1H3zM1 7h1v1H1zM7 7h1v1H7zM2 8h5v1H2z"/></svg><span class="sr">©</span> 2026 Potato Pai　保留所有權利</span>
-  <a href="/">回首頁</a>
+  <span class="cr"><svg class="copy" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 0h5v1H2zM1 1h1v1H1zM7 1h1v1H7zM0 2h1v5H0zM8 2h1v5H8zM3 2h3v1H3zM2 3h1v3H2zM3 6h3v1H3zM1 7h1v1H1zM7 7h1v1H7zM2 8h5v1H2z"/></svg><span class="sr">©</span> <span data-l="zh">2026 Potato Pai　保留所有權利</span><span data-l="en">2026 Potato Pai. All rights reserved.</span></span>
+  <a href="/"><span data-l="zh">回首頁</span><span data-l="en">Back to home</span></a>
 </footer>
+<script>
+(function(){
+  function apply(){
+    var en = document.documentElement.lang === "en";
+    document.title = en ? "Privacy Policy · Potato Pai" : "隱私權政策 · Potato Pai";
+    document.querySelectorAll(".lang [data-set]").forEach(function(b){ b.setAttribute("aria-pressed", String((b.dataset.set === "en") === en)); });
+  }
+  document.querySelector(".lang").addEventListener("click", function(e){
+    var b = e.target.closest("[data-set]"); if (!b) return;
+    document.documentElement.lang = b.dataset.set === "en" ? "en" : "zh-Hant";
+    try { localStorage.setItem("pp_lang", b.dataset.set); } catch (err) {}
+    apply();
+  });
+  apply();
+})();
+</script>
 </body>
 </html>

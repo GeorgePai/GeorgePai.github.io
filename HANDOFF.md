@@ -29,14 +29,14 @@
 | 檔案 | 用途 |
 |---|---|
 | index.html | 整個網站（單檔，含 CSS/JS，由 tools/build3.py 組出來）：像素標題 POTATO PAI＋風吹樹林場景＋遊戲卡片（電影海報風：精華影片、像素 Logo、開始玩／更新內容） |
-| games.json | 遊戲清單 `{updated, games:[game.json…]}`；icon 改成網站內路徑；**media（poster、mp4、webm）是網站自己加的欄位，從 game.json 重新整理時要保留** |
+| games.json | 遊戲清單 `{updated, games:[game.json…]}`；icon 改成網站內路徑；**media、badge、badge_en、notes_en、lang_note_en 是網站自己加的欄位，從 game.json 重新整理時要保留**（notes_en＝更新內容的英文翻譯，每次上架新版要跟著翻） |
 | games/alphapotato/highlight-v4.mp4/.webm、poster-v4.jpg（16:9 960×540，電腦）＋ highlight-v4s.mp4/.webm、poster-v4s.jpg（正方形 540×540，手機） | 卡片精華影片（19 秒、無縫循環，V5.0.9 實機逐格錄製：芽芽田、造型商店、梅雨竹林、無盡模式、雷鳴高原、黃沙遺跡、幽冥深淵）；手機寬度 ≤699px 自動用正方形版。遊戲只有 16:9 橫屏和直屏兩種排版、沒有正方形，所以正方形版＝戰鬥場景從寬版裁中間（tools/mksq.py 依場景微調位置，英雄和目標都在框內）＋造型商店用直屏畫面錄，文字不會被切掉。換影片要用新檔名，避免快取 |
 | assets/lilita-one.woff2 | 標題字體 Lilita One（SIL OFL，授權檔 lilita-one-LICENSE.txt） |
 | games/<id>/icon-512.png | 從遊戲 release 複製來的圖示 |
 | assets/cubic11.woff2 | 俐方體 11 號（從遊戲 index.html 的 G_FONT 抽出的子集，5658 字；缺字自動用系統字型） |
 | assets/icon-32.png / icon-180.png | 網站 favicon、主畫面圖示（暫用 Alpha Potato 的） |
 | stats/ | 瀏覽人數伺服器 pp-stats（Cloudflare Worker＋D1） |
-| privacy/index.html | 隱私權政策頁（2026-11-25 上線；首頁底部有連結）。內容依 pp-account 實際做法；**網址不可改**（已填進 Google 登入同意畫面） |
+| privacy/index.html | 隱私權政策頁（2026-11-25 上線；首頁底部有連結）。內容依 pp-account 實際做法；**網址不可改**（已填進 Google 登入同意畫面）。中英兩版在同一頁（data-l="zh"／"en"），英文版註明以中文版為準；**改內容時兩版一起改** |
 | move/index.html | 一鍵搬存檔頁：在舊網址讀出 ap_ 存檔（不搬 ap_rk_ss、ap_sid、ap_dev、ap_pin、ap_adm），放在網址 # 後面帶到 https://potatopai.com/move/ 寫入；舊網址留備份並寫 ap_moved；新網址已有存檔時要玩家確認 |
 
 設計：極簡深色底＋金色強調（--gold #e8d6a6），小資訊用像素字 Cubic11；上方 RPG 風標題、下方左右滑卡片，只放標籤不放描述句。手機直屏優先，檢查 390×844、360×780、1280×720；文字不可截斷/重疊/超框，並排元件等寬等距等高。
@@ -78,11 +78,12 @@
 2. clone release（/home/claude/ap-release）與 main（/home/claude/ap-main），depth 1。
 3. 驗證：release 的 game.json version＝version.json 的 v；Playwright＋/usr/bin/google-chrome 開 index.html，0 個 pageerror。
 4. 同步：清空 ap-main（保留 .git 和 **wrangler.toml**——Cloudflare 設定只在 main）→ 複製 release 全部檔案（含 .nojekyll）→ commit「deploy V版本」→ `git -c push.negotiate=true push origin HEAD:main`；1～2 分鐘後確認 https://potatopai.com/AlphaPotato/version.json（Cloudflare 自動建置）和 https://georgepai.github.io/AlphaPotato/version.json（GitHub Pages）。（環境沒有 rsync，用 tar 複製。）
-5. 更新網站 games.json（從 game.json 整理，icon 改網站路徑並複製圖示，**保留 media 欄位**）→ 推網站 main。
+5. 更新網站 games.json（從 game.json 整理，icon 改網站路徑並複製圖示，**保留 media、badge、badge_en、lang_note_en**；notes 換成新版的更新內容時，**notes_en 也要翻成英文**）→ 推網站 main。
 6. 回報 Pai：版本、網站連結、遊戲連結。
 - 回滾：main 退回前一個 deploy commit 再推（先問 Pai）。
 
 ## 部署紀錄
+- 2026-12-02：標題的落葉方塊改成「亮光子」（Pai OK）：canvas 即時畫的發光粒子，像真的落葉一樣擺盪、翻面閃光、翻滾、落地熄掉，每秒 60 格以上，跟樹的風同步；螢火蟲改成同款柔光。網站加中文／English 切換（首頁＋隱私權政策頁，英文版註明以中文版為準）。
 - 2026-12-02：標題後方的樹加風吹動態（Pai OK）：樹冠分 9 條水平帶、以整格左右擺（阻尼彈簧模擬，每 10 秒一陣大風＋一陣小風，由左往右吹過四棵樹，樹梢擺最大、慢半拍）；落葉順風往右飄並翻滾、大風時一小群葉子橫越畫面；修正右後方小樹跑到畫面外（左右不對稱）。精華影片 v4：用 V5.0.9 開發者版重錄（舊 v3 檔已刪）；手機正方形版改成真的正方形（之前是 16:9 被裁兩邊、造型商店字被切）。
 - 2026-12-01：手機與中等寬度的卡片資訊改成置中對稱（置中 Logo、兩顆等寬按鈕）。
 - 2026-12-01：遊戲卡片修正：Logo 和按鈕不再蓋在影片上（寬螢幕改左右分欄、手機和中等寬度改上下排），英雄和技能完整可見。
@@ -133,5 +134,6 @@
 - 精華影片：tools/rec.py（接管遊戲時鐘逐格錄製、隱藏介面、英雄機器人自動打、英雄不會倒；場景表在檔案裡）＋ tools/cut.py（場景間 0.3 秒交叉淡化，最後一段淡回第一段＝無縫循環）。用法（在放影格的工作資料夾執行）：`GAME_HTML=遊戲index.html的絕對路徑 python3 tools/rec.py all`（寬版 960×540 → frames/）→ `python3 tools/cut.py frames cut`。手機正方形版：再錄直屏造型商店 `VW=540 VH=960 OUT=frames_port python3 tools/rec.py wardrobe` → `python3 tools/mksq.py frames_sqc`（戰鬥場景從 frames/ 裁 540×540、造型商店從直屏裁中段）→ `python3 tools/cut.py frames_sqc cut_sq`。最後 ffmpeg 轉 mp4（x264 crf 29）＋webm（vp9 crf 41），封面用第 30 格。cut.py 的場景起點要避開剛開始的白色閃光（無盡從第 4 格、雷鳴從第 8 格）。錄未上線的版本要先問 Pai。
 - 字型只用 Cubic11；字級只用 12／24／36px。新增文字前先用 fontTools 檢查缺字。
 - 色系跟遊戲一致：底色 #0a0a0a、樹綠 #2c3b24～#a6c97c、樹幹 #3d3021、新芽綠 #29713c、金 #f2c84b。
-- 動畫：標題字母 .lt 波浪、綠葉 .petals i 順風往右飄＋翻滾、螢火蟲 .petals b；樹的風吹＝樹冠 9 條帶 .tree .sw（w1～w9），keyframes 由 pixgen3.py 的 wind_css() 用阻尼彈簧模擬產生（10 秒一輪、step-end、每次移整格，相鄰帶最多差 1 格）；--wd 是方向（鏡像的右邊樹＝-1）、--wdl 是各棵樹的延遲（陣風由左往右）；.gusts i 是大風時橫越畫面的葉子，週期同樣 10 秒、跟樹同步。prefers-reduced-motion 時全部關閉。後排右邊小樹要用 translateX＋scale(-.62,.62) 才會跟左邊對稱。影片：回到頁面會接著播、ended 時重播（保險）。
+- 動畫：標題字母 .lt 波浪；亮光子＝canvas .motes（v3_script.html 最後一段）：發光粒子像落葉一樣擺盪飄下（擺到兩端會停一下、翻面時閃光、偶爾翻滾、落地後慢慢熄掉）＋往上飄的螢火蟲，每秒 60 格以上；風用跟樹同一條陣風曲線，時間直接讀樹的 CSS 動畫（w1 的 currentTime）對齊，大風剛吹進來時從左邊吹進一小群光葉；畫面外或分頁沒顯示時停止。樹的風吹＝樹冠 9 條帶 .tree .sw（w1～w9），keyframes 由 pixgen3.py 的 wind_css() 用阻尼彈簧模擬產生（10 秒一輪、step-end、每次移整格，相鄰帶最多差 1 格）；--wd 是方向（鏡像的右邊樹＝-1）、--wdl 是各棵樹的延遲（陣風由左往右）。prefers-reduced-motion 或省流量模式時全部關閉。後排右邊小樹要用 translateX＋scale(-.62,.62) 才會跟左邊對稱。影片：回到頁面會接著播、ended 時重播（保險）。
 - games.json 的 badge 欄位（目前「開發中」）顯示成金框小標籤；同步 game.json 時要保留 media 與 badge。
+- 語言（2026-12-02）：右上角「中文｜EN」。中英文字都寫在頁面裡（`data-l="zh"`／`data-l="en"`），CSS 依 `<html lang>` 只顯示一種，切換不用重新載入；動態產生的文字用 v3_script.html 的 `L2(中文, 英文)`。語言決定順序：網址 `?lang=zh|en` ＞ localStorage `pp_lang` ＞ 瀏覽器語言（zh 開頭用中文，其他用英文），在 `<head>` 一開始就決定（不會先閃中文）。aria-label 用 `data-aria-en` 存英文。英文用 Cubic11 的英文字（沒有彎引號 ’“”、–、•、©：只用直引號 ' "）。遊戲本身只有中文 → 英文版卡片顯示 games.json 的 `lang_note_en`（遊戲有英文後拿掉）。

@@ -5,6 +5,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator.connection && navigator.connection.saveData);
 const play = `<svg viewBox="0 0 6 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v7H0zM2 1h2v5H2zM4 2h1v3H4zM5 3h1v1H5z" fill="currentColor"/></svg>`;
+// 中英兩份文字一起放，CSS 依 <html lang> 只顯示一種
+const L2 = (zh, en) => `<span data-l="zh">${zh}</span><span data-l="en">${en}</span>`;
 let games = [];
 // 每款遊戲的像素 Logo（tools/pixlogo.py 產生）；沒有的遊戲改用文字
 const LOGOS = { alphapotato: `@@LOGO@@` };
@@ -14,14 +16,35 @@ function card(g, i){
   const m = sq ? { poster: m0.posters, mp4: m0.mp4s, webm: m0.webms } : m0;
   const vid = !calm && (m.mp4 || m.webm) ? `<video muted loop playsinline preload="none" ${m.poster ? `poster="${esc(m.poster)}"` : ""}>${m.webm ? `<source src="${esc(m.webm)}" type="video/webm">` : ""}${m.mp4 ? `<source src="${esc(m.mp4)}" type="video/mp4">` : ""}</video>` : "";
   return `<article class="ka card" data-i="${i}">
-    <a class="ka-media" href="${esc(g.path)}" aria-label="開始玩 ${esc(g.name)}">${m.poster ? `<img src="${esc(m.poster)}" alt="" ${i ? 'loading="lazy"' : ""}>` : ""}${vid}</a>
+    <a class="ka-media" href="${esc(g.path)}" aria-label="開始玩 ${esc(g.name)}" data-aria-en="Play ${esc(g.name)}">${m.poster ? `<img src="${esc(m.poster)}" alt="" ${i ? 'loading="lazy"' : ""}>` : ""}${vid}</a>
     <div class="ka-info">
       <h2 class="ka-logo"><span class="sr">${esc(g.name)}</span>${LOGOS[g.id] || `<span style="font-size:36px;color:#fff">${esc(g.name)}</span>`}</h2>
-      <div class="ka-meta"><span data-on="${i}"><i class="led"></i>— 人在線</span><i class="sep"></i><span>${esc(g.version)}</span>${g.badge ? `<i class="sep"></i><span class="ka-tag">${esc(g.badge)}</span>` : ""}</div>
-      <div class="ka-btns"><a class="ka-play" href="${esc(g.path)}">${play}開始玩</a><button class="ka-more" type="button" data-notes="${i}">更新內容</button></div>
+      <div class="ka-meta"><span data-on="${i}"><i class="led"></i>—${L2(" 人在線", " online")}</span><i class="sep"></i><span>${esc(g.version)}</span>${g.badge ? `<i class="sep"></i><span class="ka-tag">${L2(esc(g.badge), esc(g.badge_en || g.badge))}</span>` : ""}</div>
+      <div class="ka-btns"><a class="ka-play" href="${esc(g.path)}">${play}${L2("開始玩", "Play")}</a><button class="ka-more" type="button" data-notes="${i}">${L2("更新內容", "What's new")}</button></div>
+      ${g.lang_note_en ? `<p class="ka-note" data-l="en">${esc(g.lang_note_en)}</p>` : ""}
     </div>
   </article>`;
 }
+
+// 語言切換：只改 <html lang>（文字靠 CSS 切換）＋無障礙標籤、說明文字
+const DESC_EN = "Potato Pai: pixel web games with no download. Play on phone or PC, in portrait or landscape.";
+function applyLang(){
+  const en = document.documentElement.lang === "en";
+  document.querySelectorAll("[data-aria-en]").forEach(el => {
+    if (el.dataset.ariaZh == null) el.dataset.ariaZh = el.getAttribute("aria-label") || "";
+    el.setAttribute("aria-label", en ? el.dataset.ariaEn : el.dataset.ariaZh);
+  });
+  document.querySelectorAll(".lang [data-set]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.set === "en") === en)));
+  const d = document.querySelector('meta[name="description"]');
+  if (d) { if (d.dataset.zh == null) d.dataset.zh = d.content; d.content = en ? DESC_EN : d.dataset.zh; }
+}
+$(".lang").addEventListener("click", e => {
+  const b = e.target.closest("[data-set]"); if (!b) return;
+  document.documentElement.lang = b.dataset.set === "en" ? "en" : "zh-Hant";
+  try { localStorage.setItem("pp_lang", b.dataset.set); } catch (err) {}
+  applyLang();
+});
+applyLang();
 
 // 只播放畫面中那張卡片的影片
 const vio = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
@@ -35,8 +58,10 @@ const list = $("#games");
 function openNotes(i){
   const g = games[i]; if (!g) return;
   $("#mTitle").textContent = `${g.name} ${g.version}`;
-  $("#mWhen").textContent = `更新日期 ${g.date}`;
-  $("#mNotes").innerHTML = (g.notes || []).map(n => `<li>${esc(n)}</li>`).join("") || "<li>這版沒有更新說明</li>";
+  $("#mWhen").innerHTML = L2("更新日期 ", "Updated ") + esc(g.date);
+  const zh = (g.notes || []).map(n => `<li data-l="zh">${esc(n)}</li>`).join("") || `<li data-l="zh">這版沒有更新說明</li>`;
+  const en = (g.notes_en || g.notes || []).map(n => `<li data-l="en">${esc(n)}</li>`).join("") || `<li data-l="en">No notes for this version</li>`;
+  $("#mNotes").innerHTML = zh + en;
   $("#mPlay").href = g.path;
   $("#mask").classList.add("show"); $("#mClose").focus();
 }
@@ -51,7 +76,7 @@ async function pollOnline(){
   await Promise.all(games.map(async (g, i) => {
     if (!g.online) return; let n = null;
     try { const j = await (await fetch(g.online, {cache: "no-store"})).json(); if (j && j.ok && Number.isFinite(+j.n)) n = +j.n; } catch (e) {}
-    const el = document.querySelector(`[data-on="${i}"]`); if (el) el.innerHTML = `<i class="led ${n > 0 ? "on" : ""}"></i>${n == null ? "—" : n} 人在線`;
+    const el = document.querySelector(`[data-on="${i}"]`); if (el) el.innerHTML = `<i class="led ${n > 0 ? "on" : ""}"></i>${n == null ? "—" : n}${L2(" 人在線", " online")}`;
   }));
 }
 let timer = null;
@@ -67,7 +92,7 @@ async function views(){
   const hit = now - last > 30*60*1000;
   try {
     const j = await (await fetch(STATS_URL + (hit ? "/hit" : "/stats"), {method: hit ? "POST" : "GET"})).json();
-    if (Number.isFinite(+j.views)) $("#views").textContent = (+j.views).toLocaleString("zh-TW");
+    if (Number.isFinite(+j.views)) $("#views").textContent = (+j.views).toLocaleString("en-US");
     if (hit) try { localStorage.setItem(KEY, String(now)); } catch (e) {}
   } catch (e) {}
 }
@@ -75,6 +100,7 @@ async function views(){
 fetch("/games.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   games = d.games || [];
   list.innerHTML = games.map(card).join("");
+  applyLang();
   list.querySelectorAll(".card").forEach(c => {
     const v = c.querySelector("video"); if (!v) return;
     v.addEventListener("playing", () => v.classList.add("ready"), {once: true});
@@ -82,8 +108,148 @@ fetch("/games.json", {cache: "no-store"}).then(r => r.json()).then(d => {
     if (vio) vio.observe(c);
   });
   startPolling();
-}).catch(() => { list.innerHTML = '<p style="color:var(--mute)">遊戲清單載入失敗，請重新整理。</p>'; });
+}).catch(() => { list.innerHTML = `<p style="color:var(--mute)">${L2("遊戲清單載入失敗，請重新整理。", "Couldn't load the game list. Please refresh.")}</p>`; });
 views();
+
+// 亮光子：像落葉一樣擺盪飄下的發光粒子（會翻面閃光、偶爾翻滾、落地後慢慢熄掉）＋從地面往上飄、一閃一閃的螢火蟲。
+// 風跟樹的擺動用同一個 10 秒週期（pixgen3.py wind_css）：陣風由左往右吹過，左邊先吹到；大風時從左邊吹進一小群光葉。
+(() => {
+  const cv = $(".motes");
+  if (!cv || calm || !cv.getContext) return;
+  const scene = cv.parentElement, ctx = cv.getContext("2d");
+  const LEAF = [[196, 240, 150], [160, 222, 116], [214, 246, 190], [150, 232, 188], [255, 222, 136]];   // 嫩綠、葉綠、淡綠、薄荷、暖金
+  const FLY = [255, 218, 112];
+  const R = (a, b) => a + Math.random() * (b - a);
+  const TAU = Math.PI * 2;
+  const sm = (a, b, t) => t <= a ? 0 : t >= b ? 1 : (u => u * u * (3 - 2 * u))((t - a) / (b - a));
+  const halos = new Map();
+  function halo(c){   // 預先畫好的柔光（放射漸層），每個顏色一張
+    const k = c.join(); let h = halos.get(k); if (h) return h;
+    const n = 64; h = document.createElement("canvas"); h.width = h.height = n;
+    const g = h.getContext("2d"), r = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2), rgb = c.join(",");
+    r.addColorStop(0, `rgba(${rgb},1)`); r.addColorStop(.12, `rgba(${rgb},.72)`); r.addColorStop(.34, `rgba(${rgb},.26)`); r.addColorStop(.66, `rgba(${rgb},.06)`); r.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = r; g.fillRect(0, 0, n, n); halos.set(k, h); return h;
+  }
+  let W = 0, H = 0, DPR = 1, S = 1, GY = 0, XL = 0, XR = 1;
+  const leaves = [], extra = [], flies = [];
+  // 陣風強度（0～1），x 越右邊越晚吹到（左樹 1.4 秒、右樹 2.2 秒）
+  const local = (T, x) => ((T + 1.2 - .8 * (x - XL) / (XR - XL)) % 10 + 10) % 10;
+  const gust = (T, x) => { const t = local(T, x); return (sm(2.6, 3.1, t) - sm(4.6, 5.0, t)) + .5 * (sm(7.0, 7.3, t) - sm(7.9, 8.2, t)); };
+  // 時間跟樹的 CSS 動畫對齊
+  let anim = null;
+  const clock = now => {
+    if (!anim && document.getAnimations) anim = document.getAnimations().find(a => a.animationName === "w1") || null;
+    const c = anim && anim.currentTime;
+    return c != null ? c / 1000 : now / 1000;
+  };
+  function newLeaf(spread){
+    const z = R(.3, 1), c = LEAF[Math.random() * LEAF.length | 0];
+    return { x: Math.max(-70, R(-.1, 1) * W), y: spread ? R(-.1, .9) * H : R(-36, -10), z, c,
+      core: `rgb(${c.map(v => Math.round(v + (255 - v) * .6)).join(",")})`,
+      r: (1 + 1.5 * z) * S, v0: (34 + 40 * z) * S, A0: (9 + 20 * z) * S * R(.7, 1.3), w0: R(1.4, 2.7), th: R(0, TAU),
+      psi: R(0, TAU), pr: R(1.1, 3.2) * (Math.random() < .5 ? -1 : 1), tilt: R(-.5, .5),
+      f1: R(.22, .6), f2: R(.55, 1.2), p1: R(0, TAU), p2: R(0, TAU), a: (.42 + .5 * z) * R(.85, 1), tum: 0, land: -1, age: spread ? 9 : 0, vb: 0 };
+  }
+  function newFly(spread){
+    const z = R(.4, 1);
+    return { x: R(.04, .96) * W, y: spread ? R(.3, .95) * GY : GY - R(0, 16) * S, z, r: (.8 + .8 * z) * S, vy: (5 + 8 * z) * S,
+      f1: R(.3, .8), f2: R(.9, 1.7), p1: R(0, TAU), p2: R(0, TAU), bp: R(2.2, 4.2), bo: R(0, TAU), age: spread ? R(1.5, 6) : 0, life: R(8, 14) };
+  }
+  function size(){
+    const r = scene.getBoundingClientRect(); if (!r.width) return;
+    W = r.width; H = r.height; DPR = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    S = Math.max(.85, Math.min(1.5, H / 300));
+    const gr = scene.querySelector(".ground"); GY = gr ? gr.getBoundingClientRect().top - r.top : H - 12;
+    const tl = scene.querySelector(".tree.l:not(.back)"), tr = scene.querySelector(".tree.r:not(.back)");
+    if (tl && tr) { const a = tl.getBoundingClientRect(), b = tr.getBoundingClientRect(); XL = a.left + a.width / 2 - r.left; XR = b.left + b.width / 2 - r.left; }
+    if (XR - XL < 60) { XL = 0; XR = W; }
+    const nL = Math.round(Math.max(10, Math.min(26, W / 44))), nF = Math.round(Math.max(4, Math.min(10, W / 110)));
+    while (leaves.length < nL) leaves.push(newLeaf(true)); leaves.length = nL;
+    while (flies.length < nF) flies.push(newFly(true)); flies.length = nF;
+  }
+  function stepLeaf(p, dt, T, t){
+    p.age += dt;
+    if (p.land >= 0) { p.land += dt; return p.land < 1.8; }   // 落地後慢慢熄掉
+    const g = gust(T, p.x), wind = (8 + 4 * Math.sin(T * .7 + p.p1) + 80 * g) * S * (.45 + .55 * p.z);
+    const n1 = .6 * Math.sin(t * p.f1 + p.p1) + .4 * Math.sin(t * p.f2 + p.p2);
+    const n2 = .5 * Math.sin(t * p.f2 * .7 + p.p2) + .5 * Math.sin(t * p.f1 * 1.3 + p.p1);
+    if (p.tum > 0) p.tum -= dt; else if (Math.random() < dt * (.04 + .3 * g)) p.tum = R(.4, .9);   // 偶爾翻滾一下（風大時比較常）
+    const tm = p.tum > 0 ? 1 : 0;
+    const w = p.w0 * (1 + .3 * n1) * (1 + .9 * tm), A = p.A0 * (.72 + .28 * n2) * (1 - .45 * g);
+    p.th += w * dt;
+    const cs = Math.cos(p.th);
+    p.vb *= Math.exp(-dt / 1.6);   // 陣風吹進來的光葉：一開始很快，慢慢慢下來
+    p.x += (wind + p.vb + A * w * cs) * dt;
+    p.y += p.v0 * (-.12 + 1.22 * cs * cs) * (1 + .7 * tm) * (1 - .3 * g) * dt;   // 擺到兩端會停一下、甚至微微往上；擺到中間掉最快
+    p.psi += p.pr * (1 + 2.5 * tm + 1.2 * g) * dt;
+    p.rot = p.tilt + .5 * cs * (A / p.A0) + Math.min(.5, (wind + p.vb) / (220 * S));
+    const gy = GY - (1 - p.z) * 7 * S;
+    if (p.y >= gy) { p.y = gy; p.land = 0; }
+    return p.x < W + 60 && p.x > -90 && p.y > -80;
+  }
+  function drawLeaf(p){
+    let a = p.a * Math.min(1, p.age / .8);
+    if (p.land >= 0) a *= Math.max(0, 1 - p.land / 1.8) * .8;
+    if (a <= .01) return;
+    const f = Math.abs(Math.cos(p.psi)), glint = f > .95 ? 1 + (f - .95) * 10 : 1;   // 翻到正面時閃一下
+    const hr = p.r * (7 + 2 * p.z);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.globalAlpha = Math.min(1, a * (.58 + .38 * f) * glint);
+    ctx.drawImage(halo(p.c), p.x - hr, p.y - hr, hr * 2, hr * 2);
+    const c = Math.cos(p.rot), s = Math.sin(p.rot);
+    ctx.setTransform(DPR * c, DPR * s, -DPR * s, DPR * c, DPR * p.x, DPR * p.y);
+    ctx.globalAlpha = Math.min(1, a * (.75 + .25 * f) * glint);
+    ctx.fillStyle = p.core;
+    ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.75, p.r * (.22 + .78 * f), 0, 0, TAU); ctx.fill();
+  }
+  function stepFly(p, dt, T, t){
+    p.age += dt;
+    const g = gust(T, p.x);
+    p.x += ((9 * Math.sin(t * p.f1 + p.p1) + 6 * Math.sin(t * p.f2 + p.p2)) * S + (3 + 30 * g) * S) * dt;
+    p.y -= p.vy * (1 + .5 * Math.sin(t * p.f2 + p.p1)) * dt;
+    return p.age < p.life && p.y > H * .06 && p.x < W + 30;
+  }
+  function drawFly(p, t){
+    const life = Math.max(0, Math.min(1, p.age / 1.2, (p.life - p.age) / 1.5));
+    const b = Math.max(0, Math.sin(t * TAU / p.bp + p.bo)), a = life * b * b * (.5 + .45 * p.z) * (.88 + .12 * Math.sin(t * 21 + p.p1));
+    if (a <= .01) return;
+    const hr = p.r * 9;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.globalAlpha = a * .8; ctx.drawImage(halo(FLY), p.x - hr, p.y - hr, hr * 2, hr * 2);
+    ctx.globalAlpha = a; ctx.fillStyle = "#fff4c8"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill();
+  }
+  let prev = null;
+  function bursts(T){   // 陣風剛吹到畫面左邊時，吹進一小群光葉（大風 6 片、小風 3 片）
+    const t = local(T, 0);
+    if (prev != null && t >= prev && t - prev < 1) {
+      const n = prev < 2.7 && t >= 2.7 ? 6 : prev < 7.05 && t >= 7.05 ? 3 : 0;
+      for (let i = 0; i < n; i++) {
+        const p = newLeaf(false); p.x = R(-50, -12); p.y = R(.1, .6) * GY; p.age = .4; p.tum = R(.5, 1.1);
+        p.vb = R(.55, .9) * W * (.55 + .45 * p.z); extra.push(p);
+      }
+    }
+    prev = t;
+  }
+  let last = 0, raf = 0, running = false;
+  function frame(now){
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+    const T = clock(now), t = now / 1000;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.globalCompositeOperation = "lighter";
+    bursts(T);
+    for (let i = 0; i < flies.length; i++) { if (!stepFly(flies[i], dt, T, t)) flies[i] = newFly(false); drawFly(flies[i], t); }
+    for (let i = 0; i < leaves.length; i++) { if (!stepLeaf(leaves[i], dt, T, t)) leaves[i] = newLeaf(false); drawLeaf(leaves[i]); }
+    for (let i = extra.length - 1; i >= 0; i--) { if (!stepLeaf(extra[i], dt, T, t)) extra.splice(i, 1); else drawLeaf(extra[i]); }
+    ctx.globalAlpha = 1;
+  }
+  const start = () => { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  size();
+  if ("ResizeObserver" in window) new ResizeObserver(size).observe(scene); else addEventListener("resize", size);
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es[0].isIntersecting ? start() : stop()).observe(scene); else start();
+})();
 </script>
 </body>
 </html>

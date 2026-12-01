@@ -2,12 +2,20 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<script>/* 語言：網址 ?lang= ＞ 上次選的 ＞ 瀏覽器語言（中文用中文，其他用英文）；在畫面出來前決定，不會閃 */
+(function(){var l=null,q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}try{l=localStorage.getItem("pp_lang")}catch(e){}
+if(q==="en"||q==="zh"){l=q;try{localStorage.setItem("pp_lang",q)}catch(e){}}
+if(l!=="en"&&l!=="zh"){var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";l=/^zh/i.test(n)?"zh":"en"}
+document.documentElement.lang=l==="en"?"en":"zh-Hant"})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Potato Pai</title>
 <meta name="description" content="Potato Pai：免下載的像素網頁遊戲，手機、電腦、直屏、橫屏都能玩。">
 <meta name="theme-color" content="#0b0a09">
 <meta property="og:title" content="Potato Pai">
 <meta property="og:image" content="https://potatopai.com/games/alphapotato/poster.jpg">
+<link rel="alternate" hreflang="zh-Hant" href="https://potatopai.com/?lang=zh">
+<link rel="alternate" hreflang="en" href="https://potatopai.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://potatopai.com/">
 <link rel="icon" type="image/png" href="/assets/icon-32.png">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/cubic11.woff2" as="font" type="font/woff2" crossorigin>
