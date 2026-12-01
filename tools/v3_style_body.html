@@ -93,17 +93,21 @@ main{width:100%;padding:clamp(36px,6vh,56px) var(--pad) 0;display:flex;flex-wrap
 .ka-media video{opacity:0;transition:opacity .5s}
 .ka-media video.ready{opacity:1}
 .ka-media::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(7,7,7,0) 80%,#070707 100%)}
-.ka-info{position:relative;z-index:3;margin-top:calc(var(--lp)*-5px);padding:0 20px 22px;display:grid;gap:16px}
+.ka-info{position:relative;z-index:3;margin-top:calc(var(--lp)*-5px);padding:0 20px 22px;display:grid;gap:16px;justify-items:center;text-align:center}
 @media (min-width:900px){
   .ka{display:grid;grid-template-columns:34% 66%}
   .ka-media{grid-column:2;grid-row:1}
   .ka-media::after{background:linear-gradient(90deg,#070707 0%,rgba(7,7,7,0) 9%)}
-  .ka-info{grid-column:1;grid-row:1;margin:0;padding:24px 12px 24px 32px;align-content:center}
+  .ka-info{grid-column:1;grid-row:1;margin:0;padding:24px 12px 24px 32px;align-content:center;justify-items:start;text-align:left}
 }
 @media (min-width:1100px){.ka{--lp:5}.ka-info{padding:32px 12px 32px 36px}}
 .ka-logo{margin:0;line-height:0}
 .ka-logo svg{display:block;width:calc(var(--w)*var(--lp)*1px);height:calc(var(--h)*var(--lp)*1px)}
-.ka-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:#ddd6c4}
+.ka-logo .lg-l{display:none}
+.ka-logo .lg-c{display:block}
+@media (min-width:900px){.ka-logo .lg-l{display:block}.ka-logo .lg-c{display:none}}
+.ka-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;color:#ddd6c4}
+@media (min-width:900px){.ka-meta{justify-content:flex-start}}
 .ka-meta .sep{display:block;width:4px;height:4px;background:#55504a}
 .ka-meta [data-on]{display:inline-flex;align-items:center;gap:8px}
 .ka-tag{padding:3px 8px;color:#f2c84b;box-shadow:inset 0 0 0 2px #f2c84b}
@@ -111,16 +115,22 @@ main{width:100%;padding:clamp(36px,6vh,56px) var(--pad) 0;display:flex;flex-wrap
 .led.on{background:#3fae3a;animation:led 1.6s steps(1) infinite}
 @keyframes led{50%{background:#8fdc7f}}
 @media (prefers-reduced-motion:reduce){.led.on{animation:none}}
-.ka-btns{display:flex;align-items:center;gap:20px}
-@media (min-width:900px){.ka-btns{gap:16px}.ka-play{max-width:220px}}
-.ka-play{--n:3px;clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));flex:1;min-width:0;max-width:260px;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 16px;border:0;cursor:pointer;
+.ka-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:520px}
+@media (min-width:900px){.ka-btns{display:flex;align-items:center;gap:16px;width:auto;max-width:none}}
+.ka-play{--n:3px;clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 16px;border:0;cursor:pointer;
   font:inherit;font-size:24px;line-height:1;white-space:nowrap;color:#1f1606;background:#f2c84b;text-decoration:none;box-shadow:inset 0 3px 0 #ffe28a,inset 0 -3px 0 #a87a1c}
 .ka-play:hover{background:#f7d464}
 .ka-play:active{transform:translateY(2px);box-shadow:inset 0 -3px 0 #a87a1c}
 .ka-play svg{width:12px;height:12px;flex:none}
-.ka-more{background:none;border:0;font:inherit;font-size:12px;color:#ddd6c4;cursor:pointer;padding:6px 0;box-shadow:inset 0 -2px 0 #55504a;white-space:nowrap}
-.ka-more:hover{color:#fff;box-shadow:inset 0 -2px 0 #f2c84b}
-@media (max-width:400px){.ka-play{font-size:12px;height:44px}}
+.ka-more{--n:3px;clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));display:flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 16px;border:0;cursor:pointer;
+  font:inherit;font-size:24px;line-height:1;white-space:nowrap;color:#ddd6c4;background:#141414;box-shadow:inset 0 0 0 3px #3a3732}
+.ka-more:hover{background:#1c1c1c;color:#fff}
+@media (min-width:900px){
+  .ka-play{max-width:220px}
+  .ka-more{clip-path:none;height:auto;padding:6px 0;font-size:12px;background:none;box-shadow:inset 0 -2px 0 #55504a}
+  .ka-more:hover{background:none;box-shadow:inset 0 -2px 0 #f2c84b}
+}
+@media (max-width:400px){.ka-play,.ka-more{font-size:12px;height:44px}}
 
 /* 頁尾 */
 footer{margin-top:auto;width:100%;padding:clamp(56px,10vh,96px) var(--pad) 28px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mute);text-align:center}

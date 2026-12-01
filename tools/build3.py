@@ -18,7 +18,7 @@ rep = {
     '@@treeL@@': cls(d['tree'], 'l'), '@@treeR@@': cls(d['tree2'], 'r'),
     '@@treeBL@@': cls(d['tree2'], 'back l'), '@@treeBR@@': cls(d['tree'], 'back r'),
     '@@petals@@': petals,
-    '@@LOGO@@': logo['stack'],
+    '@@LOGO@@': '<span class="lg-l">' + logo['stack'] + '</span><span class="lg-c">' + logo['stackc'] + '</span>',
     '@@phone@@': d['icons']['phone'], '@@pc@@': d['icons']['pc'], '@@tall@@': d['icons']['tall'], '@@wide_ic@@': d['icons']['wide'],
 }
 for k, v in rep.items():
