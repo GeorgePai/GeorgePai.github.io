@@ -2,7 +2,7 @@
 import os
 from PIL import Image
 K = 9   # 0.3 s crossfade
-SEQ = [('farm', 6, 86), ('wardrobe', 0, 96), ('bamboo', 8, 90), ('endless', 0, 120), ('storm', 4, 90), ('desert', 0, 88), ('abyss', 6, 100)]
+SEQ = [('farm', 6, 86), ('wardrobe', 0, 96), ('bamboo', 8, 90), ('endless', 4, 124), ('storm', 8, 94), ('desert', 0, 88), ('abyss', 6, 100)]
 import sys
 FR = sys.argv[1] if len(sys.argv) > 1 else 'frames'
 out_dir = sys.argv[2] if len(sys.argv) > 2 else 'cut'

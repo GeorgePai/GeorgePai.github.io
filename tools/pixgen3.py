@@ -99,6 +99,8 @@ def thick_line(a, b, w0, w1):
             if abs(dx) <= ww/2: cells.add((round(x+dx), round(y)))
     return cells
 
+# 風吹：樹冠切成 6 條水平帶，每條帶以整格（1 格 = 1 像素格）左右位移 → 保持像素對齊。
+BANDS = [(0, 5), (5, 10), (10, 15), (15, 20), (20, 25), (25, 30), (30, 35), (35, 40), (40, 45)]   # 由上到下；y>=45（樹幹下半、落葉）不動
 def tree_svg(cls, seed, scale_blobs=1.0):
     W, H = 76, 66
     trunk = {}
@@ -110,8 +112,54 @@ def tree_svg(cls, seed, scale_blobs=1.0):
     rnd = random.Random(seed + 7)
     ground = {(rnd.randint(14, 62), rnd.randint(62, 65)) for _ in range(10)}
     L = blob_scene(W, H, blobs, pal, seed, trunk, ground)
-    body = ''.join(rects(L[k], pal[k]) for k in ['bark', 'barkL', 'sh', 'base', 'lt', 'hi', 'petal'])
+    order = ['bark', 'barkL', 'sh', 'base', 'lt', 'hi', 'petal']
+    def emit(a, b):
+        return ''.join(rects({p for p in L[k] if a <= p[1] < b}, pal[k]) for k in order)
+    body = emit(BANDS[-1][1], 999) + ''.join(f'<g class="sw w{i+1}">{emit(a, b)}</g>' for i, (a, b) in enumerate(BANDS))
     return f'<svg class="{cls}" viewBox="0 0 {W} {H}" shape-rendering="crispEdges" aria-hidden="true" style="--w:{W};--h:{H}">{body}</svg>'
+
+def wind_css(P=10.0, dt=0.01):
+    """阻尼彈簧＋風力（平時微風、兩陣強風）→ 每條帶的整數位移 keyframes（step-end）。"""
+    k = (2 * math.pi * 0.55) ** 2; c = 2 * 0.22 * math.sqrt(k)
+    def sm(a, b, t):
+        if t <= a: return 0.0
+        if t >= b: return 1.0
+        u = (t - a) / (b - a); return u * u * (3 - 2 * u)
+    def target(t):
+        t %= P
+        base = 0.3 + 0.45 * math.sin(2 * math.pi * t * 3 / P) + 0.2 * math.sin(2 * math.pi * t * 7 / P + 1.3)
+        return base + 2.0 * (sm(2.6, 3.1, t) - sm(4.6, 5.0, t)) + 1.0 * (sm(7.0, 7.3, t) - sm(7.9, 8.2, t))
+    n = int(round(P / dt)); x = v = 0.0; xs = []
+    for i in range(4 * n):
+        a = k * (target(i * dt) - x) - c * v; v += a * dt; x += v * dt
+        if i >= 3 * n: xs.append(x)
+    nb = len(BANDS)
+    wts = [1.0 - 0.9 * i / (nb - 1) for i in range(nb)]     # 上→下：1.0 … 0.1
+    lags = [0.3 * (nb - 1 - i) / (nb - 1) for i in range(nb)]  # 秒；樹梢慢半拍 → 擺動由下往上傳
+    offs = []
+    for wv, lg in zip(wts, lags):
+        sh = int(round(lg / dt)); cur = None; seq = []
+        for i in range(n):
+            val = wv * xs[(i - sh) % n]
+            if cur is None or abs(val - cur) > 0.62: cur = int(round(val))
+            seq.append(cur)
+        offs.append(seq)
+    # 相鄰帶最多差 1 格（由下往上夾），最下帶與不動的樹幹最多差 1 格
+    for i in range(n):
+        prev = 0
+        for b in range(len(offs) - 1, -1, -1):
+            offs[b][i] = max(prev - 1, min(prev + 1, offs[b][i])); prev = offs[b][i]
+    css = []
+    def tf(o): return 'transform:translateX(0)' if o == 0 else f'transform:translateX(calc(var(--wd)*{o}px))'
+    for b, seq in enumerate(offs):
+        kf = [f'0%{{{tf(seq[0])}}}']
+        for i in range(1, n):
+            if seq[i] != seq[i - 1]: kf.append(f'{i * 100 / n:.1f}%{{{tf(seq[i])}}}')
+        kf.append(f'100%{{{tf(seq[0])}}}')
+        css.append(f'@keyframes w{b+1}{{' + ''.join(kf) + '}')
+        css.append(f'.tree .w{b+1}{{animation-name:w{b+1}}}')
+    rng = [(min(s), max(s)) for s in offs]
+    return '\n'.join(css), rng
 
 def cloud_svg(cls, seed):
     W, H = 60, 22
@@ -150,6 +198,8 @@ def icon_svg(name):
 out = {'wide': title_svg(["POTATO PAI"], "t-wide"), 'stack': title_svg(["POTATO", "PAI"], "t-stack"),
        'tree': tree_svg("tree", 11), 'tree2': tree_svg("tree", 23), 'cloud': cloud_svg("cloud", 5),
        'icons': {k: icon_svg(k) for k in ICONS}}
+out['windcss'], _rng = wind_css()
+print('wind ranges', _rng, 'css bytes', len(out['windcss']))
 json.dump(out, open(sys.argv[1], 'w'))
 import re
 for k in ('wide', 'stack', 'tree', 'cloud'): print(k, re.search(r'viewBox="([^"]+)"', out[k]).group(1), len(out[k]))

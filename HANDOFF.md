@@ -28,9 +28,9 @@
 ## 網站檔案
 | 檔案 | 用途 |
 |---|---|
-| index.html | 整個網站（單檔，含 CSS/JS）：RPG 風標題「Potato Pai」（Lilita One＋雙層框＋流動光澤）＋左右滑遊戲卡片（影片封面、名稱、標籤、開始玩／更新內容） |
+| index.html | 整個網站（單檔，含 CSS/JS，由 tools/build3.py 組出來）：像素標題 POTATO PAI＋風吹樹林場景＋遊戲卡片（電影海報風：精華影片、像素 Logo、開始玩／更新內容） |
 | games.json | 遊戲清單 `{updated, games:[game.json…]}`；icon 改成網站內路徑；**media（poster、mp4、webm）是網站自己加的欄位，從 game.json 重新整理時要保留** |
-| games/alphapotato/highlight-v3.mp4/.webm、poster-v3.jpg（16:9，電腦）＋ highlight-v3s.mp4/.webm、poster-v3s.jpg（正方形，手機） | 卡片精華影片（19 秒、無縫循環，V5.0.6 實機逐格錄製：芽芽田、造型商店、梅雨竹林、無盡模式、雷鳴高原、黃沙遺跡、幽冥深淵）；手機寬度 ≤699px 自動用正方形版（遊戲照正方形畫面排版，文字不會被切掉）。換影片要用新檔名，避免快取 |
+| games/alphapotato/highlight-v4.mp4/.webm、poster-v4.jpg（16:9 960×540，電腦）＋ highlight-v4s.mp4/.webm、poster-v4s.jpg（正方形 540×540，手機） | 卡片精華影片（19 秒、無縫循環，V5.0.9 實機逐格錄製：芽芽田、造型商店、梅雨竹林、無盡模式、雷鳴高原、黃沙遺跡、幽冥深淵）；手機寬度 ≤699px 自動用正方形版。遊戲只有 16:9 橫屏和直屏兩種排版、沒有正方形，所以正方形版＝戰鬥場景從寬版裁中間（tools/mksq.py 依場景微調位置，英雄和目標都在框內）＋造型商店用直屏畫面錄，文字不會被切掉。換影片要用新檔名，避免快取 |
 | assets/lilita-one.woff2 | 標題字體 Lilita One（SIL OFL，授權檔 lilita-one-LICENSE.txt） |
 | games/<id>/icon-512.png | 從遊戲 release 複製來的圖示 |
 | assets/cubic11.woff2 | 俐方體 11 號（從遊戲 index.html 的 G_FONT 抽出的子集，5658 字；缺字自動用系統字型） |
@@ -83,6 +83,7 @@
 - 回滾：main 退回前一個 deploy commit 再推（先問 Pai）。
 
 ## 部署紀錄
+- 2026-12-02：標題後方的樹加風吹動態（Pai OK）：樹冠分 9 條水平帶、以整格左右擺（阻尼彈簧模擬，每 10 秒一陣大風＋一陣小風，由左往右吹過四棵樹，樹梢擺最大、慢半拍）；落葉順風往右飄並翻滾、大風時一小群葉子橫越畫面；修正右後方小樹跑到畫面外（左右不對稱）。精華影片 v4：用 V5.0.9 開發者版重錄（舊 v3 檔已刪）；手機正方形版改成真的正方形（之前是 16:9 被裁兩邊、造型商店字被切）。
 - 2026-12-01：手機與中等寬度的卡片資訊改成置中對稱（置中 Logo、兩顆等寬按鈕）。
 - 2026-12-01：遊戲卡片修正：Logo 和按鈕不再蓋在影片上（寬螢幕改左右分欄、手機和中等寬度改上下排），英雄和技能完整可見。
 - 2026-12-01：遊戲卡片改「電影海報」風（Pai 選 A）：影片滿版淡入黑底、像素遊戲 Logo（ALPHA 白／POTATO 金）疊在畫面上、金色「開始玩」＋文字連結「更新內容」；更新內容視窗、裝置圖示改成同一套黑金；新精華影片 v3（16:9＋正方形兩版，無縫循環）；修正切換 App／分頁回來影片停住（回來會接著播＋播完保險重播）。
@@ -126,11 +127,11 @@
   3. 網站檔案備份到 Mac 的 PotatoPai/site/。
   4. 回覆 Pai：交接 prompt 全文放在一個程式碼區塊方便複製，附 HANDOFF.md 連結，提醒舊 session 改名。
 
-## 首頁設計備忘（2026-12-01 更新）
+## 首頁設計備忘（2026-12-02 更新）
 - 組裝：tools/build3.py 把 v3_head.html＋v3_style_body.html＋v3_script.html 的 @@佔位符@@ 換掉 → index.html。標題、樹、圖示 SVG 來自 tools/pixgen3.py（→ pix3.json）；遊戲 Logo 來自 tools/pixlogo.py（→ logo.json）。改設計請改這些檔再重跑，不要直接手改 index.html 的 SVG。tools/ 在 .assetsignore，不會公開成網頁。
 - 遊戲卡片（.ka，電影海報風）：**文字不蓋在影片上**（Pai 12/1：Logo 擋到英雄和技能）。手機（≤699px）正方形影片在上、資訊在下；700～899px 16:9 影片在上、資訊在下；≥900px 左邊資訊欄（34%）、右邊完整 16:9 影片（66%），影片左緣 9% 淡入黑底。上下排時資訊一律置中、左右對稱（Pai 12/1：右下角不能空一塊）：置中版 Logo（.lg-c）、資訊列置中、「開始玩」「更新內容」兩顆等寬等高按鈕；左右分欄時用靠左版 Logo（.lg-l）＋金色按鈕＋文字連結。games.json 的 media 有兩組：poster/mp4/webm（16:9）、posters/mp4s/webms（正方形）；LOGOS 物件依遊戲 id 放 Logo，沒有就顯示文字名稱。
-- 精華影片：tools/rec.py（接管遊戲時鐘逐格錄製、隱藏介面、英雄機器人自動打、英雄不會倒；場景表在檔案裡）＋ tools/cut.py（場景間 0.3 秒交叉淡化，最後一段淡回第一段＝無縫循環）。用法：`GAME_HTML=遊戲index.html的絕對路徑 python3 tools/rec.py all`（正方形版再加 `VW=720 VH=720 OUT=frames_sq`），再 `python3 tools/cut.py frames cut`、ffmpeg 轉 mp4（x264 crf 29）＋webm（vp9 crf 41）。錄未上線的版本要先問 Pai。
+- 精華影片：tools/rec.py（接管遊戲時鐘逐格錄製、隱藏介面、英雄機器人自動打、英雄不會倒；場景表在檔案裡）＋ tools/cut.py（場景間 0.3 秒交叉淡化，最後一段淡回第一段＝無縫循環）。用法（在放影格的工作資料夾執行）：`GAME_HTML=遊戲index.html的絕對路徑 python3 tools/rec.py all`（寬版 960×540 → frames/）→ `python3 tools/cut.py frames cut`。手機正方形版：再錄直屏造型商店 `VW=540 VH=960 OUT=frames_port python3 tools/rec.py wardrobe` → `python3 tools/mksq.py frames_sqc`（戰鬥場景從 frames/ 裁 540×540、造型商店從直屏裁中段）→ `python3 tools/cut.py frames_sqc cut_sq`。最後 ffmpeg 轉 mp4（x264 crf 29）＋webm（vp9 crf 41），封面用第 30 格。cut.py 的場景起點要避開剛開始的白色閃光（無盡從第 4 格、雷鳴從第 8 格）。錄未上線的版本要先問 Pai。
 - 字型只用 Cubic11；字級只用 12／24／36px。新增文字前先用 fontTools 檢查缺字。
 - 色系跟遊戲一致：底色 #0a0a0a、樹綠 #2c3b24～#a6c97c、樹幹 #3d3021、新芽綠 #29713c、金 #f2c84b。
-- 動畫：標題字母 .lt 波浪、綠葉 .petals i 飄落、螢火蟲 .petals b；prefers-reduced-motion 時全部關閉。影片：回到頁面會接著播、ended 時重播（保險）。
+- 動畫：標題字母 .lt 波浪、綠葉 .petals i 順風往右飄＋翻滾、螢火蟲 .petals b；樹的風吹＝樹冠 9 條帶 .tree .sw（w1～w9），keyframes 由 pixgen3.py 的 wind_css() 用阻尼彈簧模擬產生（10 秒一輪、step-end、每次移整格，相鄰帶最多差 1 格）；--wd 是方向（鏡像的右邊樹＝-1）、--wdl 是各棵樹的延遲（陣風由左往右）；.gusts i 是大風時橫越畫面的葉子，週期同樣 10 秒、跟樹同步。prefers-reduced-motion 時全部關閉。後排右邊小樹要用 translateX＋scale(-.62,.62) 才會跟左邊對稱。影片：回到頁面會接著播、ended 時重播（保險）。
 - games.json 的 badge 欄位（目前「開發中」）顯示成金框小標籤；同步 game.json 時要保留 media 與 badge。

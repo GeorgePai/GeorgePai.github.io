@@ -50,22 +50,45 @@ svg{display:block}
 .tree.r{right:calc(50% - var(--tc)*var(--p)*.5px - var(--w)*var(--tp)*.8px);transform:scaleX(-1)}
 .tree.back{opacity:.38;filter:saturate(.7) brightness(.75);bottom:calc(var(--tp)*3px)}
 .tree.back.l{left:calc(50% - var(--tc)*var(--p)*.5px - var(--w)*var(--tp)*.25px);transform:scale(.62);transform-origin:bottom left}
-.tree.back.r{right:calc(50% - var(--tc)*var(--p)*.5px - var(--w)*var(--tp)*.25px);transform:scale(-.62,.62);transform-origin:bottom right}
+.tree.back.r{right:calc(50% - var(--tc)*var(--p)*.5px - var(--w)*var(--tp)*.25px);transform:translateX(calc(var(--w)*var(--tp)*-.62px)) scale(-.62,.62);transform-origin:bottom right}
+/* 風吹：樹冠 9 條水平帶以整格左右擺（keyframes 由 pixgen3 的阻尼彈簧模擬產生）；陣風由左往右吹過四棵樹 */
+.tree{--wd:1;--wdl:0s}
+.tree.r{--wd:-1;--wdl:-.4s}
+.tree.l{--wdl:-1.2s}
+.tree.back.l{--wdl:-1.05s}
+.tree.back.r{--wdl:-.55s}
+.tree .sw{animation:10s step-end var(--wdl) infinite}
+@@WINDCSS@@
+/* 陣風：一陣葉子從左邊被吹進來、翻滾著橫越畫面，時間對上樹被吹彎的那一下 */
+.gusts{position:absolute;inset:0;pointer-events:none}
+.gusts i{position:absolute;left:0;top:var(--y);width:calc(var(--tp)*2px);height:calc(var(--tp)*1px);background:var(--c);opacity:0;
+  animation:gustleaf 10s var(--gd) infinite steps(8),tumble var(--tb) infinite steps(1)}
+@keyframes gustleaf{0%{transform:translate(-10vw,0);opacity:0}1%{opacity:1}
+  5%{transform:translate(22vw,calc(var(--tp)*var(--a1)*1px))}
+  10%{transform:translate(55vw,calc(var(--tp)*var(--a2)*1px))}
+  15%{transform:translate(88vw,calc(var(--tp)*var(--a3)*1px))}
+  16%{opacity:1}19%,100%{transform:translate(112vw,calc(var(--tp)*var(--a4)*1px));opacity:0}}
 .petals{position:absolute;inset:0;pointer-events:none}
-.petals i{position:absolute;top:-8px;left:var(--x);width:calc(var(--tp)*2px);height:calc(var(--tp)*2px);background:var(--c,#6fbf5a);
-  animation:fall var(--d) var(--dl) infinite;animation-timing-function:steps(70)}
+.petals i{position:absolute;top:-8px;left:var(--x);width:calc(var(--tp)*2px);height:calc(var(--tp)*1px);background:var(--c,#6fbf5a);
+  animation:fall var(--d) var(--dl) infinite steps(18),tumble var(--tb) var(--dl) infinite steps(1)}
+@keyframes tumble{50%{rotate:90deg}}
 /* 螢火蟲：從地面慢慢往上飄、一閃一閃 */
 .petals b{position:absolute;bottom:calc(var(--tp)*6px);left:var(--x);width:calc(var(--tp)*1px + 2px);height:calc(var(--tp)*1px + 2px);background:#ffe27a;box-shadow:0 0 0 2px rgba(255,214,90,.25);
   animation:fly var(--d) var(--dl) infinite;animation-timing-function:steps(60)}
 @keyframes fly{0%{transform:translate(0,0);opacity:0}15%,35%,55%,75%{opacity:1}25%,45%,65%{opacity:.35}100%{transform:translate(var(--dx),calc(var(--fh,420px)*-.6));opacity:0}}
-@keyframes fall{0%{transform:translate(0,0);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translate(var(--dx),var(--fh,420px));opacity:0}}
+/* 落葉順風往右飄、左右搖擺 */
+@keyframes fall{0%{transform:translate(0,0);opacity:0}8%{opacity:1}
+  25%{transform:translate(calc(var(--dx)*.22 + var(--wb)),calc(var(--fh,420px)*.25))}
+  50%{transform:translate(calc(var(--dx)*.5 - var(--wb)),calc(var(--fh,420px)*.5))}
+  75%{transform:translate(calc(var(--dx)*.76 + var(--wb)),calc(var(--fh,420px)*.75))}
+  88%{opacity:1}100%{transform:translate(var(--dx),var(--fh,420px));opacity:0}}
 .title{position:relative;z-index:2;margin:0;line-height:0;display:flex;justify-content:center}
 .title svg{flex:none;width:calc(var(--w)*var(--p)*1px);height:calc(var(--h)*var(--p)*1px)}
 .t-wide{display:none!important}
 @media (min-width:820px){.t-wide{display:block!important}.t-stack{display:none!important}}
 .lt{animation:bob 3.2s infinite;animation-delay:calc(var(--i)*.14s);animation-timing-function:steps(1)}
 @keyframes bob{0%,24%,100%{transform:translateY(0)}8%,16%{transform:translateY(-1px)}}
-@media (prefers-reduced-motion:reduce){.lt,.cloud,.petals i{animation:none}.petals{display:none}}
+@media (prefers-reduced-motion:reduce){.lt,.cloud,.petals i,.tree .sw{animation:none}.petals,.gusts{display:none}}
 
 /* 標語＋裝置 */
 .hero-text{width:100%;padding:0 var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -165,6 +188,7 @@ footer a:hover{color:#fff}
   <div class="scene">
     @@treeBL@@@@treeBR@@
     @@treeL@@@@treeR@@
+    <div class="gusts" aria-hidden="true">@@gusts@@</div>
     <div class="ground"></div>
     <div class="petals" aria-hidden="true">@@petals@@</div>
     <h1 class="title"><span class="sr">Potato Pai</span>@@WIDE@@@@STACK@@</h1>
