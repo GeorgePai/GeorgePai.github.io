@@ -162,6 +162,11 @@ main{width:100%;padding:clamp(36px,6vh,56px) var(--pad) 0;display:flex;flex-wrap
 .ka-meta [data-on]{display:inline-flex;align-items:center;gap:8px}
 .ka-tag{padding:3px 8px;color:#f2c84b;box-shadow:inset 0 0 0 2px #f2c84b}
 .ka-note{margin:-6px 0 0;color:var(--mute)}
+/* 遊戲分級標示（遊戲軟體分級管理辦法第 11～13 條：連結旁明顯標示；保護級圖示至少 45×45 像素）——卡片最下面一整條 */
+.ka-rate{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 20px 18px;border-top:2px solid #1a1a1a;background:#0b0b0b}
+.ka-rate img{flex:none;display:block;width:48px;height:48px}
+.ka-rate ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;color:#8f897b;line-height:1.5}
+@media (min-width:900px){.ka-rate{grid-column:1 / -1;justify-content:flex-start;padding:14px 32px}.ka-rate ul{display:flex;flex-wrap:wrap;gap:2px 18px}}
 .led{display:block;width:8px;height:8px;background:#6e695e}
 .led.on{background:#3fae3a;animation:led 1.6s steps(1) infinite}
 @keyframes led{50%{background:#8fdc7f}}
@@ -272,8 +277,9 @@ function card(g, i){
       <h2 class="ka-logo"><span class="sr">${esc(g.name)}</span>${LOGOS[g.id] || `<span style="font-size:36px;color:#fff">${esc(g.name)}</span>`}</h2>
       <div class="ka-meta"><span data-on="${i}"><i class="led"></i>—${L2(" 人在線", " online")}</span><i class="sep"></i><span>${esc(g.version)}</span>${g.badge ? `<i class="sep"></i><span class="ka-tag">${L2(esc(g.badge), esc(g.badge_en || g.badge))}</span>` : ""}</div>
       <div class="ka-btns"><a class="ka-play" href="${esc(g.path)}">${play}${L2("開始玩", "Play")}</a><button class="ka-more" type="button" data-notes="${i}">${L2("更新內容", "What's new")}</button></div>
-      ${g.lang_note_en ? `<p class="ka-note" data-l="en">${esc(g.lang_note_en)}</p>` : ""}
+      ${g.lang_note_en && !g.rating ? `<p class="ka-note" data-l="en">${esc(g.lang_note_en)}</p>` : ""}
     </div>
+    ${g.rating ? `<div class="ka-rate"><img src="${esc(g.rating.img)}" width="48" height="48" alt="${esc(g.rating.alt)}" data-alt-en="${esc(g.rating.alt_en || g.rating.alt)}"><ul>${(g.rating.zh || []).map(t => `<li data-l="zh">${esc(t)}</li>`).join("")}${(g.rating.en || g.rating.zh || []).concat(g.lang_note_en ? [g.lang_note_en] : []).map(t => `<li data-l="en">${esc(t)}</li>`).join("")}</ul></div>` : ""}
   </article>`;
 }
 
@@ -284,6 +290,10 @@ function applyLang(){
   document.querySelectorAll("[data-aria-en]").forEach(el => {
     if (el.dataset.ariaZh == null) el.dataset.ariaZh = el.getAttribute("aria-label") || "";
     el.setAttribute("aria-label", en ? el.dataset.ariaEn : el.dataset.ariaZh);
+  });
+  document.querySelectorAll("img[data-alt-en]").forEach(el => {
+    if (el.dataset.altZh == null) el.dataset.altZh = el.getAttribute("alt") || "";
+    el.setAttribute("alt", en ? el.dataset.altEn : el.dataset.altZh);
   });
   document.querySelectorAll(".lang [data-set]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.set === "en") === en)));
   const d = document.querySelector('meta[name="description"]');

@@ -124,6 +124,11 @@ main{width:100%;padding:clamp(36px,6vh,56px) var(--pad) 0;display:flex;flex-wrap
 .ka-meta [data-on]{display:inline-flex;align-items:center;gap:8px}
 .ka-tag{padding:3px 8px;color:#f2c84b;box-shadow:inset 0 0 0 2px #f2c84b}
 .ka-note{margin:-6px 0 0;color:var(--mute)}
+/* 遊戲分級標示（遊戲軟體分級管理辦法第 11～13 條：連結旁明顯標示；保護級圖示至少 45×45 像素）——卡片最下面一整條 */
+.ka-rate{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 20px 18px;border-top:2px solid #1a1a1a;background:#0b0b0b}
+.ka-rate img{flex:none;display:block;width:48px;height:48px}
+.ka-rate ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;color:#8f897b;line-height:1.5}
+@media (min-width:900px){.ka-rate{grid-column:1 / -1;justify-content:flex-start;padding:14px 32px}.ka-rate ul{display:flex;flex-wrap:wrap;gap:2px 18px}}
 .led{display:block;width:8px;height:8px;background:#6e695e}
 .led.on{background:#3fae3a;animation:led 1.6s steps(1) infinite}
 @keyframes led{50%{background:#8fdc7f}}

@@ -21,8 +21,9 @@ function card(g, i){
       <h2 class="ka-logo"><span class="sr">${esc(g.name)}</span>${LOGOS[g.id] || `<span style="font-size:36px;color:#fff">${esc(g.name)}</span>`}</h2>
       <div class="ka-meta"><span data-on="${i}"><i class="led"></i>—${L2(" 人在線", " online")}</span><i class="sep"></i><span>${esc(g.version)}</span>${g.badge ? `<i class="sep"></i><span class="ka-tag">${L2(esc(g.badge), esc(g.badge_en || g.badge))}</span>` : ""}</div>
       <div class="ka-btns"><a class="ka-play" href="${esc(g.path)}">${play}${L2("開始玩", "Play")}</a><button class="ka-more" type="button" data-notes="${i}">${L2("更新內容", "What's new")}</button></div>
-      ${g.lang_note_en ? `<p class="ka-note" data-l="en">${esc(g.lang_note_en)}</p>` : ""}
+      ${g.lang_note_en && !g.rating ? `<p class="ka-note" data-l="en">${esc(g.lang_note_en)}</p>` : ""}
     </div>
+    ${g.rating ? `<div class="ka-rate"><img src="${esc(g.rating.img)}" width="48" height="48" alt="${esc(g.rating.alt)}" data-alt-en="${esc(g.rating.alt_en || g.rating.alt)}"><ul>${(g.rating.zh || []).map(t => `<li data-l="zh">${esc(t)}</li>`).join("")}${(g.rating.en || g.rating.zh || []).concat(g.lang_note_en ? [g.lang_note_en] : []).map(t => `<li data-l="en">${esc(t)}</li>`).join("")}</ul></div>` : ""}
   </article>`;
 }
 
@@ -33,6 +34,10 @@ function applyLang(){
   document.querySelectorAll("[data-aria-en]").forEach(el => {
     if (el.dataset.ariaZh == null) el.dataset.ariaZh = el.getAttribute("aria-label") || "";
     el.setAttribute("aria-label", en ? el.dataset.ariaEn : el.dataset.ariaZh);
+  });
+  document.querySelectorAll("img[data-alt-en]").forEach(el => {
+    if (el.dataset.altZh == null) el.dataset.altZh = el.getAttribute("alt") || "";
+    el.setAttribute("alt", en ? el.dataset.altEn : el.dataset.altZh);
   });
   document.querySelectorAll(".lang [data-set]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.set === "en") === en)));
   const d = document.querySelector('meta[name="description"]');

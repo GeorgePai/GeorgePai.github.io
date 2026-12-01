@@ -1,22 +1,30 @@
 {
- "updated": "2026-11-26",
+ "updated": "2026-12-02",
  "games": [
   {
    "id": "alphapotato",
    "name": "Alpha Potato",
    "tag": "推塔 × 英雄操作",
    "desc": "波塔軍團對上野獸大軍：操作英雄、推倒敵塔、守住聖樹。",
-   "version": "V4.7",
-   "date": "11/26",
-   "built": "2026-11-26T02:07:22+0800",
+   "version": "V5.0.12",
+   "date": "12/2",
+   "built": "2026-12-02T02:43:08+0800",
    "path": "/AlphaPotato/",
    "icon": "games/alphapotato/icon-512.png",
    "online": "https://ap-rank.alphapotato.workers.dev/online",
    "notes": [
-    "可以用 Google 建立帳號：換手機、換瀏覽器登入就能接著玩",
-    "用 Google 建立帳號送 10 把鑰匙（已經領過的不會重複送）",
-    "刪除帳號改成要輸入「刪除」兩個字確認，避免按錯",
-    "存檔碼收進「帳號管理」裡（以前的存檔碼一樣能讀取）"
+    "關卡改成 10 關：每關一個新場景，還有大雨、濃霧、沙塵暴、落雷等天氣；舊進度和星等自動搬過來",
+    "新模式「無盡模式」：守住中央的守護塔，擋下四座召喚門湧出的怪物；擊倒怪物收集零件，蓋砲塔、升級砲塔",
+    "英雄熟練度：同一位英雄玩越多場等級越高，Lv5、Lv10 解鎖專屬造型",
+    "角色動作全面升級：英雄、小兵、敵人都換上新動作，每個技能都有自己的招式",
+    "每一關都有自己的主題音樂，無盡模式也有專屬主題曲",
+    "排行榜改版：新增英雄榜、無盡最高波數、熟練度、角色收集，拿掉 KDA 等項目；深淵速通改算第 10 關，舊紀錄清空重新比",
+    "鑰匙改從通關、成就、熟練度和無盡模式取得，打怪不再掉鑰匙；英雄寶箱 15 把、小兵寶箱 8 把",
+    "信箱會收到每次的更新說明，也能收開發者寄的禮物",
+    "玩家名稱不能跟別人重複；名字已經有人用的話，可以免費再改一次",
+    "刪除 Google 帳號後保留 30 天，這段時間用同一個 Google 登入就會取消刪除",
+    "造型商店即將開放：翅膀、英雄造型、小兵造型（只改外觀），開放時會寄信通知",
+    "還有許多畫面、操作和平衡的調整"
    ],
    "media": {
     "poster": "/games/alphapotato/poster-v4.jpg",
@@ -27,14 +35,40 @@
     "webms": "/games/alphapotato/highlight-v4s.webm"
    },
    "badge": "開發中",
-   "badge_en": "In development",
+   "badge_en": "Beta",
    "lang_note_en": "Game text: Traditional Chinese",
    "notes_en": [
-    "Create an account with Google: sign in on a new phone or browser and keep playing",
-    "Get 10 keys for creating an account with Google (one time only)",
-    "Deleting your account now requires typing 刪除 (delete) to confirm, to prevent mistakes",
-    "Save codes moved into 帳號管理 (Account management); old save codes still work"
-   ]
+    "10 new stages, each with its own scene and weather such as rain, fog, sandstorms and lightning; your progress and stars carry over",
+    "New Endless Mode: guard the central tower against monsters pouring out of four summoning gates, and collect parts from defeated monsters to build and upgrade turrets",
+    "Hero Mastery: the more you play a hero, the higher their level; Lv5 and Lv10 unlock exclusive skins",
+    "All-new animations for heroes, minions and enemies, with a unique move for every skill",
+    "Every stage has its own theme music, and Endless Mode has an upbeat theme of its own",
+    "Leaderboards revamped: hero boards, Endless best wave, Mastery and Collection added, K/D/A and similar boards removed; the Abyss speedrun now uses Stage 10 and old records were reset",
+    "Keys now come from clearing stages, achievements, Mastery and Endless Mode instead of monster drops; Hero Chests cost 15 keys and Minion Chests 8",
+    "Your mailbox now gets the notes for every update, plus gifts from the developer",
+    "Player names must be unique; if yours was already taken, you can rename once for free",
+    "Deleted Google accounts are kept for 30 days; sign in with the same Google account during that time to cancel the deletion",
+    "The Skin Shop is coming soon: wings, hero skins and minion skins (cosmetic only); we'll send you a mail when it opens",
+    "Plus many visual, control and balance tweaks"
+   ],
+   "rating": {
+    "img": "/assets/rating-6plus.png",
+    "alt": "保護級（6 歲以上）",
+    "alt_en": "Rated 6+ (Taiwan)",
+    "zh": [
+     "涉及暴力情節（卡通人物打鬥）",
+     "遊戲部分內容或服務需另行付費",
+     "請注意遊戲時間，避免沉迷",
+     "遊戲情節為虛構，請勿模仿"
+    ],
+    "en": [
+     "Rated 6+ in Taiwan",
+     "Cartoon violence",
+     "Some content or services cost extra",
+     "Mind your playtime and avoid addiction",
+     "Fictional story; please don't imitate it"
+    ]
+   }
   }
  ]
 }
