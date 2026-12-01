@@ -83,6 +83,7 @@
 - 回滾：main 退回前一個 deploy commit 再推（先問 Pai）。
 
 ## 部署紀錄
+- 2026-12-01：遊戲卡片修正：Logo 和按鈕不再蓋在影片上（寬螢幕改左右分欄、手機和中等寬度改上下排），英雄和技能完整可見。
 - 2026-12-01：遊戲卡片改「電影海報」風（Pai 選 A）：影片滿版淡入黑底、像素遊戲 Logo（ALPHA 白／POTATO 金）疊在畫面上、金色「開始玩」＋文字連結「更新內容」；更新內容視窗、裝置圖示改成同一套黑金；新精華影片 v3（16:9＋正方形兩版，無縫循環）；修正切換 App／分頁回來影片停住（回來會接著播＋播完保險重播）。
 - 2026-11-27：首頁改成遊戲色系（Pai OK）：黑底＋遊戲同款彩色星點、圓頂綠樹（前後兩層）、泥土地、飄落綠葉＋金色螢火蟲、標題黑綠陰影＋柔光（無邊框光暈）。
 - 2026-11-27：首頁第三版（Pai OK）：夜空櫻花場景（雲、前後兩層櫻花樹、飄落花瓣、紫色光暈）、白字像素標題逐字波浪跳動＋雙層半透明陰影、米色面板外框（參考 Pai 給的像素遊戲 UI）、裝置圖示淡藍螢幕、綠色「開始玩」。
@@ -126,7 +127,7 @@
 
 ## 首頁設計備忘（2026-12-01 更新）
 - 組裝：tools/build3.py 把 v3_head.html＋v3_style_body.html＋v3_script.html 的 @@佔位符@@ 換掉 → index.html。標題、樹、圖示 SVG 來自 tools/pixgen3.py（→ pix3.json）；遊戲 Logo 來自 tools/pixlogo.py（→ logo.json）。改設計請改這些檔再重跑，不要直接手改 index.html 的 SVG。tools/ 在 .assetsignore，不會公開成網頁。
-- 遊戲卡片（.ka，電影海報風）：手機影片正方形、資訊在下方疊在淡出的黑底上；電腦（≥700px）影片 16:9、資訊在左側漸層上。games.json 的 media 有兩組：poster/mp4/webm（16:9）、posters/mp4s/webms（正方形）；LOGOS 物件依遊戲 id 放 Logo，沒有就顯示文字名稱。
+- 遊戲卡片（.ka，電影海報風）：**文字不蓋在影片上**（Pai 12/1：Logo 擋到英雄和技能）。手機（≤699px）正方形影片在上、資訊在下；700～899px 16:9 影片在上、資訊在下；≥900px 左邊資訊欄（34%）、右邊完整 16:9 影片（66%），影片左緣 9% 淡入黑底。games.json 的 media 有兩組：poster/mp4/webm（16:9）、posters/mp4s/webms（正方形）；LOGOS 物件依遊戲 id 放 Logo，沒有就顯示文字名稱。
 - 精華影片：tools/rec.py（接管遊戲時鐘逐格錄製、隱藏介面、英雄機器人自動打、英雄不會倒；場景表在檔案裡）＋ tools/cut.py（場景間 0.3 秒交叉淡化，最後一段淡回第一段＝無縫循環）。用法：`GAME_HTML=遊戲index.html的絕對路徑 python3 tools/rec.py all`（正方形版再加 `VW=720 VH=720 OUT=frames_sq`），再 `python3 tools/cut.py frames cut`、ffmpeg 轉 mp4（x264 crf 29）＋webm（vp9 crf 41）。錄未上線的版本要先問 Pai。
 - 字型只用 Cubic11；字級只用 12／24／36px。新增文字前先用 fontTools 檢查缺字。
 - 色系跟遊戲一致：底色 #0a0a0a、樹綠 #2c3b24～#a6c97c、樹幹 #3d3021、新芽綠 #29713c、金 #f2c84b。
