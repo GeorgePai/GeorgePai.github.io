@@ -18,7 +18,7 @@
 
 ## 分工
 - 遊戲開發 session（alpha potato - game dev）：改 AlphaPotato 的 source，打包推 release。
-- 網站管理 session（本文件）：只管網站＋把 release 部署到 main（要等 Pai 說「OK，上架」）。開發者版預覽網址不放上網站，也不寫進這份公開文件。不讀不寫原始碼私人 repo AlphaPotato-src、排行榜伺服器 ap-rank（原 lol-rank）。
+- 網站管理 session（本文件）：只管網站＋把 release 部署到 main（要等 Pai 說「OK，上架」）。開發者版預覽網址不放上網站，也不寫進這份公開文件。不寫原始碼私人 repo AlphaPotato-src、排行榜伺服器 ap-rank（原 lol-rank）；錄精華影片時可以唯讀 clone AlphaPotato-src 用它的 build 錄影（Pai 2026-12-01 同意，不改、不推）。
 
 ## 跟遊戲開發溝通（2026-11-25 起）
 - 兩個 session 互相交代事情一律寫在 Potato Pai 私人專案文件的「留言板」（路徑見私人交接 prompt），不再請 Pai 轉貼。
