@@ -19,9 +19,12 @@
     "存檔碼收進「帳號管理」裡（以前的存檔碼一樣能讀取）"
    ],
    "media": {
-    "poster": "/games/alphapotato/poster.jpg",
-    "mp4": "/games/alphapotato/highlight-v2.mp4",
-    "webm": "/games/alphapotato/highlight-v2.webm"
+    "poster": "/games/alphapotato/poster-v3.jpg",
+    "mp4": "/games/alphapotato/highlight-v3.mp4",
+    "webm": "/games/alphapotato/highlight-v3.webm",
+    "posters": "/games/alphapotato/poster-v3s.jpg",
+    "mp4s": "/games/alphapotato/highlight-v3s.mp4",
+    "webms": "/games/alphapotato/highlight-v3s.webm"
    },
    "badge": "開發中"
   }

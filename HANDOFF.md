@@ -30,7 +30,7 @@
 |---|---|
 | index.html | 整個網站（單檔，含 CSS/JS）：RPG 風標題「Potato Pai」（Lilita One＋雙層框＋流動光澤）＋左右滑遊戲卡片（影片封面、名稱、標籤、開始玩／更新內容） |
 | games.json | 遊戲清單 `{updated, games:[game.json…]}`；icon 改成網站內路徑；**media（poster、mp4、webm）是網站自己加的欄位，從 game.json 重新整理時要保留** |
-| games/alphapotato/highlight-v2.mp4/.webm、poster.jpg | 卡片封面精華影片（約 16 秒、2 MB，實機逐格錄製）與封面圖；換影片要用新檔名，避免快取 |
+| games/alphapotato/highlight-v3.mp4/.webm、poster-v3.jpg（16:9，電腦）＋ highlight-v3s.mp4/.webm、poster-v3s.jpg（正方形，手機） | 卡片精華影片（19 秒、無縫循環，V5.0.6 實機逐格錄製：芽芽田、造型商店、梅雨竹林、無盡模式、雷鳴高原、黃沙遺跡、幽冥深淵）；手機寬度 ≤699px 自動用正方形版（遊戲照正方形畫面排版，文字不會被切掉）。換影片要用新檔名，避免快取 |
 | assets/lilita-one.woff2 | 標題字體 Lilita One（SIL OFL，授權檔 lilita-one-LICENSE.txt） |
 | games/<id>/icon-512.png | 從遊戲 release 複製來的圖示 |
 | assets/cubic11.woff2 | 俐方體 11 號（從遊戲 index.html 的 G_FONT 抽出的子集，5658 字；缺字自動用系統字型） |
@@ -83,6 +83,7 @@
 - 回滾：main 退回前一個 deploy commit 再推（先問 Pai）。
 
 ## 部署紀錄
+- 2026-12-01：遊戲卡片改「電影海報」風（Pai 選 A）：影片滿版淡入黑底、像素遊戲 Logo（ALPHA 白／POTATO 金）疊在畫面上、金色「開始玩」＋文字連結「更新內容」；更新內容視窗、裝置圖示改成同一套黑金；新精華影片 v3（16:9＋正方形兩版，無縫循環）；修正切換 App／分頁回來影片停住（回來會接著播＋播完保險重播）。
 - 2026-11-27：首頁改成遊戲色系（Pai OK）：黑底＋遊戲同款彩色星點、圓頂綠樹（前後兩層）、泥土地、飄落綠葉＋金色螢火蟲、標題黑綠陰影＋柔光（無邊框光暈）。
 - 2026-11-27：首頁第三版（Pai OK）：夜空櫻花場景（雲、前後兩層櫻花樹、飄落花瓣、紫色光暈）、白字像素標題逐字波浪跳動＋雙層半透明陰影、米色面板外框（參考 Pai 給的像素遊戲 UI）、裝置圖示淡藍螢幕、綠色「開始玩」。
 - 2026-11-27：首頁像素風改版（Pai OK）：手繪像素標題 POTATO PAI（多層：色帶＋立體厚度＋黑框＋奶油外緣＋點陣光暈＋反光掃過）、標語「免下載，打開網頁就能玩」＋手機／電腦／直屏／橫屏像素圖示、RPG 視窗外框、卡片只留名稱＋在線人數＋版本＋「開發中」標籤，移除「製作中」卡片與遊戲標籤、頁尾加聯絡信箱。
@@ -123,10 +124,11 @@
   3. 網站檔案備份到 Mac 的 PotatoPai/site/。
   4. 回覆 Pai：交接 prompt 全文放在一個程式碼區塊方便複製，附 HANDOFF.md 連結，提醒舊 session 改名。
 
-## 首頁設計備忘（2026-11-27 第三版）
-- 標題、櫻花樹、雲、裝置圖示都是程式產生的像素 SVG，內嵌在 index.html。產生器 tools/pixgen3.py → pix3.json；組裝 tools/build3.py（把 v3_head.html＋v3_style_body.html＋v3_script.html 的 @@佔位符@@ 換掉，輸出 index.html）。改設計請改這幾個檔再重跑，不要直接手改 index.html 的 SVG。tools/ 在 .assetsignore，不會公開。
+## 首頁設計備忘（2026-12-01 更新）
+- 組裝：tools/build3.py 把 v3_head.html＋v3_style_body.html＋v3_script.html 的 @@佔位符@@ 換掉 → index.html。標題、樹、圖示 SVG 來自 tools/pixgen3.py（→ pix3.json）；遊戲 Logo 來自 tools/pixlogo.py（→ logo.json）。改設計請改這些檔再重跑，不要直接手改 index.html 的 SVG。tools/ 在 .assetsignore，不會公開成網頁。
+- 遊戲卡片（.ka，電影海報風）：手機影片正方形、資訊在下方疊在淡出的黑底上；電腦（≥700px）影片 16:9、資訊在左側漸層上。games.json 的 media 有兩組：poster/mp4/webm（16:9）、posters/mp4s/webms（正方形）；LOGOS 物件依遊戲 id 放 Logo，沒有就顯示文字名稱。
+- 精華影片：tools/rec.py（接管遊戲時鐘逐格錄製、隱藏介面、英雄機器人自動打、英雄不會倒；場景表在檔案裡）＋ tools/cut.py（場景間 0.3 秒交叉淡化，最後一段淡回第一段＝無縫循環）。用法：`GAME_HTML=遊戲index.html的絕對路徑 python3 tools/rec.py all`（正方形版再加 `VW=720 VH=720 OUT=frames_sq`），再 `python3 tools/cut.py frames cut`、ffmpeg 轉 mp4（x264 crf 29）＋webm（vp9 crf 41）。錄未上線的版本要先問 Pai。
 - 字型只用 Cubic11；字級只用 12／24／36px。新增文字前先用 fontTools 檢查缺字。
-- 面板：.win（深色外框）> .bd（米色立體框）> .in（內板）；.hot＝黃色標籤、.go＝綠色。切角 .n2／.n1；像素單位 --u（手機 3px、電腦 4px）。
-- 色系跟遊戲一致：底色 #0a0a0a、樹綠 #2c3b24～#a6c97c、樹幹 #3d3021、新芽綠 #29713c、金 #f2c84b；面板米色＝馬鈴薯色。
-- 動畫：標題字母 .lt 波浪、綠葉 .petals i 飄落、螢火蟲 .petals b 上飄閃爍；prefers-reduced-motion 時全部關閉。（雲的產生器還在 pixgen3.py，目前沒用）
-- games.json 的 badge 欄位（目前「開發中」）顯示成版本右邊的黃色標籤；同步 game.json 時要保留 media 與 badge。
+- 色系跟遊戲一致：底色 #0a0a0a、樹綠 #2c3b24～#a6c97c、樹幹 #3d3021、新芽綠 #29713c、金 #f2c84b。
+- 動畫：標題字母 .lt 波浪、綠葉 .petals i 飄落、螢火蟲 .petals b；prefers-reduced-motion 時全部關閉。影片：回到頁面會接著播、ended 時重播（保險）。
+- games.json 的 badge 欄位（目前「開發中」）顯示成金框小標籤；同步 game.json 時要保留 media 與 badge。

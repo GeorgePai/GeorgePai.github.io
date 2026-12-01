@@ -2,7 +2,8 @@
 @font-face{font-family:Cubic11;src:url(/assets/cubic11.woff2) format("woff2");font-display:swap}
 :root{
   --bg:#0a0a0a;--ink:#23202a;--paper:#f3ecdc;--mute:#a39d8c;--mute2:#4d4a42;
-  --face:#efe3c6;--faceH:#fff8e6;--faceS:#c9b48b;--panel:#f7eedb;--text:#2b2620;
+  --face:#efe3c6;--faceH:#fff8e6;--faceS:#c9b48b;--panel:#f7eedb;--text:#2b2620;--line:rgba(80,60,30,.2);
+  --pf:#a8dc8c;--pfh:#d4f2c1;--pfs:#6aab55;--pt:#1d2a14;--hf:#f7cf4d;--hfh:#ffe891;--hfs:#c99a1e;--hp:#fbdb6e;--ht:#2b2014;--bh:#f6ebd2;--pfhov:#b6e59c;
   --px:Cubic11,"PingFang TC","Noto Sans TC",sans-serif;
   --pad:clamp(20px,5vw,48px);
   --p:5;   /* 標題像素 */
@@ -28,19 +29,6 @@ svg{display:block}
 .n2{clip-path:polygon(0 calc(var(--n)*2),var(--n) calc(var(--n)*2),var(--n) var(--n),calc(var(--n)*2) var(--n),calc(var(--n)*2) 0,calc(100% - var(--n)*2) 0,calc(100% - var(--n)*2) var(--n),calc(100% - var(--n)) var(--n),calc(100% - var(--n)) calc(var(--n)*2),100% calc(var(--n)*2),100% calc(100% - var(--n)*2),calc(100% - var(--n)) calc(100% - var(--n)*2),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)*2) calc(100% - var(--n)),calc(100% - var(--n)*2) 100%,calc(var(--n)*2) 100%,calc(var(--n)*2) calc(100% - var(--n)),var(--n) calc(100% - var(--n)),var(--n) calc(100% - var(--n)*2),0 calc(100% - var(--n)*2))}
 .n1{clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)))}
 
-/* 面板：深色粗外框 → 米色立體框（左上亮、右下暗）→ 內板（內側一圈細線） */
-.win{--n:var(--u);display:block;padding:var(--u);background:var(--ink)}
-.win>.bd{--n:var(--u);display:block;padding:var(--bw,var(--u));background:var(--f,var(--face));
-  box-shadow:inset var(--u) var(--u) 0 var(--fh,var(--faceH)),inset calc(var(--u)*-1) calc(var(--u)*-1) 0 var(--fs,var(--faceS))}
-.win>.bd>.in{display:block;background:var(--pn,var(--panel));color:var(--text);box-shadow:inset 0 0 0 2px rgba(80,60,30,.2)}
-.hot{--f:#f7cf4d;--fh:#ffe891;--fs:#c99a1e;--pn:#fbdb6e}
-.go{--f:#a8dc8c;--fh:#d4f2c1;--fs:#6aab55;--pn:#b5e39b}
-
-/* 白字粗黑邊 */
-.stroke{--f2:2px;color:#fff;text-shadow:
-  var(--f2) 0 #1d1820,calc(var(--f2)*-1) 0 #1d1820,0 var(--f2) #1d1820,0 calc(var(--f2)*-1) #1d1820,
-  var(--f2) var(--f2) #1d1820,calc(var(--f2)*-1) var(--f2) #1d1820,var(--f2) calc(var(--f2)*-1) #1d1820,calc(var(--f2)*-1) calc(var(--f2)*-1) #1d1820,
-  0 calc(var(--f2)*2) #1d1820,var(--f2) calc(var(--f2)*2) #1d1820,calc(var(--f2)*-1) calc(var(--f2)*2) #1d1820}
 /* 白字＋柔和陰影（跟標題同一套） */
 .soft{color:#fff;text-shadow:2px 2px 0 rgba(14,26,13,.95),4px 5px 0 rgba(0,0,0,.45)}
 
@@ -86,41 +74,47 @@ svg{display:block}
 .rule{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 18px}
 .rule i{display:block;height:2px;width:clamp(40px,14vw,96px);background:repeating-linear-gradient(90deg,#6fbf5a 0 4px,transparent 4px 8px);opacity:.8}
 .rule b{display:block;width:6px;height:6px;background:#f2c84b;box-shadow:0 0 0 2px var(--bg),0 0 0 4px #29713c}
-.devices{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:400px}
+.devices{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:420px}
 @media (min-width:820px){.devices{max-width:520px}}
-.devices .in{display:flex!important;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px}
+.devices li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;color:#cfc8b6}
+.devices li+li{box-shadow:-2px 0 0 #232323}
 .ic{width:32px;height:32px}
 @media (min-width:820px){.ic{width:48px;height:48px}}
 .devices em{font-style:normal}
 
-/* 遊戲卡片 */
+/* 遊戲卡片：電影海報風——影片滿版、往下（電腦版往左）淡入黑底，遊戲 Logo 疊在畫面上 */
 main{width:100%;padding:clamp(36px,6vh,56px) var(--pad) 0;display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
-.card{width:min(100%,720px);--bw:calc(var(--u)*2)}
-.card>.bd>.in{display:flex!important;flex-direction:column}
-.media{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden;border-bottom:var(--u) solid var(--ink)}
-.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
-.media video{opacity:0;transition:opacity .5s}
-.media video.ready{opacity:1}
-.info{display:grid;gap:14px;padding:18px clamp(14px,3vw,26px) clamp(16px,3vw,24px)}
-.name{margin:0 0 2px;font-size:24px;line-height:1.3;font-weight:normal}
-@media (min-width:600px){.name{font-size:36px}}
-.stats{display:flex;flex-wrap:wrap;gap:8px}
-.chip>.bd>.in{display:flex!important;align-items:center;gap:8px;height:30px;padding:0 12px;white-space:nowrap}
-.led{display:block;width:8px;height:8px;background:#9a927f}
+.ka{position:relative;width:min(100%,960px);background:#070707;--n:var(--u);clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));--lp:4}
+@media (min-width:700px){.ka{--lp:6}}
+.ka-media{position:relative;display:block;overflow:hidden;background:#000;aspect-ratio:1/1}
+@media (min-width:700px){.ka-media{aspect-ratio:16/9}}
+.ka-media img,.ka-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.ka-media video{opacity:0;transition:opacity .5s}
+.ka-media video.ready{opacity:1}
+.ka-media::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(7,7,7,0) 42%,rgba(7,7,7,.6) 72%,#070707 100%)}
+@media (min-width:700px){.ka-media::after{background:linear-gradient(90deg,rgba(7,7,7,.94) 0%,rgba(7,7,7,.72) 30%,rgba(7,7,7,0) 64%),linear-gradient(to bottom,rgba(7,7,7,0) 62%,rgba(7,7,7,.55) 100%)}}
+.ka-info{position:relative;z-index:3;margin-top:calc(var(--lp)*-17px);padding:0 20px 22px;display:grid;gap:16px}
+@media (min-width:700px){.ka-info{position:absolute;left:0;top:0;bottom:0;width:48%;margin:0;padding:40px 36px;align-content:end}}
+.ka-logo{margin:0;line-height:0}
+.ka-logo svg{display:block;width:calc(var(--w)*var(--lp)*1px);height:calc(var(--h)*var(--lp)*1px)}
+.ka-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:#ddd6c4}
+.ka-meta .sep{display:block;width:4px;height:4px;background:#55504a}
+.ka-meta [data-on]{display:inline-flex;align-items:center;gap:8px}
+.ka-tag{padding:3px 8px;color:#f2c84b;box-shadow:inset 0 0 0 2px #f2c84b}
+.led{display:block;width:8px;height:8px;background:#6e695e}
 .led.on{background:#3fae3a;animation:led 1.6s steps(1) infinite}
 @keyframes led{50%{background:#8fdc7f}}
 @media (prefers-reduced-motion:reduce){.led.on{animation:none}}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.btn{--n:var(--u);display:block;padding:var(--u);background:var(--ink);border:0;font:inherit;text-decoration:none;cursor:pointer}
-.btn>span{--n:var(--u);display:flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 8px;font-size:24px;line-height:1;white-space:nowrap;
-  color:var(--text);background:var(--face);box-shadow:inset 0 var(--u) 0 var(--faceH),inset 0 calc(var(--u)*-1) 0 var(--faceS)}
-.btn:hover>span{background:#f6ebd2}
-.btn:active>span{transform:translateY(2px);box-shadow:inset 0 calc(var(--u)*-1) 0 var(--faceS)}
-.btn.primary>span{color:#1d2a14;background:#a8dc8c;box-shadow:inset 0 var(--u) 0 #d4f2c1,inset 0 calc(var(--u)*-1) 0 #6aab55}
-.btn.primary:hover>span{background:#b6e59c}
-.btn.primary:active>span{box-shadow:inset 0 calc(var(--u)*-1) 0 #6aab55}
-.btn svg{width:12px;height:12px;flex:none}
-@media (max-width:400px){.btn>span{font-size:12px;height:44px}.stats{gap:6px}.chip>.bd>.in{padding:0 8px;gap:6px}}
+.ka-btns{display:flex;align-items:center;gap:20px}
+.ka-play{--n:3px;clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));flex:1;max-width:260px;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border:0;cursor:pointer;
+  font:inherit;font-size:24px;line-height:1;white-space:nowrap;color:#1f1606;background:#f2c84b;text-decoration:none;box-shadow:inset 0 3px 0 #ffe28a,inset 0 -3px 0 #a87a1c}
+.ka-play:hover{background:#f7d464}
+.ka-play:active{transform:translateY(2px);box-shadow:inset 0 -3px 0 #a87a1c}
+.ka-play svg{width:12px;height:12px;flex:none}
+.ka-more{background:none;border:0;font:inherit;font-size:12px;color:#ddd6c4;cursor:pointer;padding:6px 0;box-shadow:inset 0 -2px 0 #55504a;white-space:nowrap}
+.ka-more:hover{color:#fff;box-shadow:inset 0 -2px 0 #f2c84b}
+@media (max-width:400px){.ka-play{font-size:12px;height:44px}}
 
 /* 頁尾 */
 footer{margin-top:auto;width:100%;padding:clamp(56px,10vh,96px) var(--pad) 28px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mute);text-align:center}
@@ -131,17 +125,23 @@ footer a:hover{color:#fff}
 .cr{display:inline-flex;align-items:center;gap:6px}
 .copy{width:9px;height:9px;flex:none}
 
-/* 更新內容 */
-.mask{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center;padding:16px}
+/* 更新內容視窗：跟卡片同一套黑底＋金色 */
+.mask{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.78);display:none;align-items:flex-end;justify-content:center;padding:16px}
 .mask.show{display:flex}
 @media (min-width:600px){.mask{align-items:center}}
-.sheet{width:100%;max-width:520px;--bw:calc(var(--u)*2)}
-.sheet>.bd>.in{max-height:calc(100svh - 64px);overflow:auto;padding:22px 20px 20px}
-.sheet h3{margin:0 0 6px;font-size:24px;line-height:1.3;font-weight:normal}
-.sheet .when{margin:0 0 14px;color:#7a6f5c}
-.sheet ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:10px}
-.sheet li{position:relative;padding-left:16px;line-height:1.75}
-.sheet li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:6px;background:#29713c}
+.sheet{--n:var(--u);clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));width:100%;max-width:520px;background:#0e0e0e;box-shadow:inset 0 0 0 2px #2c2a26}
+.sheet-in{max-height:calc(100svh - 64px);overflow:auto;padding:24px 22px 20px}
+.sheet h3{margin:0 0 6px;font-size:24px;line-height:1.3;font-weight:normal;color:#fff}
+.sheet .when{margin:0 0 16px;color:#8a857a}
+.sheet ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:10px}
+.sheet li{position:relative;padding-left:16px;line-height:1.75;color:#ddd6c4}
+.sheet li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:6px;background:#f2c84b}
+.sheet-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sheet-btns .ka-play{max-width:none}
+.ka-ghost{--n:3px;clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));display:flex;align-items:center;justify-content:center;height:52px;border:0;cursor:pointer;font:inherit;font-size:24px;line-height:1;
+  color:#ddd6c4;background:#141414;box-shadow:inset 0 0 0 3px #3a3732}
+.ka-ghost:hover{background:#1c1c1c;color:#fff}
+@media (max-width:400px){.ka-ghost{font-size:12px;height:44px}}
 </style>
 </head>
 <body>
@@ -157,10 +157,10 @@ footer a:hover{color:#fff}
     <p class="pitch soft">免下載，打開網頁就能玩</p>
     <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
     <ul class="devices" aria-label="支援的裝置與方向">
-      <li class="win n2"><div class="bd n1"><div class="in">@@phone@@<em>手機</em></div></div></li>
-      <li class="win n2"><div class="bd n1"><div class="in">@@pc@@<em>電腦</em></div></div></li>
-      <li class="win n2"><div class="bd n1"><div class="in">@@tall@@<em>直屏</em></div></div></li>
-      <li class="win n2"><div class="bd n1"><div class="in">@@wide_ic@@<em>橫屏</em></div></div></li>
+      <li>@@phone@@<em>手機</em></li>
+      <li>@@pc@@<em>電腦</em></li>
+      <li>@@tall@@<em>直屏</em></li>
+      <li>@@wide_ic@@<em>橫屏</em></li>
     </ul>
   </div>
 </header>
@@ -173,11 +173,11 @@ footer a:hover{color:#fff}
 </footer>
 
 <div class="mask" id="mask" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="sheet win n2"><div class="bd n1"><div class="in">
-    <h3 id="mTitle" class="stroke"></h3>
+  <div class="sheet"><div class="sheet-in">
+    <h3 id="mTitle"></h3>
     <p class="when" id="mWhen"></p>
     <ul id="mNotes"></ul>
-    <div class="btns"><button class="btn n2" id="mClose" type="button"><span class="n1">關閉</span></button><a class="btn primary n2" id="mPlay" href="#"><span class="n1">開始玩</span></a></div>
-  </div></div></div>
+    <div class="sheet-btns"><button class="ka-ghost" id="mClose" type="button">關閉</button><a class="ka-play" id="mPlay" href="#">開始玩</a></div>
+  </div></div>
 </div>
 
