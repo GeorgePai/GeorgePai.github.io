@@ -9,6 +9,7 @@
   - Worker「alphapotato」：連 AlphaPotato main（根目錄 /），設定在 main 的 wrangler.toml（建置時把檔案複製到 dist/AlphaPotato/）。路由 potatopai.com/AlphaPotato*（比網站的路由精確，優先）。
   - DNS：potatopai.com、www 都是 A 192.0.2.1（Proxied，只是讓流量進 Cloudflare）；轉址規則「Redirect from WWW to root」。
   - 網域在 Cloudflare 註冊（自動續約，每年 $11.17）。
+  - **m/＝社群開發的上傳暫存區**（Pai 2026-12-09 同意）：社群開發把 Pai 已 OK 的圖片、影片放這裡，內建瀏覽器從 potatopai.com 同網域讀檔再傳到各社群平台，傳完就刪。網站不連結這個資料夾；請不要把 m/ 加進 .assetsignore，也不要動裡面的檔案。單檔要小於 25 MiB（Workers 靜態檔案上限）。
 - 舊網址 GitHub Pages 不另外處理（Pai 2026-11-25 決定），但因為是同一個 repo，會跟著一起更新。主網址一律是 potatopai.com。
 
 ## 舊網址（GitHub Pages）
