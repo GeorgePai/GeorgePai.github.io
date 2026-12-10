@@ -185,7 +185,7 @@ footer a:hover{color:#fff}
   color:#ddd6c4;background:#141414;box-shadow:inset 0 0 0 3px #3a3732}
 .ka-ghost:hover{background:#1c1c1c;color:#fff}
 @media (max-width:400px){.ka-ghost{font-size:12px;height:44px}}
-/* 首頁公告（2026-12-09 起 30 天，data-until 到期後自動拿掉）：手機上下排置中，電腦一行 */
+/* 首頁公告（30 天，data-until 到期後自動拿掉）：放在遊戲卡片下面（Pai 12/10：不要夾在標題和遊戲入口之間）；手機上下排置中，電腦一行 */
 .notice{--n:var(--u);clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));
   width:min(calc(100% - var(--pad)*2),960px);margin:clamp(28px,5vh,44px) 0 0;padding:14px 20px;background:#0e0e0e;box-shadow:inset 0 0 0 2px #2c2a26;
   display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#ddd6c4}
@@ -222,13 +222,13 @@ footer .legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:cen
   </div>
 </header>
 
+<main id="games" aria-label="遊戲" data-aria-en="Games"></main>
+
 <aside class="notice" id="notice" data-until="2027-01-09" aria-label="公告" data-aria-en="Notice">
   <span class="nt-tag"><span data-l="zh">公告</span><span data-l="en">Notice</span></span>
   <p><span data-l="zh">12/10 隱私權政策更新，使用條款與退款規則上線</span><span data-l="en">Dec 10: Privacy Policy updated, Terms of Use and Refund Policy now live</span></p>
   <nav class="nt-links"><a href="/privacy/"><span data-l="zh">隱私權政策</span><span data-l="en">Privacy Policy</span></a><a href="/terms/"><span data-l="zh">使用條款</span><span data-l="en">Terms of Use</span></a><a href="/refund/"><span data-l="zh">退款規則</span><span data-l="en">Refund Policy</span></a></nav>
 </aside>
-
-<main id="games" aria-label="遊戲" data-aria-en="Games"></main>
 
 <footer>
   <section class="follow" aria-labelledby="flH">

@@ -87,6 +87,7 @@
 - 回滾：main 退回前一個 deploy commit 再推（先問 Pai）。
 
 ## 部署紀錄
+- 2026-12-10：頁尾加「追蹤我們」社群連結（YouTube、Instagram、Threads、TikTok、Facebook，官方圖示原色版；Pai 23:19 說可以）；首頁公告移到遊戲卡片下面（Pai 23:19：不要夾在網站標題和遊戲入口之間）。
 - 2026-12-10：網站正方形 logo 換成夜光像素 pp＋波塔（Pai 21:14 選 A 夜光像素＋右上換波塔；22:24 說只換正方形 logo、字標不換）：assets/icon-32（分頁）、icon-180（iOS 主畫面）、新增 icon-192（Android），棕色馬鈴薯圖示停用；頁面連結加 ?v=2。產生工具 tools/logo/。
 - 2026-12-10：AlphaPotato main ← release（**V5.1**＝V5.0.14～V5.0.24＋英文版、Discord 登入、造型商店；新資料夾 prev/ 關卡預覽圖；Pai 說「照留言板 20:55 那則部署」），commit 9e2638b。網站同時上線：**使用條款 /terms/、退款規則 /refund/**（新頁）、**隱私權政策更新**（Discord、付款資料、國家／地區等）、首頁公告（30 天，2027/1/9 自動消失）、頁尾加條款／退款連結、分級標示加未成年那行、英文版卡片拿掉「Game text: Traditional Chinese」、進遊戲的連結帶網站語言（?lang=en／zh）、更新內容視窗打開時從第一條開始看。條款版本 2026-12-10（遊戲開發的 TERMS_V 同一個）。
 - 2026-12-08：AlphaPotato main ← release（**V5.0.13**：一般提示點了不再跳排行榜；玩家版造型商店跟著營運中心的商店模式，測試中只有測試帳號看得到購買、一般玩家照舊「準備中」；Pai 說「上架 V5.0.13」），commit f079193。網站 games.json 跟著換版本與更新內容（notes／notes_en）。
@@ -120,7 +121,7 @@
 - 之後可選：首頁顯示登入狀態。
 - VPS 壓力測試：先等等。Workers Paid：每日請求接近 5 萬次再提醒 Pai。
 - 網站自己的圖示目前沿用 Alpha Potato 圖示，要不要做 Potato Pai 專屬圖示。
-- 2026-12-10 Pai：網站放各社群平台連結小圖示，**要用各平台官方圖示**（不要自己畫）。Pai 已從官方品牌頁下載到 Mac 桌面 Claude/social_app_logo；做好預覽給 Pai 看，OK 才上線。（logo：正方形已換，見部署紀錄；字標不換）
+- 頁尾 Facebook 連結目前是 profile.php?id=61597223045523；社群開發在留言板說粉專設好 potatopai.gaming 後，改成 https://www.facebook.com/potatopai.gaming（tools/v3_style_body.html 頁尾「追蹤我們」）。
 
 ## 工作規則
 - 回覆繁中、結論先講、精簡，每次附網站與相關連結。
@@ -147,6 +148,6 @@
 - games.json 的 badge 欄位（目前「開發中」／英文 badge_en「Beta」，英文太長會讓電腦版資訊欄比影片高）顯示成金框小標籤；同步 game.json 時要保留 media、badge、badge_en、rating（lang_note_en 已拿掉：遊戲 V5.1 起有英文介面）。
 - 分級標示（2026-12-02，遊戲軟體分級管理辦法第 11～13 條：連結旁明顯標示、保護級圖示至少 45×45）：games.json 的 `rating`（img、alt、alt_en、zh[]、en[]）→ 卡片最下面一整條 .ka-rate；手機置中，電腦（≥900px）跨兩欄靠左。英文版的 lang_note_en 也放在這條（不放資訊欄，免得資訊欄比影片高、影片下面多一條空白）。改卡片內容後要量：電腦版每個寬度（900～1280）資訊欄內容高度都要小於影片高度。
 - 法律頁（2026-12-10）：隱私權、使用條款、退款規則的中英全文在 tools/legal/（gen.py 產生三頁）；專案文件 claude/privacy-payment-draft.md、terms-draft.md、refund-draft.md 有同一份中文＋英文（Markdown）。經營者名字公開一律用英文名（見條款第 1 節）。
-- 首頁公告（.notice，v3_style_body.html）：`data-until` 到期（台灣時間）就自動拿掉；新公告改文字和日期即可。
+- 首頁公告（.notice，v3_style_body.html）：放在遊戲卡片下面、頁尾上面（Pai 12/10：不要夾在網站標題和遊戲入口之間）；`data-until` 到期（台灣時間）就自動拿掉；新公告改文字和日期即可。
 - 進遊戲的連結（卡片影片、開始玩、更新內容視窗的開始玩）都有 `data-game`，applyLang() 會帶上網站目前語言 `?lang=en／zh`（遊戲 V5.1 起看網址參數）。
 - 語言（2026-12-02）：右上角「中文｜EN」。中英文字都寫在頁面裡（`data-l="zh"`／`data-l="en"`），CSS 依 `<html lang>` 只顯示一種，切換不用重新載入；動態產生的文字用 v3_script.html 的 `L2(中文, 英文)`。語言決定順序：網址 `?lang=zh|en` ＞ localStorage `pp_lang` ＞ 瀏覽器語言（zh 開頭用中文，其他用英文），在 `<head>` 一開始就決定（不會先閃中文）。aria-label 用 `data-aria-en` 存英文。英文用 Cubic11 的英文字（沒有彎引號 ’“”、–、•、©：只用直引號 ' "）。遊戲本身只有中文 → 英文版卡片顯示 games.json 的 `lang_note_en`（遊戲有英文後拿掉）。
