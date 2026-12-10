@@ -37,6 +37,7 @@
 | assets/cubic11.woff2 | 俐方體 11 號（從遊戲 index.html 的 G_FONT 抽出的子集，5658 字；缺字自動用系統字型） |
 | assets/icon-32.png / icon-180.png / icon-192.png | 網站正方形 logo（夜光像素 pp＋波塔，2026-12-10 換上）：icon-32＝分頁小圖示（小版 p、波塔原尺寸、無外框）、icon-180＝iOS 主畫面（滿版正方形，iOS 自己切圓角）、icon-192＝Android。用 `python3 tools/logo/render_px.py <資料夾>` 產生（p 依 Pixelify Sans 700 字形換成點陣、波塔取自遊戲原始像素 16×18，每個尺寸都是整數像素，兩個 p 一模一樣）。網頁連結帶 `?v=2` 避開舊快取，**之後換圖要把版本號加 1**（templates：tools/v3_head.html、tools/legal/tpl.html，另有 move/index.html）。字標（文字版 logo）Pai 12/10 決定不換 |
 | stats/ | 瀏覽人數伺服器 pp-stats（Cloudflare Worker＋D1） |
+| assets/social/ | 頁尾「追蹤我們」五個社群連結的圖示（YouTube、Instagram、Threads、TikTok、Facebook）：Pai 2026-12-10 從各平台官方品牌頁下載（Mac 桌面 Claude/social_app_logo），**只裁掉檔案四周空白、縮尺寸，不改色、不重畫**。規定：Instagram 圖示至少 29px、YouTube 圖示至少 24px 高且只能連到頻道、Facebook 只能用藍色版（白底藍字版要放藍底，深色底不能用）、TikTok 用官方全彩版（黑圓底）；旁邊放其他社群時要有「追蹤我們／Follow us」這類標題。FB 粉專設好 potatopai.gaming 後要改連結 |
 | assets/rating-6plus.png | 遊戲分級：官方保護級標識（遊戲開發從數位娛樂軟體分級查詢網下載、私人 repo assets/rating/ 的 master 縮成 144×144），卡片上顯示 48 CSS px（法規至少 45×45） |
 | privacy/index.html | 隱私權政策頁（2026-11-25 上線；2026-12-02 換 V5.0 版；2026-12-10 更新：Discord、付款資料、國家／地區，現在由 tools/legal/gen.py 產生；首頁底部有連結）。內容依 pp-account 實際做法；**網址不可改**（已填進 Google 登入同意畫面）。中英兩版在同一頁（data-l="zh"／"en"），英文版註明以中文版為準；**改內容時兩版一起改** |
 | terms/index.html、refund/index.html | 使用條款、退款規則（2026-12-10 上線，中英同一頁，中文為準）。**不要手改**：改 tools/legal/ 的中英片段（*.zh.html／*.en.html）再跑 `python3 tools/legal/gen.py .`，三頁（含 privacy/）一起產生；版型來自 tools/legal/tpl.html（隱私權頁的外框）。條款改版要改「條款版本」並在留言板告訴遊戲開發改 TERMS_V，還要照條款第 10 節公告＋通知。 |

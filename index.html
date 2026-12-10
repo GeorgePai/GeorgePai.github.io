@@ -197,6 +197,15 @@ footer a:hover{color:#fff}
 .dot{width:4px;height:4px;background:var(--mute2);display:inline-block}
 .cr{display:inline-flex;align-items:center;gap:6px}
 .copy{width:9px;height:9px;flex:none}
+/* 社群連結（官方圖示，原色；圖示本身不改色、不加特效，滑過只換文字顏色） */
+.follow{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0 0 18px;width:100%}
+.fl-h{margin:0;font:inherit;color:var(--mute)}
+.fl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:min(100%,400px)}
+.fl a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0;min-width:0}
+.fl-i{height:32px;display:flex;align-items:center;justify-content:center}
+.fl-i img{display:block;height:32px;width:auto}
+.fl-i img.yt{height:25px}
+.fl a:hover,.fl a:focus-visible{color:#fff}
 
 /* 更新內容視窗：跟卡片同一套黑底＋金色 */
 .mask{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.78);display:none;align-items:flex-end;justify-content:center;padding:16px}
@@ -261,6 +270,10 @@ footer .legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:cen
 <main id="games" aria-label="遊戲" data-aria-en="Games"></main>
 
 <footer>
+  <section class="follow" aria-labelledby="flH">
+    <h2 class="fl-h" id="flH"><span data-l="zh">追蹤我們</span><span data-l="en">Follow us</span></h2>
+    <nav class="fl" aria-labelledby="flH"><a href="https://www.youtube.com/@potatopai_gaming" target="_blank" rel="noopener"><span class="fl-i"><img class="yt" src="/assets/social/youtube.svg" alt="" width="36" height="25"></span><span>YouTube</span></a><a href="https://www.instagram.com/potatopai_gaming/" target="_blank" rel="noopener"><span class="fl-i"><img src="/assets/social/instagram.png" alt="" width="32" height="32"></span><span>Instagram</span></a><a href="https://www.threads.com/@potatopai_gaming" target="_blank" rel="noopener"><span class="fl-i"><img src="/assets/social/threads.svg" alt="" width="29" height="32"></span><span>Threads</span></a><a href="https://www.tiktok.com/@potatopai_gaming" target="_blank" rel="noopener"><span class="fl-i"><img src="/assets/social/tiktok.png" alt="" width="32" height="32"></span><span>TikTok</span></a><a href="https://www.facebook.com/profile.php?id=61597223045523" target="_blank" rel="noopener"><span class="fl-i"><img src="/assets/social/facebook.svg" alt="" width="32" height="32"></span><span>Facebook</span></a></nav>
+  </section>
   <nav class="legal"><a href="/terms/"><span data-l="zh">使用條款</span><span data-l="en">Terms of Use</span></a><i class="dot" aria-hidden="true"></i><a href="/refund/"><span data-l="zh">退款規則</span><span data-l="en">Refund Policy</span></a><i class="dot" aria-hidden="true"></i><a href="/privacy/"><span data-l="zh">隱私權政策</span><span data-l="en">Privacy Policy</span></a></nav>
   <nav><a href="mailto:potatopai.0930@gmail.com"><span data-l="zh">聯絡我們</span><span data-l="en">Contact</span> potatopai.0930@gmail.com</a></nav>
   <div class="meta"><span class="cr"><svg class="copy" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 0h5v1H2zM1 1h1v1H1zM7 1h1v1H7zM0 2h1v5H0zM8 2h1v5H8zM3 2h3v1H3zM2 3h1v3H2zM3 6h3v1H3zM1 7h1v1H1zM7 7h1v1H7zM2 8h5v1H2z"/></svg><span class="sr">©</span><span>2026 Potato Pai<span data-l="zh"> 保留所有權利</span><span data-l="en">. All rights reserved.</span></span></span><i class="dot" id="vwDot" aria-hidden="true" hidden></i><span id="vw" hidden><span data-l="zh">瀏覽 </span><b id="views" style="font-weight:normal;color:#d8d1bf"></b><span data-l="zh"> 次</span><span data-l="en"> views</span></span></div>
