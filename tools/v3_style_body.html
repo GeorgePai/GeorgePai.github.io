@@ -187,6 +187,8 @@ footer a:hover{color:#fff}
 .nt-links a:hover{color:#ffe28a;box-shadow:inset 0 -2px 0 #f2c84b}
 @media (min-width:900px){.notice{flex-direction:row;justify-content:center;gap:16px;padding:12px 24px}}
 footer .legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px}
+/* 拿不到數字時整個藏起來（不顯示「—」） */
+.ka-meta [hidden],footer [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -222,7 +224,7 @@ footer .legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:cen
 <footer>
   <nav class="legal"><a href="/terms/"><span data-l="zh">使用條款</span><span data-l="en">Terms of Use</span></a><i class="dot" aria-hidden="true"></i><a href="/refund/"><span data-l="zh">退款規則</span><span data-l="en">Refund Policy</span></a><i class="dot" aria-hidden="true"></i><a href="/privacy/"><span data-l="zh">隱私權政策</span><span data-l="en">Privacy Policy</span></a></nav>
   <nav><a href="mailto:potatopai.0930@gmail.com"><span data-l="zh">聯絡我們</span><span data-l="en">Contact</span> potatopai.0930@gmail.com</a></nav>
-  <div class="meta"><span class="cr"><svg class="copy" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 0h5v1H2zM1 1h1v1H1zM7 1h1v1H7zM0 2h1v5H0zM8 2h1v5H8zM3 2h3v1H3zM2 3h1v3H2zM3 6h3v1H3zM1 7h1v1H1zM7 7h1v1H7zM2 8h5v1H2z"/></svg><span class="sr">©</span><span>2026 Potato Pai<span data-l="zh"> 保留所有權利</span><span data-l="en">. All rights reserved.</span></span></span><i class="dot" aria-hidden="true"></i><span><span data-l="zh">瀏覽 </span><b id="views" style="font-weight:normal;color:#d8d1bf">—</b><span data-l="zh"> 次</span><span data-l="en"> views</span></span></div>
+  <div class="meta"><span class="cr"><svg class="copy" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 0h5v1H2zM1 1h1v1H1zM7 1h1v1H7zM0 2h1v5H0zM8 2h1v5H8zM3 2h3v1H3zM2 3h1v3H2zM3 6h3v1H3zM1 7h1v1H1zM7 7h1v1H7zM2 8h5v1H2z"/></svg><span class="sr">©</span><span>2026 Potato Pai<span data-l="zh"> 保留所有權利</span><span data-l="en">. All rights reserved.</span></span></span><i class="dot" id="vwDot" aria-hidden="true" hidden></i><span id="vw" hidden><span data-l="zh">瀏覽 </span><b id="views" style="font-weight:normal;color:#d8d1bf"></b><span data-l="zh"> 次</span><span data-l="en"> views</span></span></div>
 </footer>
 
 <div class="mask" id="mask" role="dialog" aria-modal="true" aria-labelledby="mTitle">

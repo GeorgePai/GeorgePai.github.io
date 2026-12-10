@@ -1,6 +1,7 @@
 // pp-stats：Potato Pai 網站瀏覽人數
 // POST /hit  記一次瀏覽，回傳 {ok:1, views}
 // GET  /stats 回傳 {ok:1, views}
+// 也接 potatopai.com/views/hit、/views/stats（wrangler.toml 的 routes）
 // 前端已用 localStorage 擋「同一裝置 30 分鐘內只算一次」；這裡再用記憶體擋同 IP 30 分鐘內重複寫入。
 const ORIGINS = ["https://potatopai.com", "https://georgepai.github.io"];
 const DEDUP_MS = 30 * 60 * 1000;
@@ -29,7 +30,8 @@ const read = async db => (await db.prepare("SELECT v FROM counters WHERE k='view
 
 export default {
   async fetch(req, env) {
-    const { pathname } = new URL(req.url);
+    // potatopai.com/views/* 也路由到這裡（同網域，社群 App 內建瀏覽器才拿得到）：去掉 /views 前綴
+    const pathname = new URL(req.url).pathname.replace(/^\/views(?=\/|$)/, "") || "/";
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
     try {
       await init(env.DB);

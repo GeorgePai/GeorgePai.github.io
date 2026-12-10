@@ -3,6 +3,10 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
 preview_urls = false
+# 同網域路徑（社群 App 內建瀏覽器會擋跨網域的 workers.dev）；比 potatopai.com/* 精確，所以優先
+routes = [
+  { pattern = "potatopai.com/views/*", zone_name = "potatopai.com" }
+]
 
 [[d1_databases]]
 binding = "DB"

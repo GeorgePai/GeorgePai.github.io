@@ -46,11 +46,11 @@
 
 ## 即時在線人數
 - 每款讀 game.json 的 `online`（目前 https://ap-rank.alphapotato.workers.dev/online → `{ok,game,n,t}`），不寫死。
-- 每 30 秒抓一次，分頁不可見時停止。失敗顯示「—」。
+- 每 30 秒抓一次，分頁不可見時停止。在 potatopai.com 先試同網域 `/online`（要 ap-rank 有 potatopai.com/online 路由，遊戲開發 12-10 加），不通就改用 game.json 的網址；第一次失敗會重試一次，**拿不到就不顯示**（不顯示「—」；社群 App 內建瀏覽器會擋跨網域的 workers.dev）。
 
 ## 網站瀏覽人數（pp-stats）
 - 程式：stats/src/index.js、stats/wrangler.toml。
-- 端點：POST /hit（+1 並回傳 `{ok,views}`）、GET /stats。前端 localStorage 擋同裝置 30 分鐘，伺服器記憶體擋同 IP 30 分鐘。
+- 端點：POST /hit（+1 並回傳 `{ok,views}`）、GET /stats。也接 **potatopai.com/views/hit、/views/stats**（stats/wrangler.toml 的 routes，程式去掉 /views 前綴）：網站在 potatopai.com 走同網域 /views，GitHub Pages 鏡像照舊用 workers.dev；失敗重試一次，拿不到就不顯示。前端 localStorage 擋同裝置 30 分鐘，伺服器記憶體擋同 IP 30 分鐘。
 - D1 表會在第一次請求時自動建立（counters: k, v）。
 - 狀態：**已上線** https://pp-stats.alphapotato.workers.dev （/stats 可直接看總數）
   - D1：pp-stats，id 0052c889-0e85-4b8b-8ced-3555b9947daa
@@ -60,7 +60,7 @@
 - 雲端 shell 連不到 Cloudflare／workers.dev：要看部署或測端點，用桌面 App 內建瀏覽器或 Claude in Chrome。
 
 ## Cloudflare 路由（越精確越優先）
-- potatopai.com/* → potatopai-site；potatopai.com/AlphaPotato* → alphapotato；potatopai.com/api/* → pp-account（路由寫在 pp-account 自己的 wrangler.toml，遊戲開發維護）。其他私人路由記在私人資安備忘。
+- potatopai.com/* → potatopai-site；potatopai.com/AlphaPotato* → alphapotato；potatopai.com/views/* → pp-stats（2026-12-10）；potatopai.com/api/* → pp-account（路由寫在 pp-account 自己的 wrangler.toml，遊戲開發維護）。其他私人路由記在私人資安備忘。
 
 ## 長期路線圖（2026-11-25 Pai 同意方向）
 
