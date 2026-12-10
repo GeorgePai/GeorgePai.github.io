@@ -16,11 +16,11 @@ function card(g, i){
   const m = sq ? { poster: m0.posters, mp4: m0.mp4s, webm: m0.webms } : m0;
   const vid = !calm && (m.mp4 || m.webm) ? `<video muted loop playsinline preload="none" ${m.poster ? `poster="${esc(m.poster)}"` : ""}>${m.webm ? `<source src="${esc(m.webm)}" type="video/webm">` : ""}${m.mp4 ? `<source src="${esc(m.mp4)}" type="video/mp4">` : ""}</video>` : "";
   return `<article class="ka card" data-i="${i}">
-    <a class="ka-media" href="${esc(g.path)}" aria-label="開始玩 ${esc(g.name)}" data-aria-en="Play ${esc(g.name)}">${m.poster ? `<img src="${esc(m.poster)}" alt="" ${i ? 'loading="lazy"' : ""}>` : ""}${vid}</a>
+    <a class="ka-media" data-game href="${esc(g.path)}" aria-label="開始玩 ${esc(g.name)}" data-aria-en="Play ${esc(g.name)}">${m.poster ? `<img src="${esc(m.poster)}" alt="" ${i ? 'loading="lazy"' : ""}>` : ""}${vid}</a>
     <div class="ka-info">
       <h2 class="ka-logo"><span class="sr">${esc(g.name)}</span>${LOGOS[g.id] || `<span style="font-size:36px;color:#fff">${esc(g.name)}</span>`}</h2>
       <div class="ka-meta"><span data-on="${i}"><i class="led"></i>—${L2(" 人在線", " online")}</span><i class="sep"></i><span>${esc(g.version)}</span>${g.badge ? `<i class="sep"></i><span class="ka-tag">${L2(esc(g.badge), esc(g.badge_en || g.badge))}</span>` : ""}</div>
-      <div class="ka-btns"><a class="ka-play" href="${esc(g.path)}">${play}${L2("開始玩", "Play")}</a><button class="ka-more" type="button" data-notes="${i}">${L2("更新內容", "What's new")}</button></div>
+      <div class="ka-btns"><a class="ka-play" data-game href="${esc(g.path)}">${play}${L2("開始玩", "Play")}</a><button class="ka-more" type="button" data-notes="${i}">${L2("更新內容", "What's new")}</button></div>
       ${g.lang_note_en && !g.rating ? `<p class="ka-note" data-l="en">${esc(g.lang_note_en)}</p>` : ""}
     </div>
     ${g.rating ? `<div class="ka-rate"><img src="${esc(g.rating.img)}" width="48" height="48" alt="${esc(g.rating.alt)}" data-alt-en="${esc(g.rating.alt_en || g.rating.alt)}"><ul>${(g.rating.zh || []).map(t => `<li data-l="zh">${esc(t)}</li>`).join("")}${(g.rating.en || g.rating.zh || []).concat(g.lang_note_en ? [g.lang_note_en] : []).map(t => `<li data-l="en">${esc(t)}</li>`).join("")}</ul></div>` : ""}
@@ -29,8 +29,17 @@ function card(g, i){
 
 // 語言切換：只改 <html lang>（文字靠 CSS 切換）＋無障礙標籤、說明文字
 const DESC_EN = "Potato Pai: pixel web games with no download. Play on phone or PC, in portrait or landscape.";
+// 進遊戲的連結帶網站目前的語言（?lang=en／zh），遊戲會照這個語言開
+function gameLinks(){
+  const q = document.documentElement.lang === "en" ? "en" : "zh";
+  document.querySelectorAll("a[data-game]").forEach(a => {
+    if (!a.dataset.base) a.dataset.base = (a.getAttribute("href") || "").split("?")[0];
+    if (a.dataset.base && a.dataset.base !== "#") a.href = a.dataset.base + "?lang=" + q;
+  });
+}
 function applyLang(){
   const en = document.documentElement.lang === "en";
+  gameLinks();
   document.querySelectorAll("[data-aria-en]").forEach(el => {
     if (el.dataset.ariaZh == null) el.dataset.ariaZh = el.getAttribute("aria-label") || "";
     el.setAttribute("aria-label", en ? el.dataset.ariaEn : el.dataset.ariaZh);
@@ -67,8 +76,10 @@ function openNotes(i){
   const zh = (g.notes || []).map(n => `<li data-l="zh">${esc(n)}</li>`).join("") || `<li data-l="zh">這版沒有更新說明</li>`;
   const en = (g.notes_en || g.notes || []).map(n => `<li data-l="en">${esc(n)}</li>`).join("") || `<li data-l="en">No notes for this version</li>`;
   $("#mNotes").innerHTML = zh + en;
-  $("#mPlay").href = g.path;
-  $("#mask").classList.add("show"); $("#mClose").focus();
+  $("#mPlay").dataset.base = g.path; gameLinks();
+  $("#mask").classList.add("show");
+  const si = document.querySelector("#mask .sheet-in"); if (si) si.scrollTop = 0;   // 從第一條開始看
+  $("#mClose").focus({preventScroll: true});
 }
 const closeNotes = () => $("#mask").classList.remove("show");
 list.addEventListener("click", e => { const b = e.target.closest("[data-notes]"); if (b) openNotes(+b.dataset.notes); });
@@ -115,6 +126,8 @@ fetch("/games.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   startPolling();
 }).catch(() => { list.innerHTML = `<p style="color:var(--mute)">${L2("遊戲清單載入失敗，請重新整理。", "Couldn't load the game list. Please refresh.")}</p>`; });
 views();
+// 首頁公告到期（data-until，台灣時間）就拿掉
+(function(){ const n = document.getElementById("notice"); if (!n) return; const u = Date.parse(n.dataset.until + "T00:00:00+08:00"); if (u && Date.now() >= u) n.remove(); })();
 
 // 亮光子：像落葉一樣擺盪飄下的發光粒子（會翻面閃光、偶爾翻滾、落地後慢慢熄掉）＋從地面往上飄、一閃一閃的螢火蟲。
 // 風跟樹的擺動用同一個 10 秒週期（pixgen3.py wind_css）：陣風由左往右吹過，左邊先吹到；大風時從左邊吹進一小群光葉。

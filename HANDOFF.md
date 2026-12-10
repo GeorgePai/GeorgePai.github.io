@@ -38,7 +38,8 @@
 | assets/icon-32.png / icon-180.png | 網站 favicon、主畫面圖示（暫用 Alpha Potato 的） |
 | stats/ | 瀏覽人數伺服器 pp-stats（Cloudflare Worker＋D1） |
 | assets/rating-6plus.png | 遊戲分級：官方保護級標識（遊戲開發從數位娛樂軟體分級查詢網下載、私人 repo assets/rating/ 的 master 縮成 144×144），卡片上顯示 48 CSS px（法規至少 45×45） |
-| privacy/index.html | 隱私權政策頁（2026-11-25 上線；2026-12-02 換 V5.0 版；首頁底部有連結）。內容依 pp-account 實際做法；**網址不可改**（已填進 Google 登入同意畫面）。中英兩版在同一頁（data-l="zh"／"en"），英文版註明以中文版為準；**改內容時兩版一起改** |
+| privacy/index.html | 隱私權政策頁（2026-11-25 上線；2026-12-02 換 V5.0 版；2026-12-10 更新：Discord、付款資料、國家／地區，現在由 tools/legal/gen.py 產生；首頁底部有連結）。內容依 pp-account 實際做法；**網址不可改**（已填進 Google 登入同意畫面）。中英兩版在同一頁（data-l="zh"／"en"），英文版註明以中文版為準；**改內容時兩版一起改** |
+| terms/index.html、refund/index.html | 使用條款、退款規則（2026-12-10 上線，中英同一頁，中文為準）。**不要手改**：改 tools/legal/ 的中英片段（*.zh.html／*.en.html）再跑 `python3 tools/legal/gen.py .`，三頁（含 privacy/）一起產生；版型來自 tools/legal/tpl.html（隱私權頁的外框）。條款改版要改「條款版本」並在留言板告訴遊戲開發改 TERMS_V，還要照條款第 10 節公告＋通知。 |
 | move/index.html | 一鍵搬存檔頁：在舊網址讀出 ap_ 存檔（不搬 ap_rk_ss、ap_sid、ap_dev、ap_pin、ap_adm），放在網址 # 後面帶到 https://potatopai.com/move/ 寫入；舊網址留備份並寫 ap_moved；新網址已有存檔時要玩家確認 |
 
 設計：極簡深色底＋金色強調（--gold #e8d6a6），小資訊用像素字 Cubic11；上方 RPG 風標題、下方左右滑卡片，只放標籤不放描述句。手機直屏優先，檢查 390×844、360×780、1280×720；文字不可截斷/重疊/超框，並排元件等寬等距等高。
@@ -85,6 +86,7 @@
 - 回滾：main 退回前一個 deploy commit 再推（先問 Pai）。
 
 ## 部署紀錄
+- 2026-12-10：AlphaPotato main ← release（**V5.1**＝V5.0.14～V5.0.24＋英文版、Discord 登入、造型商店；新資料夾 prev/ 關卡預覽圖；Pai 說「照留言板 20:55 那則部署」），commit 9e2638b。網站同時上線：**使用條款 /terms/、退款規則 /refund/**（新頁）、**隱私權政策更新**（Discord、付款資料、國家／地區等）、首頁公告（30 天，2027/1/9 自動消失）、頁尾加條款／退款連結、分級標示加未成年那行、英文版卡片拿掉「Game text: Traditional Chinese」、進遊戲的連結帶網站語言（?lang=en／zh）、更新內容視窗打開時從第一條開始看。條款版本 2026-12-10（遊戲開發的 TERMS_V 同一個）。
 - 2026-12-08：AlphaPotato main ← release（**V5.0.13**：一般提示點了不再跳排行榜；玩家版造型商店跟著營運中心的商店模式，測試中只有測試帳號看得到購買、一般玩家照舊「準備中」；Pai 說「上架 V5.0.13」），commit f079193。網站 games.json 跟著換版本與更新內容（notes／notes_en）。
 - 2026-12-02：AlphaPotato main ← release（**V5.0.12**，10 關、無盡模式、熟練度、新動作、每關主題曲；造型商店即將開放，Pai 說 OK 上線），commit a76dd61。網站同時：遊戲卡片最下面加**分級標示**（官方保護級 6+ 圖示＋暴力情節＋警語，中英）、What's new 換 V5.0.12（notes／notes_en 直接用 game.json）、**隱私權政策換 V5.0 版**（中英；刪帳號保留 30 天、登入紀錄、禮物、錯誤回報、反饋信件、IP 雜湊、大獎公告、申請遊戲歷程；付款段等開放購買再加）。英文版修正：影片下面多一條空白 → 英文標籤改 Beta、「Game text」移到分級那條。
 - 2026-12-02：標題的落葉方塊改成「亮光子」（Pai OK）：canvas 即時畫的發光粒子，像真的落葉一樣擺盪、翻面閃光、翻滾、落地熄掉，每秒 60 格以上，跟樹的風同步；螢火蟲改成同款柔光。網站加中文／English 切換（首頁＋隱私權政策頁，英文版註明以中文版為準）。
@@ -116,6 +118,7 @@
 - 之後可選：首頁顯示登入狀態。
 - VPS 壓力測試：先等等。Workers Paid：每日請求接近 5 萬次再提醒 Pai。
 - 網站自己的圖示目前沿用 Alpha Potato 圖示，要不要做 Potato Pai 專屬圖示。
+- 2026-12-10 Pai：網站 Logo 重新設計（以 potato pai 字樣為主軸、要有設計感；不喜歡現在的棕色）＋網站放各社群平台連結小圖示 → 先做預覽給 Pai 看。
 
 ## 工作規則
 - 回覆繁中、結論先講、精簡，每次附網站與相關連結。
@@ -139,7 +142,9 @@
 - 字型只用 Cubic11；字級只用 12／24／36px。新增文字前先用 fontTools 檢查缺字。
 - 色系跟遊戲一致：底色 #0a0a0a、樹綠 #2c3b24～#a6c97c、樹幹 #3d3021、新芽綠 #29713c、金 #f2c84b。
 - 動畫：標題字母 .lt 波浪；亮光子＝canvas .motes（v3_script.html 最後一段）：發光粒子像落葉一樣擺盪飄下（擺到兩端會停一下、翻面時閃光、偶爾翻滾、落地後慢慢熄掉）＋往上飄的螢火蟲，每秒 60 格以上；風用跟樹同一條陣風曲線，時間直接讀樹的 CSS 動畫（w1 的 currentTime）對齊，大風剛吹進來時從左邊吹進一小群光葉；畫面外或分頁沒顯示時停止。樹的風吹＝樹冠 9 條帶 .tree .sw（w1～w9），keyframes 由 pixgen3.py 的 wind_css() 用阻尼彈簧模擬產生（10 秒一輪、step-end、每次移整格，相鄰帶最多差 1 格）；--wd 是方向（鏡像的右邊樹＝-1）、--wdl 是各棵樹的延遲（陣風由左往右）。prefers-reduced-motion 或省流量模式時全部關閉。後排右邊小樹要用 translateX＋scale(-.62,.62) 才會跟左邊對稱。影片：回到頁面會接著播、ended 時重播（保險）。
-- games.json 的 badge 欄位（目前「開發中」／英文 badge_en「Beta」，英文太長會讓電腦版資訊欄比影片高）顯示成金框小標籤；同步 game.json 時要保留 media、badge、badge_en、lang_note_en、rating。
+- games.json 的 badge 欄位（目前「開發中」／英文 badge_en「Beta」，英文太長會讓電腦版資訊欄比影片高）顯示成金框小標籤；同步 game.json 時要保留 media、badge、badge_en、rating（lang_note_en 已拿掉：遊戲 V5.1 起有英文介面）。
 - 分級標示（2026-12-02，遊戲軟體分級管理辦法第 11～13 條：連結旁明顯標示、保護級圖示至少 45×45）：games.json 的 `rating`（img、alt、alt_en、zh[]、en[]）→ 卡片最下面一整條 .ka-rate；手機置中，電腦（≥900px）跨兩欄靠左。英文版的 lang_note_en 也放在這條（不放資訊欄，免得資訊欄比影片高、影片下面多一條空白）。改卡片內容後要量：電腦版每個寬度（900～1280）資訊欄內容高度都要小於影片高度。
-- 隱私權政策下次改版分兩次，改的內容都在專案文件 claude/privacy-payment-draft.md（中英一起改，都要先給 Pai 看）：A 段跟遊戲 V5.0.14 上架同一天上線（排行榜多記的國家／地區等）；B 段＝付款段（訂單紀錄、付款資料、Xsolla、訂單保留 7 年），開放購買那天跟條款 /terms/、退款 /refund/ 同時上線。每次改版照政策「之後的變更」：網站首頁公告（網站管理做，中英一行＋連結）＋遊戲內公告＋寄信通知（遊戲開發起草），同一天做。
+- 法律頁（2026-12-10）：隱私權、使用條款、退款規則的中英全文在 tools/legal/（gen.py 產生三頁）；專案文件 claude/privacy-payment-draft.md、terms-draft.md、refund-draft.md 有同一份中文＋英文（Markdown）。經營者名字公開一律用英文名（見條款第 1 節）。
+- 首頁公告（.notice，v3_style_body.html）：`data-until` 到期（台灣時間）就自動拿掉；新公告改文字和日期即可。
+- 進遊戲的連結（卡片影片、開始玩、更新內容視窗的開始玩）都有 `data-game`，applyLang() 會帶上網站目前語言 `?lang=en／zh`（遊戲 V5.1 起看網址參數）。
 - 語言（2026-12-02）：右上角「中文｜EN」。中英文字都寫在頁面裡（`data-l="zh"`／`data-l="en"`），CSS 依 `<html lang>` 只顯示一種，切換不用重新載入；動態產生的文字用 v3_script.html 的 `L2(中文, 英文)`。語言決定順序：網址 `?lang=zh|en` ＞ localStorage `pp_lang` ＞ 瀏覽器語言（zh 開頭用中文，其他用英文），在 `<head>` 一開始就決定（不會先閃中文）。aria-label 用 `data-aria-en` 存英文。英文用 Cubic11 的英文字（沒有彎引號 ’“”、–、•、©：只用直引號 ' "）。遊戲本身只有中文 → 英文版卡片顯示 games.json 的 `lang_note_en`（遊戲有英文後拿掉）。

@@ -176,6 +176,17 @@ footer a:hover{color:#fff}
   color:#ddd6c4;background:#141414;box-shadow:inset 0 0 0 3px #3a3732}
 .ka-ghost:hover{background:#1c1c1c;color:#fff}
 @media (max-width:400px){.ka-ghost{font-size:12px;height:44px}}
+/* 首頁公告（2026-12-09 起 30 天，data-until 到期後自動拿掉）：手機上下排置中，電腦一行 */
+.notice{--n:var(--u);clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));
+  width:min(calc(100% - var(--pad)*2),960px);margin:clamp(28px,5vh,44px) 0 0;padding:14px 20px;background:#0e0e0e;box-shadow:inset 0 0 0 2px #2c2a26;
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#ddd6c4}
+.notice p{margin:0;line-height:1.75}
+.nt-tag{padding:3px 8px;color:#f2c84b;box-shadow:inset 0 0 0 2px #f2c84b;line-height:1.5;white-space:nowrap}
+.nt-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px}
+.nt-links a{color:#f2c84b;text-decoration:none;padding-bottom:2px;box-shadow:inset 0 -2px 0 rgba(242,200,75,.4);white-space:nowrap}
+.nt-links a:hover{color:#ffe28a;box-shadow:inset 0 -2px 0 #f2c84b}
+@media (min-width:900px){.notice{flex-direction:row;justify-content:center;gap:16px;padding:12px 24px}}
+footer .legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px}
 </style>
 </head>
 <body>
@@ -200,10 +211,17 @@ footer a:hover{color:#fff}
   </div>
 </header>
 
+<aside class="notice" id="notice" data-until="2027-01-09" aria-label="公告" data-aria-en="Notice">
+  <span class="nt-tag"><span data-l="zh">公告</span><span data-l="en">Notice</span></span>
+  <p><span data-l="zh">12/10 隱私權政策更新，使用條款與退款規則上線</span><span data-l="en">Dec 10: Privacy Policy updated, Terms of Use and Refund Policy now live</span></p>
+  <nav class="nt-links"><a href="/privacy/"><span data-l="zh">隱私權政策</span><span data-l="en">Privacy Policy</span></a><a href="/terms/"><span data-l="zh">使用條款</span><span data-l="en">Terms of Use</span></a><a href="/refund/"><span data-l="zh">退款規則</span><span data-l="en">Refund Policy</span></a></nav>
+</aside>
+
 <main id="games" aria-label="遊戲" data-aria-en="Games"></main>
 
 <footer>
-  <nav><a href="/privacy/"><span data-l="zh">隱私權政策</span><span data-l="en">Privacy Policy</span></a><i class="dot" aria-hidden="true"></i><a href="mailto:potatopai.0930@gmail.com"><span data-l="zh">聯絡我們</span><span data-l="en">Contact</span> potatopai.0930@gmail.com</a></nav>
+  <nav class="legal"><a href="/terms/"><span data-l="zh">使用條款</span><span data-l="en">Terms of Use</span></a><i class="dot" aria-hidden="true"></i><a href="/refund/"><span data-l="zh">退款規則</span><span data-l="en">Refund Policy</span></a><i class="dot" aria-hidden="true"></i><a href="/privacy/"><span data-l="zh">隱私權政策</span><span data-l="en">Privacy Policy</span></a></nav>
+  <nav><a href="mailto:potatopai.0930@gmail.com"><span data-l="zh">聯絡我們</span><span data-l="en">Contact</span> potatopai.0930@gmail.com</a></nav>
   <div class="meta"><span class="cr"><svg class="copy" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 0h5v1H2zM1 1h1v1H1zM7 1h1v1H7zM0 2h1v5H0zM8 2h1v5H8zM3 2h3v1H3zM2 3h1v3H2zM3 6h3v1H3zM1 7h1v1H1zM7 7h1v1H7zM2 8h5v1H2z"/></svg><span class="sr">©</span><span>2026 Potato Pai<span data-l="zh"> 保留所有權利</span><span data-l="en">. All rights reserved.</span></span></span><i class="dot" aria-hidden="true"></i><span><span data-l="zh">瀏覽 </span><b id="views" style="font-weight:normal;color:#d8d1bf">—</b><span data-l="zh"> 次</span><span data-l="en"> views</span></span></div>
 </footer>
 
@@ -212,7 +230,7 @@ footer a:hover{color:#fff}
     <h3 id="mTitle"></h3>
     <p class="when" id="mWhen"></p>
     <ul id="mNotes"></ul>
-    <div class="sheet-btns"><button class="ka-ghost" id="mClose" type="button"><span data-l="zh">關閉</span><span data-l="en">Close</span></button><a class="ka-play" id="mPlay" href="#"><span data-l="zh">開始玩</span><span data-l="en">Play</span></a></div>
+    <div class="sheet-btns"><button class="ka-ghost" id="mClose" type="button"><span data-l="zh">關閉</span><span data-l="en">Close</span></button><a class="ka-play" id="mPlay" data-game href="#"><span data-l="zh">開始玩</span><span data-l="en">Play</span></a></div>
   </div></div>
 </div>
 

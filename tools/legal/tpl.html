@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>/* 語言：網址 ?lang= ＞ 上次選的 ＞ 瀏覽器語言（中文用中文，其他用英文） */
+(function(){var l=null,q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}try{l=localStorage.getItem("pp_lang")}catch(e){}
+if(q==="en"||q==="zh"){l=q;try{localStorage.setItem("pp_lang",q)}catch(e){}}
+if(l!=="en"&&l!=="zh"){var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";l=/^zh/i.test(n)?"zh":"en"}
+document.documentElement.lang=l==="en"?"en":"zh-Hant";if(l==="en")document.title="@@TEN@@"})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>@@TZH@@</title>
+<meta name="description" content="@@DESC@@">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" type="image/png" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Lilita One";src:url(/assets/lilita-one.woff2) format("woff2");font-display:swap}
+:root{
+  --ink:#0b0b0c;--ink2:#131315;--paper:#f3efe6;--mute:#8d887d;--mute2:#55524b;
+  --line:rgba(243,239,230,.09);--line2:rgba(243,239,230,.18);--gold:#e8d6a6;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--ink);color:var(--paper);font-family:var(--sans);
+  overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+a{color:inherit}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:clamp(28px,6vh,64px) var(--pad) 0}
+.home{display:inline-block;font-family:"Lilita One",var(--sans);font-size:28px;line-height:1;color:var(--gold);text-decoration:none;letter-spacing:.015em}
+h1{margin:clamp(28px,5vh,48px) 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.2;font-weight:800}
+.upd{margin:0 0 8px;color:var(--mute);font-size:14px}
+.lead{margin:20px 0 0;color:#d6d1c5;font-size:16px;line-height:1.8}
+section{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+h2{margin:0 0 12px;font-size:19px;line-height:1.4;color:var(--gold);font-weight:700}
+p,li{font-size:16px;line-height:1.8;color:#d6d1c5}
+p{margin:0}
+ul{margin:0;padding-left:1.2em}
+li+li{margin-top:6px}
+b{color:var(--paper);font-weight:700}
+.lk{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+footer{margin-top:auto;padding:clamp(40px,8vh,80px) var(--pad) 28px;max-width:720px;width:100%;margin-left:auto;margin-right:auto;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;color:var(--mute);font-size:13px}
+.cr{display:inline-flex;align-items:center;gap:6px}
+.copy{width:9px;height:9px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--paper)}
+html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lang{display:flex;align-items:center;padding:2px;border-radius:6px;background:var(--ink2);box-shadow:inset 0 0 0 1px var(--line2)}
+.lang button{height:30px;padding:0 12px;border:0;border-radius:4px;background:none;font:inherit;font-size:13px;color:var(--mute);cursor:pointer}
+.lang button:hover{color:var(--paper)}
+html:not([lang="en"]) .lang [data-set="zh"],html[lang="en"] .lang [data-set="en"]{background:var(--gold);color:var(--ink)}
+.note{margin:12px 0 0;color:var(--mute);font-size:14px;line-height:1.7}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><a class="home" href="/">Potato Pai</a><div class="lang" role="group" aria-label="語言 Language"><button type="button" data-set="zh" lang="zh-Hant">中文</button><button type="button" data-set="en" lang="en">EN</button></div></div>
+@@CONTENT@@
+</main>
+<footer>
+  <span class="cr"><svg class="copy" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 0h5v1H2zM1 1h1v1H1zM7 1h1v1H7zM0 2h1v5H0zM8 2h1v5H8zM3 2h3v1H3zM2 3h1v3H2zM3 6h3v1H3zM1 7h1v1H1zM7 7h1v1H7zM2 8h5v1H2z"/></svg><span class="sr">©</span> <span data-l="zh">2026 Potato Pai　保留所有權利</span><span data-l="en">2026 Potato Pai. All rights reserved.</span></span>
+  <a href="/"><span data-l="zh">回首頁</span><span data-l="en">Back to home</span></a>
+</footer>
+<script>
+(function(){
+  function apply(){
+    var en = document.documentElement.lang === "en";
+    document.title = en ? "@@TEN@@" : "@@TZH@@";
+    document.querySelectorAll(".lang [data-set]").forEach(function(b){ b.setAttribute("aria-pressed", String((b.dataset.set === "en") === en)); });
+  }
+  document.querySelector(".lang").addEventListener("click", function(e){
+    var b = e.target.closest("[data-set]"); if (!b) return;
+    document.documentElement.lang = b.dataset.set === "en" ? "en" : "zh-Hant";
+    try { localStorage.setItem("pp_lang", b.dataset.set); } catch (err) {}
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

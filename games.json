@@ -1,19 +1,31 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-10",
  "games": [
   {
    "id": "alphapotato",
    "name": "Alpha Potato",
    "tag": "推塔 × 英雄操作",
    "desc": "波塔軍團對上野獸大軍：操作英雄、推倒敵塔、守住聖樹。",
-   "version": "V5.0.13",
-   "date": "12/8",
-   "built": "2026-12-08T15:23:19+0800",
+   "version": "V5.1",
+   "date": "12/10",
+   "built": "2026-12-10T20:24:52+0800",
    "path": "/AlphaPotato/",
    "icon": "games/alphapotato/icon-512.png",
    "online": "https://ap-rank.alphapotato.workers.dev/online",
    "notes": [
-    "點一下一般提示（例如商店、雲端存檔的訊息）只會關掉提示，不會再跳到排行榜；排行榜的通知點了照樣會打開排行榜"
+    "造型商店正式開放：翅膀、英雄傳說造型、純金／純銀造型和小兵造型（只改外觀，不影響強度）",
+    "遊戲有英文版了：首頁「設定 → 語言」可以切換繁體中文／English",
+    "可以用 Discord 建立帳號和登入；用 Google 建立帳號的，也能在帳號頁綁定 Discord",
+    "關卡卡片改成每關專屬的預告片：招牌風景、行軍、這關的特色事件，最後首領現身；無盡模式也有",
+    "大招提早解鎖：英雄 3 級就能學；所有大招的冷卻縮短約三分之一",
+    "排行榜改成角色展示，前三名站上頒獎舞台；首頁多了獎盃鈕；排行榜每 15 秒更新",
+    "無盡模式：按住砲塔卡片會播動畫示範，直接看它怎麼打、升級後差在哪",
+    "手機戰場畫面更清楚、更省電；角色手上的武器和發光外框更乾淨",
+    "玩家名字上限放寬到 12 個字，也支援韓文；戰場上英雄頭上會顯示名字",
+    "野生首領變成 2 倍大；背景音樂無縫循環；「關於」頁有了自己的配樂",
+    "iPhone 用 Safari 玩時，底部按鈕不會再被網址列擋住",
+    "戰鬥畫面拿掉視角置中和縮放按鈕（雙指或滑鼠滾輪縮放）",
+    "文字重新潤飾，並修好多個畫面文字超出框的問題"
    ],
    "media": {
     "poster": "/games/alphapotato/poster-v4.jpg",
@@ -25,9 +37,20 @@
    },
    "badge": "開發中",
    "badge_en": "Beta",
-   "lang_note_en": "Game text: Traditional Chinese",
    "notes_en": [
-    "Tapping a general notice (such as a shop or cloud save message) now just closes it instead of opening the leaderboard; leaderboard notices still open the leaderboard"
+    "The Skin Shop is open: wings, legendary hero skins, Gold/Silver skins and minion skins (looks only, no power)",
+    "The game is now in English: switch between 繁體中文 and English in Home → Settings → Language",
+    "Create an account and log in with Discord; Google accounts can link Discord on the Account page",
+    "Stage cards now play a trailer for each stage: signature scenery, the march, the stage's special event and the boss reveal; Endless Mode too",
+    "Ultimates unlock sooner (hero level 3), and all ultimate cooldowns are about a third shorter",
+    "The leaderboard now shows characters, with the top three on an award stage; a new trophy button on the home screen; refreshes every 15 seconds",
+    "Endless Mode: holding a tower card plays an animated demo of how it attacks and what each upgrade changes",
+    "Sharper, more power-efficient battles on phones; cleaner outlines on weapons and glows",
+    "Player names can be up to 12 characters and use Korean; your name now shows above your hero",
+    "Wild bosses are twice as big; background music loops seamlessly; the About page has its own music",
+    "On iPhone Safari, bottom buttons are no longer hidden behind the address bar",
+    "Removed the recenter and zoom buttons in battle (pinch or mouse wheel to zoom)",
+    "Text polished throughout, and fixed text spilling out of boxes on several screens"
    ],
    "rating": {
     "img": "/assets/rating-6plus.png",
@@ -37,14 +60,16 @@
      "涉及暴力情節（卡通人物打鬥）",
      "遊戲部分內容或服務需另行付費",
      "請注意遊戲時間，避免沉迷",
-     "遊戲情節為虛構，請勿模仿"
+     "遊戲情節為虛構，請勿模仿",
+     "未滿 18 歲請由家長或法定代理人閱讀、瞭解並同意使用條款後再使用；條款修改時亦同"
     ],
     "en": [
      "Rated 6+ in Taiwan",
      "Cartoon violence",
      "Some content or services cost extra",
      "Mind your playtime and avoid addiction",
-     "Fictional story; please don't imitate it"
+     "Fictional story; please don't imitate it",
+     "Under 18: a parent or legal guardian must read, understand and agree to the Terms of Use first, and again when they change"
     ]
    }
   }
