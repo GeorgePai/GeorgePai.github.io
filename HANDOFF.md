@@ -30,12 +30,12 @@
 | 檔案 | 用途 |
 |---|---|
 | index.html | 整個網站（單檔，含 CSS/JS，由 tools/build3.py 組出來）：像素標題 POTATO PAI＋風吹樹林場景＋遊戲卡片（電影海報風：精華影片、像素 Logo、開始玩／更新內容） |
-| games.json | 遊戲清單 `{updated, games:[game.json…]}`；icon 改成網站內路徑；**media、badge、badge_en、notes_en、lang_note_en 是網站自己加的欄位，從 game.json 重新整理時要保留**（notes_en＝更新內容的英文翻譯，每次上架新版要跟著翻） |
+| games.json | 遊戲清單 `{updated, games:[game.json…]}`；icon 改成網站內路徑；**media、badge、badge_en、rating 是網站自己加的欄位，從 game.json 重新整理時要保留**；notes、notes_en（更新內容中英）照 game.json（lang_note_en 2026-12-10 已拿掉） |
 | games/alphapotato/highlight-v4.mp4/.webm、poster-v4.jpg（16:9 960×540，電腦）＋ highlight-v4s.mp4/.webm、poster-v4s.jpg（正方形 540×540，手機） | 卡片精華影片（19 秒、無縫循環，V5.0.9 實機逐格錄製：芽芽田、造型商店、梅雨竹林、無盡模式、雷鳴高原、黃沙遺跡、幽冥深淵）；手機寬度 ≤699px 自動用正方形版。遊戲只有 16:9 橫屏和直屏兩種排版、沒有正方形，所以正方形版＝戰鬥場景從寬版裁中間（tools/mksq.py 依場景微調位置，英雄和目標都在框內）＋造型商店用直屏畫面錄，文字不會被切掉。換影片要用新檔名，避免快取 |
 | assets/lilita-one.woff2 | 標題字體 Lilita One（SIL OFL，授權檔 lilita-one-LICENSE.txt） |
 | games/<id>/icon-512.png | 從遊戲 release 複製來的圖示 |
 | assets/cubic11.woff2 | 俐方體 11 號（從遊戲 index.html 的 G_FONT 抽出的子集，5658 字；缺字自動用系統字型） |
-| assets/icon-32.png / icon-180.png | 網站 favicon、主畫面圖示（暫用 Alpha Potato 的） |
+| assets/icon-32.png / icon-180.png / icon-192.png | 網站正方形 logo（夜光像素 pp＋波塔，2026-12-10 換上）：icon-32＝分頁小圖示（小版 p、波塔原尺寸、無外框）、icon-180＝iOS 主畫面（滿版正方形，iOS 自己切圓角）、icon-192＝Android。用 `python3 tools/logo/render_px.py <資料夾>` 產生（p 依 Pixelify Sans 700 字形換成點陣、波塔取自遊戲原始像素 16×18，每個尺寸都是整數像素，兩個 p 一模一樣）。網頁連結帶 `?v=2` 避開舊快取，**之後換圖要把版本號加 1**（templates：tools/v3_head.html、tools/legal/tpl.html，另有 move/index.html）。字標（文字版 logo）Pai 12/10 決定不換 |
 | stats/ | 瀏覽人數伺服器 pp-stats（Cloudflare Worker＋D1） |
 | assets/rating-6plus.png | 遊戲分級：官方保護級標識（遊戲開發從數位娛樂軟體分級查詢網下載、私人 repo assets/rating/ 的 master 縮成 144×144），卡片上顯示 48 CSS px（法規至少 45×45） |
 | privacy/index.html | 隱私權政策頁（2026-11-25 上線；2026-12-02 換 V5.0 版；2026-12-10 更新：Discord、付款資料、國家／地區，現在由 tools/legal/gen.py 產生；首頁底部有連結）。內容依 pp-account 實際做法；**網址不可改**（已填進 Google 登入同意畫面）。中英兩版在同一頁（data-l="zh"／"en"），英文版註明以中文版為準；**改內容時兩版一起改** |
@@ -81,11 +81,12 @@
 2. clone release（/home/claude/ap-release）與 main（/home/claude/ap-main），depth 1。
 3. 驗證：release 的 game.json version＝version.json 的 v；Playwright＋/usr/bin/google-chrome 開 index.html，0 個 pageerror。
 4. 同步：清空 ap-main（保留 .git 和 **wrangler.toml**——Cloudflare 設定只在 main）→ 複製 release 全部檔案（含 .nojekyll）→ commit「deploy V版本」→ `git -c push.negotiate=true push origin HEAD:main`；1～2 分鐘後確認 https://potatopai.com/AlphaPotato/version.json（Cloudflare 自動建置）和 https://georgepai.github.io/AlphaPotato/version.json（GitHub Pages）。（環境沒有 rsync，用 tar 複製。）
-5. 更新網站 games.json（從 game.json 整理，icon 改網站路徑並複製圖示，**保留 media、badge、badge_en、lang_note_en**；notes 換成新版的更新內容時，**notes_en 也要翻成英文**）→ 推網站 main。
+5. 更新網站 games.json（從 game.json 整理，icon 改網站路徑並複製圖示，**保留 media、badge、badge_en、rating**；notes、notes_en 照 game.json）→ 推網站 main。
 6. 回報 Pai：版本、網站連結、遊戲連結。
 - 回滾：main 退回前一個 deploy commit 再推（先問 Pai）。
 
 ## 部署紀錄
+- 2026-12-10：網站正方形 logo 換成夜光像素 pp＋波塔（Pai 21:14 選 A 夜光像素＋右上換波塔；22:24 說只換正方形 logo、字標不換）：assets/icon-32（分頁）、icon-180（iOS 主畫面）、新增 icon-192（Android），棕色馬鈴薯圖示停用；頁面連結加 ?v=2。產生工具 tools/logo/。
 - 2026-12-10：AlphaPotato main ← release（**V5.1**＝V5.0.14～V5.0.24＋英文版、Discord 登入、造型商店；新資料夾 prev/ 關卡預覽圖；Pai 說「照留言板 20:55 那則部署」），commit 9e2638b。網站同時上線：**使用條款 /terms/、退款規則 /refund/**（新頁）、**隱私權政策更新**（Discord、付款資料、國家／地區等）、首頁公告（30 天，2027/1/9 自動消失）、頁尾加條款／退款連結、分級標示加未成年那行、英文版卡片拿掉「Game text: Traditional Chinese」、進遊戲的連結帶網站語言（?lang=en／zh）、更新內容視窗打開時從第一條開始看。條款版本 2026-12-10（遊戲開發的 TERMS_V 同一個）。
 - 2026-12-08：AlphaPotato main ← release（**V5.0.13**：一般提示點了不再跳排行榜；玩家版造型商店跟著營運中心的商店模式，測試中只有測試帳號看得到購買、一般玩家照舊「準備中」；Pai 說「上架 V5.0.13」），commit f079193。網站 games.json 跟著換版本與更新內容（notes／notes_en）。
 - 2026-12-02：AlphaPotato main ← release（**V5.0.12**，10 關、無盡模式、熟練度、新動作、每關主題曲；造型商店即將開放，Pai 說 OK 上線），commit a76dd61。網站同時：遊戲卡片最下面加**分級標示**（官方保護級 6+ 圖示＋暴力情節＋警語，中英）、What's new 換 V5.0.12（notes／notes_en 直接用 game.json）、**隱私權政策換 V5.0 版**（中英；刪帳號保留 30 天、登入紀錄、禮物、錯誤回報、反饋信件、IP 雜湊、大獎公告、申請遊戲歷程；付款段等開放購買再加）。英文版修正：影片下面多一條空白 → 英文標籤改 Beta、「Game text」移到分級那條。
@@ -118,7 +119,7 @@
 - 之後可選：首頁顯示登入狀態。
 - VPS 壓力測試：先等等。Workers Paid：每日請求接近 5 萬次再提醒 Pai。
 - 網站自己的圖示目前沿用 Alpha Potato 圖示，要不要做 Potato Pai 專屬圖示。
-- 2026-12-10 Pai：網站 Logo 重新設計（以 potato pai 字樣為主軸、要有設計感；不喜歡現在的棕色）＋網站放各社群平台連結小圖示 → 先做預覽給 Pai 看。
+- 2026-12-10 Pai：網站放各社群平台連結小圖示，**要用各平台官方圖示**（不要自己畫）。Pai 已從官方品牌頁下載到 Mac 桌面 Claude/social_app_logo；做好預覽給 Pai 看，OK 才上線。（logo：正方形已換，見部署紀錄；字標不換）
 
 ## 工作規則
 - 回覆繁中、結論先講、精簡，每次附網站與相關連結。
