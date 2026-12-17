@@ -6,29 +6,27 @@
    "name": "Alpha Potato",
    "tag": "推塔 × 英雄操作",
    "desc": "波塔軍團對上野獸大軍：操作英雄、推倒敵塔、守住聖樹。",
-   "version": "V5.3.3",
+   "version": "V5.3.4",
    "date": "12/17",
-   "built": "2026-12-17T20:07:02+0800",
+   "built": "2026-12-17T22:32:11+0800",
    "path": "/AlphaPotato/",
    "icon": "games/alphapotato/icon-512.png",
    "online": "https://ap-rank.alphapotato.workers.dev/online",
    "notes": [
-    "首頁右上角新增「追蹤我們」：一鍵前往 YouTube、Instagram、Threads、TikTok、Facebook",
-    "熟練度徽章上的等級數字改成置中"
+    "公會廣場的翅膀改成跟商店一樣的大小"
    ],
    "media": {
     "poster": "/games/alphapotato/poster-v5.jpg",
-    "mp4": "/games/alphapotato/highlight-v5.mp4",
-    "webm": "/games/alphapotato/highlight-v5.webm",
+    "mp4": "/games/alphapotato/highlight-v6.mp4",
+    "webm": "/games/alphapotato/highlight-v6.webm",
     "posters": "/games/alphapotato/poster-v5s.jpg",
-    "mp4s": "/games/alphapotato/highlight-v5s.mp4",
-    "webms": "/games/alphapotato/highlight-v5s.webm"
+    "mp4s": "/games/alphapotato/highlight-v6s.mp4",
+    "webms": "/games/alphapotato/highlight-v6s.webm"
    },
    "badge": "開發初期",
    "badge_en": "Early Access",
    "notes_en": [
-    "New \"Follow Us\" button at the top right of the home screen: jump to our YouTube, Instagram, Threads, TikTok and Facebook",
-    "Mastery badge level numbers are now centered"
+    "Wings in the Guild Home now show at the same size as in the shop"
    ],
    "rating": {
     "img": "/assets/rating-6plus.png",

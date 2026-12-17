@@ -1,7 +1,8 @@
 # 精華影片 V5 錄影共用設定。
 # 遊戲副本 apx/：把 release 的檔案連結過來，index.html 另存一份，只把公會廣場 IIFE 裡的
-#   ",r={},l={},s=(e,t,a,o=0)=>e>=a[0]"  換成  ",r=window.__pzR={},l={},s=(e,t,a,o=0)=>e>=a[0]"
-# （讓 guild5.py 能擺公會成員的位置；不改遊戲原始碼，副本只在本機錄影用）。換版時這段字串可能不同，要重找。
+#   V5.3.4：",l={},r={},s=(e,t,a,o=0)=>e>=a[0]"  換成  ",l=window.__pzR={},r={},s=(e,t,a,o=0)=>e>=a[0]"
+#   （V5.3.2 是 r、l 順序相反）。哪個變數是成員狀態：G.Plaza 裡找 "ag:X[y]||(X[y]={})" 的 X。
+# （讓 guild5.py 能擺公會成員的位置；不改遊戲原始碼，副本只在本機錄影用）。換版時變數名可能不同，要重找。
 import os, json
 from playwright.sync_api import sync_playwright
 REC = open('/home/claude/georgepai.github.io/tools/rec.py').read()

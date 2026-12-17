@@ -36,11 +36,14 @@ def rank(pg, d, n):
     step(pg, 40)
     for i in range(n): step(pg); shot(pg, f'{d}/{i:04d}.jpg')
 
-GUILD_CFG = {"fire": [["阿哲", 4, 12, -1], ["豆花妹", 3, 12, 1], ["Mia_L", 2, 12, 1], ["ねこまる", 0, 12, -1]],
-             "walk": [["小魚乾", 160, 91, 163, 100, 6], ["민준", 232, 168, 205, 150, 9], ["shadowfox", 110, 176, 142, 160, 9], ["LuckyLeo", 214, 178, 190, 170, 7]]}
-GUILD_EMO = {20: ['阿哲', 'e_heart'], 58: ['豆花妹', 'e_note'], 96: ['Mia_L', 'e_spark'], 134: ['ねこまる', 'e_heart'], 160: ['shadowfox', 'e_note']}
+# V5.3.4 起翅膀 1:1、Pai 12-17「角色擠在一起」→ 只留 4 位、每人 1 隻小兵、名字藏起來，左右對稱圍營火：
+# 有翅膀的兩位在前排左右（翅膀不重疊、不擋營火），沒翅膀的兩位在後排
+GUILD_KEEP = {"阿哲": ["leafy", "leafy_lg", "phoenix", "leafblower"], "Mia_L": ["quickleafy", "", "seraph", "seedshooter"],
+              "小魚乾": ["spearleafy", "spear_lg", "", "twinflower"], "豆花妹": ["eliteleafy", "", "", "fruitpult"]}
+GUILD_CFG = {"at": [["阿哲", -47, 18, 1, 30], ["Mia_L", 44, 18, -1, 30], ["小魚乾", -18, -12, 1, 30], ["豆花妹", 18, -12, -1, 30]]}
+GUILD_EMO = {24: ['阿哲', 'e_heart'], 66: ['豆花妹', 'e_note'], 108: ['Mia_L', 'e_spark'], 150: ['小魚乾', 'e_heart']}
 def guild(pg, d, n):
-    pg.evaluate(GUILD, 1); step(pg, 3)
+    pg.evaluate(GUILD, [0, GUILD_KEEP]) if False else pg.evaluate(f'(() => ({GUILD})(0, {json.dumps(GUILD_KEEP, ensure_ascii=False)}))()'); step(pg, 3)
     print(json.dumps(pg.evaluate(ARRANGE, GUILD_CFG), ensure_ascii=False)[:300])
     for i in range(n):
         if i in GUILD_EMO: pg.evaluate(EMO, GUILD_EMO[i])

@@ -1,6 +1,6 @@
 # V5 精華影片剪輯：各場景接成一條循環影片（最後一段淡入第一段，無縫循環），一次編碼輸出 mp4 + webm。
 # 用法：python3 cut5.py wide|sq  → out/highlight-v5(.s).mp4/.webm + 每段預覽用的靜態圖
-import sys, os, subprocess, cv2, numpy as np
+import sys, os, subprocess, math, cv2, numpy as np
 FR = '/home/claude/hl5/frames'
 FMT = sys.argv[1]
 W, H = (960, 540) if FMT == 'wide' else (540, 540)
@@ -16,7 +16,14 @@ def load(scene, i):
     else: p = f"{SRC.get(scene, f'{FR}/{scene}')}/{i:04d}.jpg"
     im = cv2.imread(p)
     if FMT == 'wide':
-        if scene == 'guild': im = cv2.resize(im, (960, 540), interpolation=cv2.INTER_AREA)
+        if scene == 'guild':
+            # 公會：先看整個家（1920→960，剛好 1/2），再慢慢推近到營火（960×540 原尺寸，6 倍像素），最後停在近景
+            u = min(1, max(0, (i - 55) / 90)); e = 0.5 - 0.5 * math.cos(math.pi * u)
+            x0, y0, w = 480 * e, 420 * e, 1920 - 960 * e; h = w * 9 / 16
+            if e >= 1: return im[420:960, 480:1440].copy()
+            s = 960 / w; sm = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+            M = np.float32([[1, 0, -x0 * s], [0, 1, -y0 * s]])
+            return cv2.warpAffine(sm, M, (960, 540), flags=cv2.INTER_LINEAR)
         return im
     if scene == 'ward': return im[20:560, 0:540]
     if scene == 'rank': return im[77:617, 0:540]
@@ -33,7 +40,8 @@ def frames():
                 t = (j + 1) / (x + 1)
                 yield cv2.addWeighted(load(s, b - x + j), 1 - t, load(s2, a2 + j), t, 0)
 os.makedirs('out', exist_ok=True)
-tag = 'v5' if FMT == 'wide' else 'v5s'
+V = os.environ.get('VER', 'v6')
+tag = V if FMT == 'wide' else V + 's'
 fs = list(frames())
 print(FMT, len(fs), 'frames', round(len(fs) / 30, 2), 's')
 np.save(f'out/{tag}_len.npy', np.array([len(fs)]))
