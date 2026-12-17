@@ -318,10 +318,14 @@ const LOGOS = { alphapotato: `<span class="lg-l"><svg class="alogo" viewBox="0 0
 
 // 說明文字用「\n」分句：手機上每句一行（不會剩一兩個字掉到下一行），電腦上接成一行
 const segs = t => String(t).split("\n").map(x => `<span class="nl">${esc(x)}</span>`).join("");
+const vsrc = s => { const [w, m] = s.split("|"); return (w ? `<source src="${esc(w)}" type="video/webm">` : "") + (m ? `<source src="${esc(m)}" type="video/mp4">` : ""); };
 function card(g, i){
   const m0 = g.media || {}, sq = !!m0.mp4s && matchMedia("(max-width:699px)").matches;   // 手機用正方形版影片（畫面不會被切掉）
-  const m = sq ? { poster: m0.posters, mp4: m0.mp4s, webm: m0.webms } : m0;
-  const vid = !calm && (m.mp4 || m.webm) ? `<video muted loop playsinline preload="none" ${m.poster ? `poster="${esc(m.poster)}"` : ""}>${m.webm ? `<source src="${esc(m.webm)}" type="video/webm">` : ""}${m.mp4 ? `<source src="${esc(m.mp4)}" type="video/mp4">` : ""}</video>` : "";
+  const m = sq ? { poster: m0.posters, mp4: m0.mp4s, webm: m0.webms, mp4_en: m0.mp4s_en, webm_en: m0.webms_en } : m0;
+  // 英文版網站播英文遊戲介面錄的那支（有的話）；切換語言時 applyLang 會換片
+  const zhS = (m.webm || "") + "|" + (m.mp4 || ""), enS = m.mp4_en ? (m.webm_en || "") + "|" + m.mp4_en : zhS;
+  const curS = document.documentElement.lang === "en" ? enS : zhS;
+  const vid = !calm && (m.mp4 || m.webm) ? `<video muted loop playsinline preload="none" ${m.poster ? `poster="${esc(m.poster)}"` : ""} data-mzh="${esc(zhS)}" data-men="${esc(enS)}" data-cur="${esc(curS)}">${vsrc(curS)}</video>` : "";
   return `<article class="ka card" data-i="${i}">
     <a class="ka-media" data-game href="${esc(g.path)}" aria-label="開始玩 ${esc(g.name)}" data-aria-en="Play ${esc(g.name)}">${m.poster ? `<img src="${esc(m.poster)}" alt="" ${i ? 'loading="lazy"' : ""}>` : ""}${vid}</a>
     <div class="ka-info">
@@ -357,6 +361,11 @@ function applyLang(){
     el.setAttribute("alt", en ? el.dataset.altEn : el.dataset.altZh);
   });
   document.querySelectorAll(".lang [data-set]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.set === "en") === en)));
+  document.querySelectorAll("video[data-men]").forEach(v => {
+    const want = en ? v.dataset.men : v.dataset.mzh; if (v.dataset.cur === want) return;
+    v.dataset.cur = want; v.innerHTML = vsrc(want);
+    if (v.preload !== "none") { v.load(); if (v._in && !document.hidden) v.play().catch(() => {}); }
+  });
   const d = document.querySelector('meta[name="description"]');
   if (d) { if (d.dataset.zh == null) d.dataset.zh = d.content; d.content = en ? DESC_EN : d.dataset.zh; }
 }

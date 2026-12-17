@@ -24,7 +24,11 @@
     "webm": "/games/alphapotato/highlight-v6.webm",
     "posters": "/games/alphapotato/poster-v5s.jpg",
     "mp4s": "/games/alphapotato/highlight-v6s.mp4",
-    "webms": "/games/alphapotato/highlight-v6s.webm"
+    "webms": "/games/alphapotato/highlight-v6s.webm",
+    "mp4_en": "/games/alphapotato/highlight-v6en.mp4",
+    "webm_en": "/games/alphapotato/highlight-v6en.webm",
+    "mp4s_en": "/games/alphapotato/highlight-v6ens.mp4",
+    "webms_en": "/games/alphapotato/highlight-v6ens.webm"
    },
    "badge": "開發初期",
    "badge_en": "Early Access",

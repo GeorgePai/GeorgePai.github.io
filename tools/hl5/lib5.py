@@ -1,8 +1,3 @@
-# 精華影片 V5 錄影共用設定。
-# 遊戲副本 apx/：把 release 的檔案連結過來，index.html 另存一份，只把公會廣場 IIFE 裡的
-#   V5.3.4：",l={},r={},s=(e,t,a,o=0)=>e>=a[0]"  換成  ",l=window.__pzR={},r={},s=(e,t,a,o=0)=>e>=a[0]"
-#   （V5.3.2 是 r、l 順序相反）。哪個變數是成員狀態：G.Plaza 裡找 "ag:X[y]||(X[y]={})" 的 X。
-# （讓 guild5.py 能擺公會成員的位置；不改遊戲原始碼，副本只在本機錄影用）。換版時變數名可能不同，要重找。
 import os, json
 from playwright.sync_api import sync_playwright
 REC = open('/home/claude/georgepai.github.io/tools/rec.py').read()
@@ -10,12 +5,12 @@ INIT = REC.split("INIT = r'''")[1].split("'''")[0]
 SETUP = REC.split("SETUP = r'''")[1].split("'''")[0]
 BATTLE = REC.split("BATTLE = r'''")[1].split("'''")[0]
 BOT = REC.split("BOT = r'''")[1].split("'''")[0]
-HTML = 'file:///home/claude/hl5/apx/index.html'  # 錄影用副本：只多掛 window.__pzR（公會廣場角色狀態），方便擺位
+HTML = 'file:///home/claude/hl5/apx/index.html' + ('?lang=' + os.environ['GLANG'] if os.environ.get('GLANG') in ('zh', 'en') else '')  # GLANG=en 錄英文介面； 錄影用副本：只多掛 window.__pzR（公會廣場角色狀態），方便擺位
 # 錄影期間固定在 1 月 20 日晚上（非聖誕活動期，影片放整年都不違和）
 NOWJS = '''(() => { const off = Date.parse("2027-01-20T21:00:00+08:00") - Date.now(); const OD = Date; const dn = OD.now.bind(OD);
   window.Date = class extends OD { constructor(...a) { super(...(a.length ? a : [dn() + off])); } static now() { return dn() + off; } }; })()'''
-def page(b, vw, vh, dpr=1):
-    pg = b.new_page(viewport={'width': vw, 'height': vh}, device_scale_factor=dpr); pg._errs = []
+def page(b, vw, vh, dpr=1, mobile=False):
+    pg = b.new_page(viewport={'width': vw, 'height': vh}, device_scale_factor=dpr, is_mobile=mobile, has_touch=mobile); pg._errs = []
     pg.on('pageerror', lambda e: pg._errs.append(str(e)[:200]))
     pg.add_init_script(INIT); pg.add_init_script(NOWJS); pg.goto(HTML)
     for _ in range(90): pg.evaluate('__step(1000/60)')
@@ -40,6 +35,7 @@ BATTLE5 = r'''(([stage, hero, skin, wing, ff, zoom, opt]) => {
   window.__noUI = true; window.__hold = !!opt.hold;
   const W = G.W; const h = W.hero;
   const near = () => { let n = 0; for (const u of W.units || []) if (u.alive && u.side !== 0 && !u.static && G.d2(u.x, u.y, h.x, h.y) < 230 * 230) n++; return n; };
+  for (const k in G) { const o = G[k]; if (o && typeof o === 'object' && typeof o.openLv === 'function') { o.openLv = () => {}; o.lvUp = null; } }   // 錄影時不要自動跳出升級面板
   if (opt.exp0) { W.gainExp(h, opt.exp0); while (W.autoLevel && W.autoLevel()); }
   window.__park = !!opt.park;
   let i = 0;

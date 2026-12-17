@@ -1,13 +1,13 @@
 # V5 精華影片剪輯：各場景接成一條循環影片（最後一段淡入第一段，無縫循環），一次編碼輸出 mp4 + webm。
 # 用法：python3 cut5.py wide|sq  → out/highlight-v5(.s).mp4/.webm + 每段預覽用的靜態圖
 import sys, os, subprocess, math, cv2, numpy as np
-FR = '/home/claude/hl5/frames'
+FR = os.environ.get('FR', '/home/claude/hl5/frames')
 FMT = sys.argv[1]
 W, H = (960, 540) if FMT == 'wide' else (540, 540)
 # (場景, 起, 迄, 轉場進下一段：0=硬切、N=淡入 N 格)
 SEQ = [('hook', 6, 66, 0), ('snow', 4, 36, 0), ('autumn', 4, 36, 0), ('lava', 2, 40, 8),
        ('endless', 0, 88, 8), ('ward', 0, 111, 8), ('rank', 0, 96, 10), ('guild', 0, 190, 12)]
-SRC = {'endless': '/home/claude/hl5/frames_b/endless'}
+SRC = {} if os.environ.get('FR') else {'endless': '/home/claude/hl5/frames_b/endless'}
 def load(scene, i):
     if FMT == 'sq':
         if scene == 'ward': p = f'{FR}/ward_p/{i:04d}.jpg'
@@ -26,7 +26,7 @@ def load(scene, i):
             return cv2.warpAffine(sm, M, (960, 540), flags=cv2.INTER_LINEAR)
         return im
     if scene == 'ward': return im[20:560, 0:540]
-    if scene == 'rank': return im[77:617, 0:540]
+    if scene == 'rank': return cv2.resize(im[78:621, 0:540], (540, 540), interpolation=cv2.INTER_AREA) if os.environ.get('FR') else im[77:617, 0:540]   # 英文版拍深淵速通：從「This week」框頂到頒獎台底框（543 高，微縮成 540）
     if scene == 'guild': return cv2.resize(im[0:1080, 420:1500], (540, 540), interpolation=cv2.INTER_AREA)
     return im[0:540, 210:750]
 def frames():

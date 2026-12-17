@@ -19,6 +19,11 @@ WARD_SEQ = [('hero', 'leafy_lg', 20), ('hero', 'necro_lg', 15), ('hero', 'cannon
             ('minion', 'gun_mc', 14), ('minion', 'blower_mgd', 14), ('wing', 'phoenix', 18)]
 # 直式（給手機正方形版）不放翅膀頁：翅膀頁下方的清單會被正方形框切到
 WARD_SEQ_P = [('hero', 'leafy_lg', 22), ('hero', 'necro_lg', 17), ('hero', 'cannon_gd', 17), ('hero', 'es_sv', 17), ('minion', 'gun_mc', 18), ('minion', 'blower_mgd', 20)]
+# 英文版：傳說造型的副標（「… Exclusive Legendary Skin」）和純銀的「Silver Set · trade for keys」太長會跑馬燈，
+# 看起來像字被切掉 → 英文版只拍純金英雄、小兵、翅膀（遊戲開發修好後可以換回原本的順序）
+if os.environ.get('GLANG') == 'en':
+    WARD_SEQ = [('hero', 'cannon_gd', 24), ('hero', 'necro_gd', 20), ('minion', 'gun_mc', 18), ('minion', 'blower_mgd', 16), ('wing', 'phoenix', 33)]
+    WARD_SEQ_P = [('hero', 'cannon_gd', 28), ('hero', 'necro_gd', 24), ('minion', 'gun_mc', 30), ('minion', 'blower_mgd', 29)]
 def ward(pg, d, n, seq=None):
     pg.evaluate("(() => { window.__noUI = false; G.UI.goTitle(); if (G.Menus.devAsk) G.Menus.devAsk(false); G.Menus.ui.go('team'); })()")
     i = 0
@@ -29,9 +34,11 @@ def ward(pg, d, n, seq=None):
         for _ in range(k): step(pg); shot(pg, f'{d}/{i:04d}.jpg'); i += 1
     return i
 
-def rank(pg, d, n):
-    pg.evaluate("""(() => { window.__noUI = false; G.Rank._mock(); G.Menus.ui.go('rank'); G.RankUI.cat(1);
-      const D = G.Rank.board(); for (const k in (D && D.cats) || {}) for (const row of D.cats[k]) if (String(row[1]).length > 8) row[1] = '小豌豆';   // 示範資料裡的超長名字會跑馬燈，換成短名
+# 英文版：示範資料的名字遊戲會自己翻，只有「小派」沒有對照，給一個英文名
+EN_NAMES = {'小派': 'Pai', '葉子王': 'Tater'}   # 頒獎台上名字太長會跑馬燈，換短名
+def rank(pg, d, n, cat=1):
+    pg.evaluate("""(() => { const EN_NAMES = """ + json.dumps(EN_NAMES, ensure_ascii=False) + """; window.__noUI = false; G.Rank._mock(); G.Menus.ui.go('rank'); G.RankUI.cat(""" + str(cat) + """);
+      const D = G.Rank.board(); for (const k in (D && D.cats) || {}) for (const row of D.cats[k]) { if (G.LANG === 'en' && EN_NAMES[row[1]]) row[1] = EN_NAMES[row[1]]; if (String(row[1]).length > 8) row[1] = G.LANG === 'en' ? 'PeaPod' : '小豌豆'; }   // 示範資料裡的超長名字會跑馬燈，換成短名；英文版換成英文玩家名
       const cw = G.cnW; G.cnW = (s, ...a) => (typeof s === 'string' && s.indexOf(' 人・') >= 0) ? 1e4 : cw(s, ...a); })()""")
     step(pg, 40)
     for i in range(n): step(pg); shot(pg, f'{d}/{i:04d}.jpg')
@@ -60,7 +67,8 @@ SCENES = {
   'ward':    ((960, 540), 111, ward),
   'ward_p':  ((540, 960), 111, lambda pg, d, n: ward(pg, d, n, WARD_SEQ_P)),
   'rank':    ((960, 540), 96, rank),
-  'rank_p':  ((540, 960), 96, rank),
+  # 英文直式：無盡的「Wave 118」在窄的頒獎台上會擠在一起 → 改拍深淵速通（時間比較短）
+  'rank_p':  ((540, 960), 96, lambda pg, d, n: rank(pg, d, n, 3 if os.environ.get('GLANG') == 'en' else 1)),
   'guild':   ((1920, 1080), 190, guild),
 }
 
