@@ -1,0 +1,1733 @@
+{
+ "heroes": [
+  {
+   "id": "leafy",
+   "n": "波塔",
+   "en": "Potato",
+   "d": "芽芽田長大的小英雄，芽光彈射得不遠不近，最好上手。",
+   "den": "A little hero raised in the Sprout Fields. Fires sprout orbs from mid-range: well-rounded and easy to pick up.",
+   "sk": [
+    {
+     "n": "芽光彈",
+     "d": "朝目標射出一顆發光的芽光彈。",
+     "en": "Sprout Shot",
+     "den": "Fires a glowing sprout orb at the target."
+    },
+    {
+     "n": "震地衝擊",
+     "d": "猛擊地面，傷害並{b:減速}周圍的敵人。",
+     "en": "Ground Slam",
+     "den": "Slams the ground, damaging and {b:slowing} nearby enemies."
+    },
+    {
+     "n": "天降大薯",
+     "d": "召喚一顆燃燒的巨大馬鈴薯從天而降，砸中一大片。",
+     "en": "Spudfall",
+     "den": "Calls down a giant flaming potato that crushes a wide area."
+    }
+   ],
+   "pa": [
+    {
+     "n": "陽光浴",
+     "d": "曬著暖暖的太陽，{r:每秒自動回復生命}。",
+     "en": "Sunbath",
+     "den": "Basks in the sun, {r:regenerating health every second}."
+    }
+   ],
+   "skins": [
+    {
+     "id": "base",
+     "t": "原版",
+     "n": "波塔",
+     "fw": 13,
+     "fh": 17,
+     "cx": 7,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Original",
+     "en": "Potato"
+    },
+    {
+     "id": "leafy_taro",
+     "t": "熟練度 Lv5",
+     "n": "紫薯波塔",
+     "fw": 13,
+     "fh": 17,
+     "cx": 7,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv5",
+     "en": "Purple Yam Potato"
+    },
+    {
+     "id": "leafy_aw",
+     "t": "熟練度 Lv10",
+     "n": "金芽波塔",
+     "fw": 13,
+     "fh": 21,
+     "cx": 7,
+     "fy": 21,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv10",
+     "en": "Golden Sprout Potato"
+    },
+    {
+     "id": "leafy_lg",
+     "t": "傳說",
+     "n": "星願波塔",
+     "fw": 19,
+     "fh": 23,
+     "cx": 10,
+     "fy": 23,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Legendary",
+     "en": "Wishing Star Potato"
+    },
+    {
+     "id": "leafy_gd",
+     "t": "純金",
+     "n": "純金波塔",
+     "fw": 13,
+     "fh": 17,
+     "cx": 7,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Gold",
+     "en": "Gold Potato"
+    },
+    {
+     "id": "leafy_sv",
+     "t": "純銀",
+     "n": "純銀波塔",
+     "fw": 13,
+     "fh": 17,
+     "cx": 7,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Silver",
+     "en": "Silver Potato"
+    }
+   ]
+  },
+  {
+   "id": "quickleafy",
+   "n": "快拳波塔",
+   "en": "Jab Potato",
+   "d": "拳套比臉還大。衝上去一陣連打，打完就跑。",
+   "den": "A melee hero in red boxing gloves. Quick hands, quicker feet, and loves to get up close.",
+   "sk": [
+    {
+     "n": "全力直拳",
+     "d": "衝上前，給目標{全力一拳}。",
+     "en": "Haymaker",
+     "den": "Rushes in and lands {an all-out punch}."
+    },
+    {
+     "n": "落雷",
+     "d": "召喚一道落雷劈中目標。",
+     "en": "Thunderclap",
+     "den": "Calls a bolt of lightning down on the target."
+    },
+    {
+     "n": "薯泥炸彈",
+     "d": "丟出一大坨薯泥，炸傷落點附近的整片敵人。",
+     "en": "Mash Bomb",
+     "den": "Lobs a big glob of mash that splatters every enemy near where it lands."
+    }
+   ],
+   "pa": [
+    {
+     "n": "連打節奏",
+     "d": "縮短攻擊間隔，{出手更快}。",
+     "en": "Quick Hands",
+     "den": "Shortens the gap between attacks so it {strikes faster}."
+    }
+   ],
+   "skins": [
+    {
+     "id": "base",
+     "t": "原版",
+     "n": "快拳波塔",
+     "fw": 22,
+     "fh": 17,
+     "cx": 10,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Original",
+     "en": "Jab Potato"
+    },
+    {
+     "id": "quick_hawk",
+     "t": "熟練度 Lv5",
+     "n": "藍鷹快拳",
+     "fw": 22,
+     "fh": 17,
+     "cx": 10,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv5",
+     "en": "Blue Hawk Jab"
+    },
+    {
+     "id": "quick_aw",
+     "t": "熟練度 Lv10",
+     "n": "閃金快拳",
+     "fw": 22,
+     "fh": 17,
+     "cx": 10,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv10",
+     "en": "Flash-Gold Jab"
+    },
+    {
+     "id": "quick_lg",
+     "t": "傳說",
+     "n": "霓虹快拳",
+     "fw": 24,
+     "fh": 17,
+     "cx": 11,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Legendary",
+     "en": "Neon Jab"
+    },
+    {
+     "id": "quick_gd",
+     "t": "純金",
+     "n": "純金快拳波塔",
+     "fw": 22,
+     "fh": 17,
+     "cx": 10,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Gold",
+     "en": "Gold Jab Potato"
+    },
+    {
+     "id": "quick_sv",
+     "t": "純銀",
+     "n": "純銀快拳波塔",
+     "fw": 22,
+     "fh": 17,
+     "cx": 10,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Silver",
+     "en": "Silver Jab Potato"
+    }
+   ]
+  },
+  {
+   "id": "spearleafy",
+   "n": "長槍波塔",
+   "en": "Lance Potato",
+   "d": "一槍刺出去，前面排隊的全部串起來。",
+   "den": "One thrust can skewer several enemies at once. Clears waves like nobody else.",
+   "sk": [
+    {
+     "n": "冰薯刺",
+     "d": "射出冰錐，打中的敵人會{b:減速}。",
+     "en": "Frost Spike",
+     "den": "Launches an ice shard that {b:slows} the enemy it hits."
+    },
+    {
+     "n": "日光聚焦",
+     "d": "把陽光聚成一道光束，持續灼燒目標。",
+     "en": "Sun Focus",
+     "den": "Focuses sunlight into a beam that keeps burning the target."
+    },
+    {
+     "n": "削皮風刃",
+     "d": "揮出銳利的風刃，{直線貫穿}路上所有敵人。",
+     "en": "Peeler Blade",
+     "den": "Swings a razor-sharp gust that {pierces} everything in a straight line."
+    }
+   ],
+   "pa": [
+    {
+     "n": "滾地衝刺",
+     "d": "像顆滾動的馬鈴薯，{跑速變快}。",
+     "en": "Rolling Dash",
+     "den": "Rolls along like a runaway spud and {moves faster}."
+    }
+   ],
+   "skins": [
+    {
+     "id": "base",
+     "t": "原版",
+     "n": "長槍波塔",
+     "fw": 24,
+     "fh": 24,
+     "cx": 9.5,
+     "fy": 23,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Original",
+     "en": "Lance Potato"
+    },
+    {
+     "id": "spear_flame",
+     "t": "熟練度 Lv5",
+     "n": "烈焰長槍",
+     "fw": 24,
+     "fh": 24,
+     "cx": 9.5,
+     "fy": 23,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv5",
+     "en": "Blazing Lance"
+    },
+    {
+     "id": "spear_aw",
+     "t": "熟練度 Lv10",
+     "n": "雷霆長槍",
+     "fw": 24,
+     "fh": 25,
+     "cx": 9.5,
+     "fy": 24,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv10",
+     "en": "Thunder Lance"
+    },
+    {
+     "id": "spear_lg",
+     "t": "傳說",
+     "n": "龍騎長槍",
+     "fw": 27,
+     "fh": 26,
+     "cx": 10.5,
+     "fy": 25,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Legendary",
+     "en": "Dragoon Lance"
+    },
+    {
+     "id": "spear_gd",
+     "t": "純金",
+     "n": "純金長槍波塔",
+     "fw": 24,
+     "fh": 24,
+     "cx": 9.5,
+     "fy": 23,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Gold",
+     "en": "Gold Lance Potato"
+    },
+    {
+     "id": "spear_sv",
+     "t": "純銀",
+     "n": "純銀長槍波塔",
+     "fw": 24,
+     "fh": 24,
+     "cx": 9.5,
+     "fy": 23,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Silver",
+     "en": "Silver Lance Potato"
+    }
+   ]
+  },
+  {
+   "id": "splashleafy",
+   "n": "炸彈波塔",
+   "en": "Bomber Potato",
+   "d": "炸彈丟出去就不管了，敵人擠越密，他笑越開心。",
+   "den": "Lobs bombs from afar that blast a wide area. The tighter enemies bunch up, the happier it gets.",
+   "sk": [
+    {
+     "n": "炭火球",
+     "d": "射出一顆火球燒傷目標。",
+     "en": "Ember Ball",
+     "den": "Shoots a fireball that burns the target."
+    },
+    {
+     "n": "根鬚突刺",
+     "d": "尖銳的根鬚從地底竄出，刺傷一片敵人並{短暫定住}。",
+     "en": "Root Snare",
+     "den": "Sharp roots burst from the ground, hurting enemies and {pinning them} briefly."
+    },
+    {
+     "n": "彈跳芽球",
+     "d": "丟出能量球，會在敵人之間{彈跳好幾次}。",
+     "en": "Bounce Orb",
+     "den": "Throws an energy orb that {bounces between enemies} several times."
+    }
+   ],
+   "pa": [
+    {
+     "n": "省能專家",
+     "d": "施放技能時消耗的{g:魔力變少}。",
+     "en": "Thrifty Caster",
+     "den": "Skills {g:cost less mana}."
+    }
+   ],
+   "skins": [
+    {
+     "id": "base",
+     "t": "原版",
+     "n": "炸彈波塔",
+     "fw": 20,
+     "fh": 17,
+     "cx": 10.5,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Original",
+     "en": "Bomber Potato"
+    },
+    {
+     "id": "splash_frost",
+     "t": "熟練度 Lv5",
+     "n": "冰霜炸彈",
+     "fw": 20,
+     "fh": 17,
+     "cx": 10.5,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv5",
+     "en": "Frost Bomber"
+    },
+    {
+     "id": "splash_aw",
+     "t": "熟練度 Lv10",
+     "n": "星火炸彈",
+     "fw": 22,
+     "fh": 17,
+     "cx": 12.5,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv10",
+     "en": "Starfire Bomber"
+    },
+    {
+     "id": "splash_lg",
+     "t": "傳說",
+     "n": "煙火祭",
+     "fw": 25,
+     "fh": 17,
+     "cx": 14.5,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Legendary",
+     "en": "Fireworks Fest"
+    },
+    {
+     "id": "splash_gd",
+     "t": "純金",
+     "n": "純金炸彈波塔",
+     "fw": 20,
+     "fh": 17,
+     "cx": 10.5,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Gold",
+     "en": "Gold Bomber Potato"
+    },
+    {
+     "id": "splash_sv",
+     "t": "純銀",
+     "n": "純銀炸彈波塔",
+     "fw": 20,
+     "fh": 17,
+     "cx": 10.5,
+     "fy": 17,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Silver",
+     "en": "Silver Bomber Potato"
+    }
+   ]
+  },
+  {
+   "id": "muscleleafy",
+   "n": "壯壯波塔",
+   "en": "Beefy Potato",
+   "d": "皮厚肉多，挨打不太痛，打人還能順便回血。",
+   "den": "A thick-skinned brawler who can dish it out and take it, then heal up by draining health.",
+   "sk": [
+    {
+     "n": "薯地震",
+     "d": "用力踩地，{震暈}周圍的敵人。",
+     "en": "Spud Quake",
+     "den": "Stomps the ground and {stuns} nearby enemies."
+    },
+    {
+     "n": "熱血沸騰",
+     "d": "進入狂暴狀態：{攻擊大增}，但防禦降低。等級越高，攻擊越強、防禦掉得越少。",
+     "en": "Boiling Point",
+     "den": "Flies into a rage: {attack rises sharply} but defense drops. Higher levels give more attack and cost less defense."
+    }
+   ],
+   "pa": [
+    {
+     "n": "致命一擊",
+     "d": "提高爆擊率，更常打出{o:兩倍傷害}。",
+     "en": "Keen Edge",
+     "den": "Raises crit chance so it lands {o:double damage} more often."
+    },
+    {
+     "n": "汲取",
+     "d": "把造成的部分傷害{r:轉成自己的生命}。",
+     "en": "Leech",
+     "den": "Turns part of the damage dealt {r:into health}."
+    }
+   ],
+   "skins": [
+    {
+     "id": "base",
+     "t": "原版",
+     "n": "壯壯波塔",
+     "fw": 25,
+     "fh": 18,
+     "cx": 11,
+     "fy": 18,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Original",
+     "en": "Beefy Potato"
+    },
+    {
+     "id": "muscle_bronze",
+     "t": "熟練度 Lv5",
+     "n": "古銅壯士",
+     "fw": 25,
+     "fh": 18,
+     "cx": 11,
+     "fy": 18,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv5",
+     "en": "Bronze Brawler"
+    },
+    {
+     "id": "muscle_aw",
+     "t": "熟練度 Lv10",
+     "n": "黃金泰坦",
+     "fw": 25,
+     "fh": 18,
+     "cx": 11,
+     "fy": 18,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv10",
+     "en": "Golden Titan"
+    },
+    {
+     "id": "muscle_lg",
+     "t": "傳說",
+     "n": "鋼鐵壯士",
+     "fw": 25,
+     "fh": 18,
+     "cx": 11,
+     "fy": 18,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Legendary",
+     "en": "Steel Brawler"
+    },
+    {
+     "id": "muscle_gd",
+     "t": "純金",
+     "n": "純金壯壯波塔",
+     "fw": 25,
+     "fh": 18,
+     "cx": 11,
+     "fy": 18,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Gold",
+     "en": "Gold Beefy Potato"
+    },
+    {
+     "id": "muscle_sv",
+     "t": "純銀",
+     "n": "純銀壯壯波塔",
+     "fw": 25,
+     "fh": 18,
+     "cx": 11,
+     "fy": 18,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Silver",
+     "en": "Silver Beefy Potato"
+    }
+   ]
+  },
+  {
+   "id": "eliteleafy",
+   "n": "賢者波塔",
+   "en": "Sage Potato",
+   "d": "波塔閉關多年的樣子，帽子變尖了，招式也變狠了。",
+   "den": "Potato after years of training. More health, more power, stronger skills.",
+   "sk": [
+    {
+     "n": "芽光爆彈",
+     "d": "芽光彈的強化版，光球威力更大。",
+     "en": "Sprout Burst",
+     "den": "An upgraded Sprout Shot with a much stronger orb."
+    },
+    {
+     "n": "大地震盪",
+     "d": "震地衝擊的強化版，衝擊範圍更大。",
+     "en": "Tremor",
+     "den": "An upgraded Ground Slam with a much wider shockwave."
+    },
+    {
+     "n": "薯雨流星",
+     "d": "天降大薯的強化版，砸下更巨大的燃燒馬鈴薯。",
+     "en": "Spud Meteor",
+     "den": "An upgraded Spudfall that drops an even bigger flaming potato."
+    }
+   ],
+   "pa": [
+    {
+     "n": "光合作用",
+     "d": "陽光浴的強化版，{r:生命回復得更快}。",
+     "en": "Photosynthesis",
+     "den": "An upgraded Sunbath that {r:regenerates health even faster}."
+    }
+   ],
+   "skins": [
+    {
+     "id": "base",
+     "t": "原版",
+     "n": "賢者波塔",
+     "fw": 20,
+     "fh": 21,
+     "cx": 7.5,
+     "fy": 21,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Original",
+     "en": "Sage Potato"
+    },
+    {
+     "id": "elite_forest",
+     "t": "熟練度 Lv5",
+     "n": "翠林賢者",
+     "fw": 20,
+     "fh": 21,
+     "cx": 7.5,
+     "fy": 21,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv5",
+     "en": "Verdant Sage"
+    },
+    {
+     "id": "elite_aw",
+     "t": "熟練度 Lv10",
+     "n": "星辰賢者",
+     "fw": 20,
+     "fh": 23,
+     "cx": 7.5,
+     "fy": 23,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv10",
+     "en": "Stellar Sage"
+    },
+    {
+     "id": "elite_lg",
+     "t": "傳說",
+     "n": "時空賢者",
+     "fw": 23,
+     "fh": 22,
+     "cx": 10.5,
+     "fy": 22,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Legendary",
+     "en": "Chrono Sage"
+    },
+    {
+     "id": "elite_gd",
+     "t": "純金",
+     "n": "純金賢者波塔",
+     "fw": 20,
+     "fh": 21,
+     "cx": 7.5,
+     "fy": 21,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Gold",
+     "en": "Gold Sage Potato"
+    },
+    {
+     "id": "elite_sv",
+     "t": "純銀",
+     "n": "純銀賢者波塔",
+     "fw": 20,
+     "fh": 21,
+     "cx": 7.5,
+     "fy": 21,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Silver",
+     "en": "Silver Sage Potato"
+    }
+   ]
+  },
+  {
+   "id": "elitequickleafy",
+   "n": "拳王波塔",
+   "en": "Champ Potato",
+   "d": "快拳波塔拿下冠軍腰帶後，拳頭更重，也更耐打。",
+   "den": "Jab Potato, evolved. Just as fast, with far more power and defense.",
+   "sk": [
+    {
+     "n": "必殺上勾拳",
+     "d": "全力直拳的強化版，衝上前打出致命的一拳。",
+     "en": "KO Uppercut",
+     "den": "An upgraded Haymaker: rushes in for a knockout blow."
+    },
+    {
+     "n": "連鎖閃電",
+     "d": "落雷的強化版，連續劈中{最多三個敵人}。",
+     "en": "Chain Lightning",
+     "den": "An upgraded Thunderclap that chains to {up to three enemies}."
+    },
+    {
+     "n": "狂彈芽球",
+     "d": "彈跳芽球的強化版，能量球彈得更猛。",
+     "en": "Frenzy Orb",
+     "den": "An upgraded Bounce Orb that ricochets even harder."
+    }
+   ],
+   "pa": [
+    {
+     "n": "疾風連打",
+     "d": "{大幅縮短攻擊間隔}，出手更快。",
+     "en": "Flurry",
+     "den": "{Greatly shortens the gap between attacks}."
+    }
+   ],
+   "skins": [
+    {
+     "id": "base",
+     "t": "原版",
+     "n": "拳王波塔",
+     "fw": 24,
+     "fh": 17,
+     "cx": 10.5,
+     "fy": 18,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Original",
+     "en": "Champ Potato"
+    },
+    {
+     "id": "eq_night",
+     "t": "熟練度 Lv5",
+     "n": "暗夜拳王",
+     "fw": 24,
+     "fh": 17,
+     "cx": 10.5,
+     "fy": 18,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv5",
+     "en": "Midnight Champ"
+    },
+    {
+     "id": "eq_aw",
+     "t": "熟練度 Lv10",
+     "n": "霸王拳王",
+     "fw": 24,
+     "fh": 21,
+     "cx": 10.5,
+     "fy": 22,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv10",
+     "en": "Overlord Champ"
+    },
+    {
+     "id": "eq_lg",
+     "t": "傳說",
+     "n": "櫻花武士",
+     "fw": 24,
+     "fh": 21,
+     "cx": 10.5,
+     "fy": 22,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Legendary",
+     "en": "Sakura Samurai"
+    },
+    {
+     "id": "eq_gd",
+     "t": "純金",
+     "n": "純金拳王波塔",
+     "fw": 24,
+     "fh": 17,
+     "cx": 10.5,
+     "fy": 18,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Gold",
+     "en": "Gold Champ Potato"
+    },
+    {
+     "id": "eq_sv",
+     "t": "純銀",
+     "n": "純銀拳王波塔",
+     "fw": 24,
+     "fh": 17,
+     "cx": 10.5,
+     "fy": 18,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Silver",
+     "en": "Silver Champ Potato"
+    }
+   ]
+  },
+  {
+   "id": "elitespearleafy",
+   "n": "騎士波塔",
+   "en": "Knight Potato",
+   "d": "長槍波塔戴上鋼盔，槍更長，挨揍也不怕。",
+   "den": "Lance Potato, evolved. Longer reach on every thrust and much sturdier armor.",
+   "sk": [
+    {
+     "n": "暴雪冰刺",
+     "d": "冰薯刺的強化版，冰錐更強，減速更久。",
+     "en": "Blizzard Spike",
+     "den": "An upgraded Frost Spike. Hits harder and slows for longer."
+    },
+    {
+     "n": "根鬚地獄",
+     "d": "根鬚突刺的強化版，尖刺範圍更大。",
+     "en": "Root Rampage",
+     "den": "An upgraded Root Snare that covers a much larger area."
+    },
+    {
+     "n": "音爆",
+     "d": "削皮風刃的強化版，風刃貫穿得更遠、更強。",
+     "en": "Sonic Boom",
+     "den": "An upgraded Peeler Blade with a sound wave that pierces even deeper."
+    }
+   ],
+   "pa": [
+    {
+     "n": "鐵皮",
+     "d": "外皮硬得像鐵，常駐提升防禦力。",
+     "en": "Iron Peel",
+     "den": "A peel as hard as iron. Permanently raises defense."
+    }
+   ],
+   "skins": [
+    {
+     "id": "base",
+     "t": "原版",
+     "n": "騎士波塔",
+     "fw": 26,
+     "fh": 25,
+     "cx": 12,
+     "fy": 24,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Original",
+     "en": "Knight Potato"
+    },
+    {
+     "id": "es_gold",
+     "t": "熟練度 Lv5",
+     "n": "黃金騎士",
+     "fw": 26,
+     "fh": 25,
+     "cx": 12,
+     "fy": 24,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv5",
+     "en": "Golden Knight"
+    },
+    {
+     "id": "es_aw",
+     "t": "熟練度 Lv10",
+     "n": "白金聖騎",
+     "fw": 26,
+     "fh": 25,
+     "cx": 12,
+     "fy": 24,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv10",
+     "en": "Platinum Paladin"
+    },
+    {
+     "id": "es_lg",
+     "t": "傳說",
+     "n": "聖光騎士",
+     "fw": 27,
+     "fh": 25,
+     "cx": 12,
+     "fy": 24,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Legendary",
+     "en": "Holy Knight"
+    },
+    {
+     "id": "es_gd",
+     "t": "純金",
+     "n": "純金騎士波塔",
+     "fw": 26,
+     "fh": 25,
+     "cx": 12,
+     "fy": 24,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Gold",
+     "en": "Gold Knight Potato"
+    },
+    {
+     "id": "es_sv",
+     "t": "純銀",
+     "n": "純銀騎士波塔",
+     "fw": 26,
+     "fh": 25,
+     "cx": 12,
+     "fy": 24,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Silver",
+     "en": "Silver Knight Potato"
+    }
+   ]
+  },
+  {
+   "id": "cannonleafy",
+   "n": "砲手波塔",
+   "en": "Cannon Potato",
+   "d": "扛著大砲轟一整片，火力最猛；被近身就慌了。",
+   "den": "An artillery specialist with devastating area blasts, but helpless once enemies get close.",
+   "sk": [
+    {
+     "n": "熔岩彈",
+     "d": "炭火球的強化版，噴出熾熱的岩漿彈。",
+     "en": "Magma Shot",
+     "den": "An upgraded Ember Ball that spits a blazing glob of magma."
+    },
+    {
+     "n": "烈日耀斑",
+     "d": "日光聚焦的強化版，光束更熾熱。",
+     "en": "Solar Flare",
+     "den": "An upgraded Sun Focus with a far hotter beam."
+    },
+    {
+     "n": "薯泥海嘯",
+     "d": "薯泥炸彈的強化版，炸開後還會{震暈}範圍內的敵人。",
+     "en": "Mash Tsunami",
+     "den": "An upgraded Mash Bomb that also {stuns} everything in the blast."
+    }
+   ],
+   "pa": [
+    {
+     "n": "節能大師",
+     "d": "施放技能時消耗的{g:魔力大幅減少}。",
+     "en": "Mana Miser",
+     "den": "Skills {g:cost much less mana}."
+    }
+   ],
+   "skins": [
+    {
+     "id": "base",
+     "t": "原版",
+     "n": "砲手波塔",
+     "fw": 19,
+     "fh": 16,
+     "cx": 10.5,
+     "fy": 16,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Original",
+     "en": "Cannon Potato"
+    },
+    {
+     "id": "cannon_bronze",
+     "t": "熟練度 Lv5",
+     "n": "青銅砲手",
+     "fw": 19,
+     "fh": 16,
+     "cx": 10.5,
+     "fy": 16,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv5",
+     "en": "Bronze Gunner"
+    },
+    {
+     "id": "cannon_aw",
+     "t": "熟練度 Lv10",
+     "n": "熔岩砲手",
+     "fw": 19,
+     "fh": 16,
+     "cx": 10.5,
+     "fy": 16,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv10",
+     "en": "Magma Gunner"
+    },
+    {
+     "id": "cannon_lg",
+     "t": "傳說",
+     "n": "海盜船長",
+     "fw": 26,
+     "fh": 20,
+     "cx": 14.5,
+     "fy": 20,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Legendary",
+     "en": "Pirate Captain"
+    },
+    {
+     "id": "cannon_gd",
+     "t": "純金",
+     "n": "純金砲手波塔",
+     "fw": 19,
+     "fh": 16,
+     "cx": 10.5,
+     "fy": 16,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Gold",
+     "en": "Gold Cannon Potato"
+    },
+    {
+     "id": "cannon_sv",
+     "t": "純銀",
+     "n": "純銀砲手波塔",
+     "fw": 19,
+     "fh": 16,
+     "cx": 10.5,
+     "fy": 16,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Silver",
+     "en": "Silver Cannon Potato"
+    }
+   ]
+  },
+  {
+   "id": "berserkerleafy",
+   "n": "狂暴波塔",
+   "en": "Berserk Potato",
+   "d": "壯壯波塔生氣的樣子，越打越快、越打越兇。",
+   "den": "Beefy Potato, evolved. Hits harder, moves faster, and only gets angrier as the fight goes on.",
+   "sk": [
+    {
+     "n": "過載電流",
+     "d": "全身充滿電力，{持續電擊}身邊的敵人。",
+     "en": "Overcharge",
+     "den": "Crackles with electricity, {shocking nearby enemies} nonstop."
+    },
+    {
+     "n": "天崩地裂",
+     "d": "全力重擊地面，震傷並{震暈}周圍的敵人。",
+     "en": "Earthshatter",
+     "den": "Smashes the ground with full force, damaging and {stunning} nearby enemies."
+    },
+    {
+     "n": "怒火燎原",
+     "d": "進入狂暴狀態：{攻擊與攻速大增}，但防禦降低。等級越高，加成越多、防禦掉得越少。",
+     "en": "Wildfire Rage",
+     "den": "Flies into a rage: {attack and attack speed rise sharply} but defense drops. Higher levels give bigger boosts and cost less defense."
+    }
+   ],
+   "pa": [
+    {
+     "n": "嗜血",
+     "d": "把造成的大量傷害{r:轉成自己的生命}。",
+     "en": "Bloodthirst",
+     "den": "Turns a large share of the damage dealt {r:into health}."
+    }
+   ],
+   "skins": [
+    {
+     "id": "base",
+     "t": "原版",
+     "n": "狂暴波塔",
+     "fw": 29,
+     "fh": 19,
+     "cx": 12,
+     "fy": 19,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Original",
+     "en": "Berserk Potato"
+    },
+    {
+     "id": "berserk_ice",
+     "t": "熟練度 Lv5",
+     "n": "冰原狂戰",
+     "fw": 29,
+     "fh": 19,
+     "cx": 12,
+     "fy": 19,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv5",
+     "en": "Glacier Berserker"
+    },
+    {
+     "id": "berserk_aw",
+     "t": "熟練度 Lv10",
+     "n": "炎魔狂戰",
+     "fw": 30,
+     "fh": 19,
+     "cx": 12,
+     "fy": 19,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv10",
+     "en": "Inferno Berserker"
+    },
+    {
+     "id": "berserk_lg",
+     "t": "傳說",
+     "n": "血月狂戰",
+     "fw": 32,
+     "fh": 22,
+     "cx": 12,
+     "fy": 19,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Legendary",
+     "en": "Blood Moon Berserker"
+    },
+    {
+     "id": "berserk_gd",
+     "t": "純金",
+     "n": "純金狂暴波塔",
+     "fw": 29,
+     "fh": 19,
+     "cx": 12,
+     "fy": 19,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Gold",
+     "en": "Gold Berserk Potato"
+    },
+    {
+     "id": "berserk_sv",
+     "t": "純銀",
+     "n": "純銀狂暴波塔",
+     "fw": 29,
+     "fh": 19,
+     "cx": 12,
+     "fy": 19,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Silver",
+     "en": "Silver Berserk Potato"
+    }
+   ]
+  },
+  {
+   "id": "necroleafy",
+   "n": "亡靈波塔",
+   "en": "Necro Potato",
+   "d": "扛著大鐮刀的死神。本人不耐打，召來的亡魂越多，他越強。",
+   "den": "A necromancer who crawled back from a withered field. Fragile alone, he lets his summons fight and take hits for him. The bigger the horde, the stronger he gets.",
+   "sk": [
+    {
+     "n": "輪迴換生",
+     "d": "獻祭身邊的我方小兵，換來{同樣數量的隨機小兵}（包括還沒解鎖的），幫你往前推進。",
+     "en": "Reroll",
+     "den": "Sacrifices nearby allied minions and brings back {the same number of random minions} (locked ones included) to push the lane for you."
+    },
+    {
+     "n": "血契支配",
+     "d": "犧牲目前{r:一半的血量}，把身邊的敵人{變成你的召喚物}（塔與獵手除外）。",
+     "en": "Blood Pact",
+     "den": "Spends {r:half your current health} to turn nearby enemies {into your summons} (not towers or hunters)."
+    },
+    {
+     "n": "分身術",
+     "d": "把每隻召喚物{各複製一隻}，複製出來的血量只有原本的 {r:30%}，攻擊力不變。",
+     "en": "Doppelganger",
+     "den": "Makes {a copy of every summon}. Copies have {r:30% of the original health} and deal full damage."
+    }
+   ],
+   "pa": [
+    {
+     "n": "代罪羔羊",
+     "d": "身邊有召喚物時，{一部分傷害}會轉給血最多的那隻召喚物承受。",
+     "en": "Scapegoat",
+     "den": "While your summons are nearby, {part of the damage} you take goes to the healthiest one."
+    }
+   ],
+   "skins": [
+    {
+     "id": "base",
+     "t": "原版",
+     "n": "亡靈波塔",
+     "fw": 30,
+     "fh": 25,
+     "cx": 10.5,
+     "fy": 23,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Original",
+     "en": "Necro Potato"
+    },
+    {
+     "id": "necro_flame",
+     "t": "熟練度 Lv5",
+     "n": "烈焰死神",
+     "fw": 30,
+     "fh": 25,
+     "cx": 10.5,
+     "fy": 23,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv5",
+     "en": "Flame Reaper"
+    },
+    {
+     "id": "necro_aw",
+     "t": "熟練度 Lv10",
+     "n": "幽冥死神",
+     "fw": 32,
+     "fh": 25,
+     "cx": 12.5,
+     "fy": 23,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Mastery Lv10",
+     "en": "Netherworld Reaper"
+    },
+    {
+     "id": "necro_lg",
+     "t": "傳說",
+     "n": "冥王",
+     "fw": 33,
+     "fh": 27,
+     "cx": 13.5,
+     "fy": 25,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Legendary",
+     "en": "Lord of the Dead"
+    },
+    {
+     "id": "necro_gd",
+     "t": "純金",
+     "n": "純金亡靈波塔",
+     "fw": 30,
+     "fh": 25,
+     "cx": 10.5,
+     "fy": 23,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Gold",
+     "en": "Gold Necro Potato"
+    },
+    {
+     "id": "necro_sv",
+     "t": "純銀",
+     "n": "純銀亡靈波塔",
+     "fw": 30,
+     "fh": 25,
+     "cx": 10.5,
+     "fy": 23,
+     "idle": [
+      0,
+      8
+     ],
+     "atk": [
+      8,
+      10
+     ],
+     "ten": "Silver",
+     "en": "Silver Necro Potato"
+    }
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "k": "s1",
+   "n": "芽芽田",
+   "en": "SPROUT FIELDS",
+   "ten": "Sprout Fields"
+  },
+  {
+   "k": "s2",
+   "n": "楓紅山谷",
+   "en": "MAPLE VALLEY",
+   "ten": "Maple Valley"
+  },
+  {
+   "k": "s3",
+   "n": "梅雨竹林",
+   "en": "RAINY BAMBOO",
+   "ten": "Rainy Bamboo"
+  },
+  {
+   "k": "s4",
+   "n": "迷霧沼澤",
+   "en": "MISTY MARSH",
+   "ten": "Misty Marsh"
+  },
+  {
+   "k": "s5",
+   "n": "黃沙遺跡",
+   "en": "DESERT RUINS",
+   "ten": "Desert Ruins"
+  },
+  {
+   "k": "s6",
+   "n": "霜雪凍原",
+   "en": "FROST TUNDRA",
+   "ten": "Frost Tundra"
+  },
+  {
+   "k": "s7",
+   "n": "極光冰湖",
+   "en": "AURORA LAKE",
+   "ten": "Aurora Lake"
+  },
+  {
+   "k": "s8",
+   "n": "熔岩火山",
+   "en": "MOLTEN PEAK",
+   "ten": "Molten Peak"
+  },
+  {
+   "k": "s9",
+   "n": "雷鳴高原",
+   "en": "THUNDER PLATEAU",
+   "ten": "Thunder Plateau"
+  },
+  {
+   "k": "s10",
+   "n": "幽冥深淵",
+   "en": "THE ABYSS",
+   "ten": "The Abyss"
+  },
+  {
+   "k": "e",
+   "n": "無盡模式",
+   "en": "ENDLESS",
+   "ten": "Endless Mode"
+  }
+ ]
+}

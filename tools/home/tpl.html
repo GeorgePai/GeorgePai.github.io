@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>/* 語言：網址 ?lang= ＞ 上次選的（跟網站首頁同一個設定）＞ 瀏覽器語言；在畫面出來前決定，不會閃 */
+(function(){var l=null,q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}try{l=localStorage.getItem("pp_lang")}catch(e){}
+if(q==="en"||q==="zh"){l=q;try{localStorage.setItem("pp_lang",q)}catch(e){}}
+if(l!=="en"&&l!=="zh"){var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";l=/^zh/i.test(n)?"zh":"en"}
+document.documentElement.lang=l==="en"?"en":"zh-Hant"})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alpha Potato｜Potato Pai</title>
+<meta name="description" content="波塔軍團對上野獸大軍：操作英雄、推倒敵塔、守住聖樹。免下載，手機、電腦打開網頁就能玩。">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Alpha Potato">
+<meta property="og:description" content="波塔軍團對上野獸大軍：操作英雄、推倒敵塔、守住聖樹。">
+<meta property="og:image" content="https://potatopai.com/games/alphapotato/poster-v5.jpg">
+<link rel="icon" href="{{A}}icon-32.png?v=2">
+<link rel="apple-touch-icon" href="{{A}}icon-180.png?v=2">
+<style>
+@font-face{font-family:Cubic11;src:url({{A}}cubic11.woff2) format("woff2");font-display:swap}
+:root{--bg:#0a0a0a;--gold:#f2c84b;--paper:#ddd6c4;--mute:#8f897b;--line:#1c1c1c;--pad:clamp(20px,5vw,48px);--px:Cubic11,"PingFang TC","Noto Sans TC",sans-serif;--hh:92px}
+@media (min-width:900px){:root{--hh:60px}}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:var(--hh)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--paper);font-family:var(--px);font-size:12px;line-height:1.75;-webkit-font-smoothing:none;-moz-osx-font-smoothing:unset;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a{color:inherit}
+img,video,canvas{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 中英兩份文字都寫在頁面裡，依 <html lang> 只顯示一種（切換不用重新載入） */
+html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!important}
+.lang{grid-column:2;grid-row:1;justify-self:end;display:flex;align-items:center;padding:2px;background:#111;box-shadow:inset 0 0 0 2px #2e2b26}
+.lang svg{display:none;width:18px;height:18px;margin:0 4px 0 6px;color:#8a8478}
+@media (min-width:420px){.lang svg{display:block}}
+.lang button{position:relative;height:28px;padding:0 10px;border:0;background:none;font:inherit;font-size:12px;line-height:1;color:#9a9487;cursor:pointer}
+.lang button:hover{color:#fff}
+html:not([lang="en"]) .lang [data-set="zh"],html[lang="en"] .lang [data-set="en"]{color:#1f1606;background:var(--gold)}
+.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.nw{white-space:nowrap}
+.ph{display:inline-block}
+/* 換行時不要剩一個字掛在最後一行：置中的短句平均分行，其他段落避開孤字 */
+p,dd,li span,.skb span{text-wrap:pretty}
+.sh p,.way p,.end p{text-wrap:balance}
+/* 像素缺角外框（跟首頁同一套） */
+.px{--n:3px;clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border:0;cursor:pointer;font:inherit;font-size:24px;line-height:1;white-space:nowrap;text-decoration:none}
+.btn svg{width:12px;height:12px;flex:none}
+.gold{color:#1f1606;background:var(--gold);box-shadow:inset 0 3px 0 #ffe28a,inset 0 -3px 0 #a87a1c}
+.gold:hover{background:#f7d464}
+.gold:active{transform:translateY(2px);box-shadow:inset 0 -3px 0 #a87a1c}
+.ghost{color:var(--paper);background:#141414;box-shadow:inset 0 0 0 3px #3a3732}
+.ghost:hover{background:#1c1c1c;color:#fff}
+
+/* 頂部：回首頁＋章節＋開始玩；下面一條金色捲動進度 */
+.top{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.94);border-bottom:2px solid var(--line)}
+.top-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 16px;max-width:1200px;margin:0 auto;padding:8px var(--pad)}
+.home{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#cfc8b6;height:36px}
+.home svg{width:9px;height:9px}
+.home:hover{color:#fff}
+.sec-nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(5,1fr);margin:0 calc(var(--pad)*-1) -8px;border-top:2px solid var(--line)}
+.sec-nav a{display:flex;align-items:center;justify-content:center;height:36px;text-decoration:none;color:#a9a294}
+.sec-nav a.on{color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+.top .btn{grid-column:3;grid-row:1;height:36px;padding:0 16px;font-size:12px}
+@media (min-width:900px){
+  .top-in{grid-template-columns:auto 1fr auto auto;padding:10px var(--pad)}
+  .lang{grid-column:3}
+  .top .btn{grid-column:4}
+  .sec-nav{grid-column:2;grid-row:1;display:flex;justify-content:center;gap:28px;margin:0;border:0}
+  .sec-nav a{height:36px}
+}
+.prog{position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--gold);transform-origin:0 0;transform:scaleX(0)}
+
+/* 首屏：影片在上、文字在下（文字不蓋在影片上） */
+.hero{position:relative}
+.hero-v{position:relative;width:100%;max-width:1280px;margin:0 auto;aspect-ratio:1/1;background:#000;overflow:hidden}
+@media (min-width:700px){.hero-v{aspect-ratio:16/9}}
+.hero-v video,.hero-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.hero-v::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(10,10,10,0) 78%,var(--bg) 100%)}
+.hero-i{position:relative;margin-top:20px;padding:0 var(--pad) 8px;display:grid;justify-items:center;gap:18px;text-align:center}
+.logo{margin:0;line-height:0;--lp:4}
+@media (min-width:700px){.logo{--lp:5}}
+@media (min-width:1100px){.logo{--lp:6}}
+.logo svg{display:block;width:calc(var(--w)*var(--lp)*1px);height:calc(var(--h)*var(--lp)*1px)}
+.tag{margin:0;font-size:24px;line-height:1.5;color:#fff}
+.tag span{display:inline-block;white-space:nowrap}
+html[lang="en"] .tag span{display:inline;white-space:normal}
+.pitch{margin:0;display:flex;align-items:center;justify-content:center;gap:10px;color:#a9a294}
+.pitch i{width:4px;height:4px;background:#55504a}
+.cta{display:flex;justify-content:center;width:100%}
+.cta .btn{min-width:min(100%,280px)}
+.rate{display:flex;align-items:center;justify-content:center;gap:14px;max-width:760px;margin-top:6px;padding-top:16px;border-top:2px solid var(--line);text-align:left}
+.rate img{flex:none;width:48px;height:48px}
+.rate ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;color:#8f897b;line-height:1.5}
+@media (min-width:900px){.rate ul{display:flex;flex-wrap:wrap;gap:2px 18px}}
+
+/* 章節 */
+.sec{max-width:1040px;margin:0 auto;padding:clamp(64px,11vh,112px) var(--pad) 0}
+.sh{display:grid;justify-items:center;gap:12px;margin-bottom:32px;text-align:center}
+.sh h2{margin:0;display:flex;align-items:center;gap:12px;font-size:24px;font-weight:normal;line-height:1.3;color:#fff}
+@media (min-width:700px){.sh h2{font-size:36px}}
+.sh h2::before,.sh h2::after{content:"";width:8px;height:8px;background:var(--gold);box-shadow:0 0 0 2px var(--bg),0 0 0 4px #29713c}
+.sh p{margin:0;color:#a9a294}
+.rule{display:block;height:2px;width:120px;background:repeating-linear-gradient(90deg,#6fbf5a 0 4px,transparent 4px 8px);opacity:.8}
+
+/* 實機：三種拿法 */
+.ways{display:grid;gap:40px}
+@media (min-width:900px){.ways{grid-template-columns:repeat(3,1fr);gap:24px}.way{grid-template-rows:340px auto;align-items:start}.way>:first-child{align-self:end}}
+.way{margin:0;display:grid;justify-items:center;gap:16px;text-align:center}
+.dev{position:relative;background:#1b1b1b;box-shadow:inset 0 0 0 2px #333,inset 0 0 0 4px #111;padding:10px}
+.dev video,.dev img{width:100%;height:auto;background:#000;image-rendering:auto}
+.dev-p{--n:9px;width:200px}
+.dev-p video,.dev-p img{aspect-ratio:9/16}
+.dev-l{--n:9px;width:min(100%,360px)}
+.dev-l video,.dev-l img{aspect-ratio:788/444}
+/* 電腦螢幕：外層 .mon 決定寬度，螢幕和底座都在 .mon 裡置中（螢幕用 100%，不會靠左） */
+.mon{width:min(100%,360px)}
+.dev-d{--n:3px;width:100%;padding:8px 8px 14px}
+.dev-d video,.dev-d img{aspect-ratio:16/9}
+.stand{display:block;width:64px;height:10px;margin:0 auto;background:#1b1b1b;box-shadow:inset 0 0 0 2px #333}
+.stand+.stand{width:120px;height:6px}
+@media (min-width:900px){.dev-p{width:172px}.dev-l,.mon{width:100%}}
+.way h3{margin:0;font-size:24px;font-weight:normal;line-height:1.3;color:#fff}
+.way p{margin:6px 0 0;color:#a9a294;max-width:300px}
+
+/* 英雄 */
+.picker{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 24px;max-width:440px}
+@media (min-width:900px){.picker{max-width:none;flex-wrap:nowrap}}
+.pk{position:relative;width:64px;height:64px;padding:0;border:0;cursor:pointer;background:#131313;box-shadow:inset 0 0 0 2px #2c2a26}
+.pk canvas{width:64px;height:64px;image-rendering:pixelated}
+.pk:hover{background:#1a1a1a}
+.pk[aria-selected="true"]{background:#1d1909;box-shadow:inset 0 0 0 2px var(--gold)}
+.hd{display:grid;gap:24px}
+@media (min-width:900px){.hd{grid-template-columns:420px 1fr;gap:40px;align-items:start}}
+.stagebox{position:relative;display:grid;justify-items:center;gap:6px;padding:16px 0 14px;background:radial-gradient(ellipse at 50% 38%,#25211a 0,#141210 58%,#0c0c0c 100%);box-shadow:inset 0 0 0 2px #2c2a26}
+.stagebox canvas{image-rendering:pixelated}
+.skin-n{margin:0;color:#fff}
+.skin-t{margin:0;color:var(--gold)}
+.skins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sk{height:40px;border:0;cursor:pointer;font:inherit;font-size:12px;color:#cfc8b6;background:#131313;box-shadow:inset 0 0 0 2px #2c2a26;white-space:nowrap}
+.sk:hover{color:#fff;background:#1a1a1a}
+.sk[aria-pressed="true"]{color:var(--gold);background:#1d1909;box-shadow:inset 0 0 0 2px var(--gold)}
+.hinfo h3{margin:0;font-size:36px;font-weight:normal;line-height:1.2;color:#fff}
+.hinfo .en{margin:4px 0 0;color:#8f897b}
+.hinfo .en:empty,.sname span:empty{display:none}
+.hinfo .dsc{margin:14px 0 0;color:#ddd6c4}
+.hinfo h4{margin:24px 0 10px;font-size:12px;font-weight:normal;color:#8f897b;display:flex;align-items:center;gap:10px}
+.hinfo h4::after{content:"";flex:1;height:2px;background:var(--line)}
+.skv{position:relative;aspect-ratio:16/9;margin:0 0 12px;background:#000;box-shadow:0 0 0 2px #2c2a26;overflow:hidden}
+.skv video,.skv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.skv b{position:absolute;left:0;bottom:0;padding:4px 10px;font-weight:normal;color:#fff;background:rgba(10,10,10,.78)}
+.skb{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;width:100%;padding:10px 12px;border:0;cursor:pointer;font:inherit;text-align:left;color:#ddd6c4;background:#111;box-shadow:inset 0 0 0 2px #1f1f1f}
+.skb b{font-weight:normal;color:var(--gold);white-space:nowrap}
+.skb:hover{background:#161616}
+.skb[aria-pressed="true"]{background:#1d1909;box-shadow:inset 0 0 0 2px var(--gold)}
+.skbs{display:grid;gap:8px}
+@media (max-width:420px){.skb{grid-template-columns:1fr}}
+.skl{margin:0;display:grid;gap:12px}
+.skl div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+.skl dt{color:var(--gold);white-space:nowrap}
+.skl dd{margin:0;color:#ddd6c4}
+@media (max-width:420px){.skl div{grid-template-columns:1fr}}
+.c-b{color:#7fb8ff}.c-r{color:#ff8a7a}.c-g{color:#8fdc7f}.c-o{color:#ffb15c}.c-k{color:var(--gold)}
+
+/* 戰場 */
+.player{position:relative;aspect-ratio:16/9;background:#000;box-shadow:inset 0 0 0 2px #2c2a26;overflow:hidden}
+.player video,.player img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover}
+.sname{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:16px 0 20px}
+.sname b{font-weight:normal;font-size:24px;color:#fff}
+.sname span{color:#8f897b}
+.sgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.st{width:calc((100% - 20px)/3);padding:0;border:0;cursor:pointer;font:inherit;background:none;color:#a9a294;text-align:center}
+@media (min-width:700px){.st{width:calc((100% - 50px)/6)}}
+.st img{width:100%;aspect-ratio:16/9;object-fit:cover;box-shadow:inset 0 0 0 2px #2c2a26;opacity:.72}
+.st span{display:block;padding-top:6px;white-space:nowrap}
+.st:hover img{opacity:1}
+.st[aria-selected="true"] img{opacity:1;outline:2px solid var(--gold);outline-offset:-2px}
+.st[aria-selected="true"] span{color:var(--gold)}
+
+/* 公會 */
+.gd{display:grid;gap:28px}
+@media (min-width:900px){.gd{grid-template-columns:3fr 2fr;gap:40px;align-items:center}}
+.gd video,.gd img.gp{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;box-shadow:0 0 0 2px #2c2a26}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.pts li{position:relative;padding-left:18px}
+.pts li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--gold)}
+.pts b{display:block;font-weight:normal;color:#fff;font-size:24px;line-height:1.4;margin-bottom:4px}
+.pts span{color:#a9a294}
+.pts b span{color:inherit}
+.pts .ph{color:inherit}
+
+/* 桌布 */
+.walls{display:grid;gap:28px}
+@media (min-width:700px){.walls{grid-template-columns:1fr 1fr;gap:24px}}
+.wall{margin:0;display:grid;gap:12px}
+.wall a.thumb{display:block;box-shadow:0 0 0 2px #2c2a26}
+.wall img{width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated}
+.wall figcaption{color:#fff;font-size:24px;line-height:1.3;text-align:center}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dl a{height:44px;padding:0 8px;font-size:12px;gap:8px}
+.dl a span{color:#8f897b}
+.dl a b{font-weight:normal}
+
+/* 結尾 */
+.end{max-width:1040px;margin:clamp(72px,12vh,120px) auto 0;padding:0 var(--pad);display:grid;justify-items:center;gap:20px;text-align:center}
+.end .logo{--lp:3}
+.end p{margin:0;font-size:24px;color:#fff}
+
+/* 頁尾（跟首頁同一套） */
+footer{width:100%;padding:clamp(56px,10vh,96px) var(--pad) 28px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mute);text-align:center}
+footer nav,footer .meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px}
+footer a{text-decoration:none;color:#d8d1bf}
+footer a:hover{color:#fff}
+.dot{width:4px;height:4px;background:#4d4a42;display:inline-block}
+.cr{display:inline-flex;align-items:center;gap:6px}
+.copy{width:9px;height:9px;flex:none}
+.follow{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0 0 18px;width:100%}
+.fl-h{margin:0;font:inherit;color:var(--mute)}
+.fl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:min(100%,400px)}
+.fl a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0;min-width:0}
+.fl-i{height:32px;display:flex;align-items:center;justify-content:center}
+.fl-i img{display:block;height:32px;width:auto}
+.fl-i img.yt{height:25px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="home" href="/"><svg viewBox="0 0 5 9" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M4 0h1v1H4zM3 1h1v1H3zM2 2h1v1H2zM1 3h1v1H1zM0 4h1v1H0zM1 5h1v1H1zM2 6h1v1H2zM3 7h1v1H3zM4 8h1v1H4z"/></svg>Potato Pai</a>
+    <nav class="sec-nav" aria-label="章節" data-aria-en="Sections">
+      <a href="#play"><span data-l="zh">玩法</span><span data-l="en">Gameplay</span></a><a href="#heroes"><span data-l="zh">英雄</span><span data-l="en">Heroes</span></a><a href="#stages"><span data-l="zh">戰場</span><span data-l="en">Stages</span></a><a href="#guild"><span data-l="zh">公會</span><span data-l="en">Guilds</span></a><a href="#walls"><span data-l="zh">桌布</span><span data-l="en">Wallpapers</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="語言 Language"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h3v1H3zM1 1h2v1H1zM4 1h1v1H4zM6 1h2v1H6zM1 2h1v1H1zM4 2h1v1H4zM7 2h1v1H7zM0 3h9v1H0zM0 4h1v1H0zM4 4h1v1H4zM8 4h1v1H8zM0 5h9v1H0zM1 6h1v1H1zM4 6h1v1H4zM7 6h1v1H7zM1 7h2v1H1zM4 7h1v1H4zM6 7h2v1H6zM3 8h3v1H3z"/></svg><button type="button" data-set="zh" lang="zh-Hant">中文</button><button type="button" data-set="en" lang="en">EN</button></div>
+    <a class="btn gold px" href="/AlphaPotato/" data-game><span data-l="zh">開始玩</span><span data-l="en">Play</span></a>
+  </div>
+  <i class="prog" aria-hidden="true"></i>
+</header>
+
+<main>
+<section class="hero" aria-label="Alpha Potato">
+  <div class="hero-v"><img id="hpo" src="{{V}}poster-v5s.jpg" alt=""><video id="hv" muted playsinline loop preload="metadata" aria-hidden="true"></video></div>
+  <div class="hero-i">
+    <h1 class="logo"><span class="sr">Alpha Potato</span>{{LOGO}}</h1>
+    <p class="tag" data-l="zh"><span>波塔軍團對上野獸大軍：</span><span>操作英雄、</span><span>推倒敵塔、</span><span>守住聖樹。</span></p>
+    <p class="tag" data-l="en"><span>The Potato Army vs. the Beast Horde.</span> <span>Lead your hero,</span> <span>smash enemy towers</span> <span>and protect the Sacred Tree.</span></p>
+    <p class="pitch" data-l="zh"><span>免下載</span><i></i><span>跨平台</span><i></i><span>懷舊像素</span></p>
+    <p class="pitch" data-l="en"><span>No download</span><i></i><span>Cross-platform</span><i></i><span>Retro pixels</span></p>
+    <div class="cta"><a class="btn gold px" href="/AlphaPotato/" data-game><svg viewBox="0 0 4 7" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M0 0h1v7H0zM1 1h1v5H1zM2 2h1v3H2zM3 3h1v1H3z"/></svg><span data-l="zh">開始玩</span><span data-l="en">Play Now</span></a></div>
+    <div class="rate"><img src="{{A}}rating-6plus.png" width="48" height="48" alt="保護級（6 歲以上）" data-alt-en="Rated 6+ (Taiwan)"><ul>{{RATE}}</ul></div>
+  </div>
+</section>
+
+<section class="sec" id="play">
+  <div class="sh"><h2><span data-l="zh">怎麼玩</span><span data-l="en">How to Play</span></h2><i class="rule"></i><p><span data-l="zh"><span class="ph">手機直的、橫的都能玩，</span><span class="ph">電腦也行，</span><span class="ph">打開網頁就能開打。</span></span><span data-l="en">Play on your phone in portrait or landscape, or on your computer. Just open the page and jump in.</span></p></div>
+  <div class="ways">
+    <figure class="way"><div class="dev dev-p px"><video data-play="port" data-src="{{M}}play/port.mp4" poster="{{M}}play/port.jpg" muted playsinline loop preload="none"></video></div>
+      <figcaption><h3><span data-l="zh">手機直向</span><span data-l="en">Phone · Portrait</span></h3><p><span data-l="zh"><span class="ph">左手搖桿走位，</span><span class="ph">右手普攻、放技能，</span><span class="ph">直著拿也很好操作。</span></span><span data-l="en">Left thumb on the joystick, right thumb on attacks and skills. Plays just as well upright.</span></p></figcaption></figure>
+    <figure class="way"><div class="dev dev-l px"><video data-play="land" data-src="{{M}}play/land.mp4" poster="{{M}}play/land.jpg" muted playsinline loop preload="none"></video></div>
+      <figcaption><h3><span data-l="zh">手機橫向</span><span data-l="en">Phone · Landscape</span></h3><p><span data-l="zh"><span class="ph">畫面看得更廣，</span><span class="ph">左手走位、右手出招，</span><span class="ph">打起來更順手。</span></span><span data-l="en">See more of the battlefield. Move with your left thumb, fight with your right.</span></p></figcaption></figure>
+    <figure class="way"><div class="mon"><div class="dev dev-d px"><video data-play="desk" data-src="{{M}}play/desk.mp4" poster="{{M}}play/desk.jpg" muted playsinline loop preload="none"></video></div><i class="stand"></i><i class="stand"></i></div>
+      <figcaption><h3><span data-l="zh">電腦</span><span data-l="en">Desktop</span></h3><p><span data-l="zh"><span class="ph">滑鼠點地面就會走過去，</span><span class="ph">Q、E、R 放技能，</span><span class="ph">空白鍵普攻。</span></span><span data-l="en">Click the ground to move, <span class="nw">Q / E / R</span> for skills, Space to attack.</span></p></figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="heroes">
+  <div class="sh"><h2><span data-l="zh">英雄</span><span data-l="en">Heroes</span></h2><i class="rule"></i><p><span data-l="zh"><span class="ph">每位英雄的招式都不一樣，</span><span class="ph">同一位玩得越多，</span><span class="ph">還能解鎖專屬造型。</span></span><span data-l="en">Every hero has their own moves. Keep playing one to unlock their exclusive skins.</span></p></div>
+  <div class="picker" role="tablist" aria-label="選擇英雄" data-aria-en="Choose a hero"></div>
+  <div class="hd">
+    <div>
+      <div class="stagebox"><canvas id="big" width="56" height="44" aria-hidden="true"></canvas><p class="skin-t" id="skt"></p><p class="skin-n" id="skn"></p></div>
+      <div class="skins" id="skins" aria-label="造型" data-aria-en="Skins"></div>
+    </div>
+    <div class="hinfo" aria-live="polite"><h3 id="hn"></h3><p class="en" id="hen"></p><p class="dsc" id="hd"></p>
+      <h4><span data-l="zh">技能</span><span data-l="en">Skills</span></h4><div class="skv"><img id="skpo" alt=""><video id="skv" muted playsinline loop preload="none" aria-hidden="true"></video><b id="skvn"></b></div><div class="skbs" id="hsk" role="tablist" aria-label="技能" data-aria-en="Skills"></div>
+      <h4><span data-l="zh">被動技能</span><span data-l="en">Passive</span></h4><dl class="skl" id="hpa"></dl></div>
+  </div>
+</section>
+
+<section class="sec" id="stages">
+  <div class="sh"><h2><span data-l="zh">戰場</span><span data-l="en">Stages</span></h2><i class="rule"></i><p><span data-l="zh"><span class="ph">每一關的風景和天氣都不一樣，</span><span class="ph">打到最後還有首領登場。</span></span><span data-l="en">Every stage has its own scenery and weather, and a boss waiting at the end.</span></p></div>
+  <div class="player"><img id="spo" alt=""><video id="sv" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+  <p class="sname" aria-live="polite"><b id="sn"></b><span id="sen"></span></p>
+  <div class="sgrid" role="tablist" aria-label="選擇戰場" data-aria-en="Choose a stage"></div>
+</section>
+
+<section class="sec" id="guild">
+  <div class="sh"><h2><span data-l="zh">公會</span><span data-l="en">Guilds</span></h2><i class="rule"></i><p><span data-l="zh"><span class="ph">跟朋友組個公會，</span><span class="ph">一起把家蓋起來。</span></span><span data-l="en">Start a guild with friends and build a home together.</span></p></div>
+  <div class="gd">
+    <video data-src="{{M}}guild.mp4" poster="{{M}}guild.jpg" muted playsinline loop preload="none" aria-label="公會的家" data-aria-en="Guild Home"></video>
+    <ul class="pts">
+      <li><b><span data-l="zh">公會的家</span><span data-l="en">Guild Home</span></b><span data-l="zh"><span class="ph">有庭院、小屋和營火，</span><span class="ph">大家的英雄和小兵會在廣場上閒晃。</span></span><span data-l="en">A yard, a cottage and a campfire, with everyone's heroes and minions wandering around the square.</span></li>
+      <li><b><span data-l="zh">一起變強</span><span data-l="en">Stronger Together</span></b><span data-l="zh"><span class="ph">一起解公會任務、</span><span class="ph">捐鑰匙升級公會；</span><span class="ph">會長挑的加成，所有成員都有。</span></span><span data-l="en">Clear guild quests and donate keys to level up your guild. The buffs your leader picks apply to every member.</span></li>
+      <li><b><span data-l="zh">公會排行</span><span data-l="en">Guild Rankings</span></b><span data-l="zh"><span class="ph">比戰鬥力、魅力、等級和本週活躍度，</span><span class="ph">全球排名和國內排名都看得到。</span></span><span data-l="en">Compete on power, charm, level and weekly activity, worldwide or in your own country.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="walls">
+  <div class="sh"><h2><span data-l="zh">桌布下載</span><span data-l="en">Wallpapers</span></h2><i class="rule"></i><p><span data-l="zh"><span class="ph">4K 高解析度，</span><span class="ph">電腦版、手機版都有。</span></span><span data-l="en">Free 4K wallpapers for your desktop and phone.</span></p></div>
+  <div class="walls">
+    <figure class="wall"><a class="thumb" href="{{M}}wall/guild_L.png" download><img src="{{M}}wall/guild_t.jpg" alt="公會營火夜" data-alt-en="Guild Campfire Night" loading="lazy"></a><figcaption><span data-l="zh">公會營火夜</span><span data-l="en">Guild Campfire Night</span></figcaption>
+      <div class="dl"><a class="btn ghost px" href="{{M}}wall/guild_L.png" download><b data-l="zh">電腦</b><b data-l="en">Desktop</b><span>3840×2160</span></a><a class="btn ghost px" href="{{M}}wall/guild_P.png" download><b data-l="zh">手機</b><b data-l="en">Phone</b><span>2160×3840</span></a></div></figure>
+    <figure class="wall"><a class="thumb" href="{{M}}wall/heroes_L.png" download><img src="{{M}}wall/heroes_t.jpg" alt="傳說英雄大集合" data-alt-en="Legendary Lineup" loading="lazy"></a><figcaption><span data-l="zh">傳說英雄大集合</span><span data-l="en">Legendary Lineup</span></figcaption>
+      <div class="dl"><a class="btn ghost px" href="{{M}}wall/heroes_L.png" download><b data-l="zh">電腦</b><b data-l="en">Desktop</b><span>3840×2160</span></a><a class="btn ghost px" href="{{M}}wall/heroes_P.png" download><b data-l="zh">手機</b><b data-l="en">Phone</b><span>2160×3840</span></a></div></figure>
+  </div>
+</section>
+
+<section class="end">
+  <div class="logo">{{LOGO}}</div>
+  <p><span data-l="zh"><span class="ph">免下載，</span><span class="ph">打開網頁就能玩。</span></span><span data-l="en">No download needed. Play right in your browser.</span></p>
+  <a class="btn gold px" href="/AlphaPotato/" data-game><svg viewBox="0 0 4 7" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M0 0h1v7H0zM1 1h1v5H1zM2 2h1v3H2zM3 3h1v1H3z"/></svg><span data-l="zh">開始玩</span><span data-l="en">Play Now</span></a>
+</section>
+</main>
+
+{{FOOTER}}
+
+<script>
+const D = {{DATA}};
+const M = "{{M}}", V = "{{V}}";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isEN = () => document.documentElement.lang === "en";
+const T = (zh, en) => isEN() ? en : zh;
+const relang = [];   // 切換語言時要重畫的東西
+// 進遊戲帶網頁目前的語言（遊戲會照這個語言開）
+relang.push(() => { const q = isEN() ? "en" : "zh"; document.querySelectorAll("a[data-game]").forEach(a => a.href = "/AlphaPotato/?lang=" + q); });
+// 無障礙標籤、圖片說明跟著語言換
+relang.push(() => {
+  document.querySelectorAll("[data-aria-en]").forEach(el => { if (!el.dataset.ariaZh) el.dataset.ariaZh = el.getAttribute("aria-label") || ""; el.setAttribute("aria-label", T(el.dataset.ariaZh, el.dataset.ariaEn)); });
+  document.querySelectorAll("[data-alt-en]").forEach(el => { if (!el.dataset.altZh) el.dataset.altZh = el.alt; el.alt = T(el.dataset.altZh, el.dataset.altEn); });
+  document.querySelectorAll(".lang [data-set]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.set === "en") === isEN())));
+});
+document.querySelector(".lang").addEventListener("click", e => {
+  const b = e.target.closest("[data-set]"); if (!b) return;
+  document.documentElement.lang = b.dataset.set === "en" ? "en" : "zh-Hant";
+  try { localStorage.setItem("pp_lang", b.dataset.set); } catch (err) {}
+  relang.forEach(f => f());
+});
+
+// 首屏影片：手機（≤699px）用正方形版；英文版用英文遊戲介面錄的那支
+(() => {
+  const v = document.getElementById("hv"), po = document.getElementById("hpo");
+  const sq = matchMedia("(max-width:699px)").matches;
+  po.src = V + (sq ? "poster-v5s.jpg" : "poster-v5.jpg");
+  if (reduce) { v.remove(); return; }
+  let cur = "";
+  v.addEventListener("playing", () => po.style.visibility = "hidden");
+  relang.push(() => {
+    const n = "highlight-v6" + (isEN() ? "en" : "") + (sq ? "s" : "");
+    if (n === cur) return; cur = n;
+    v.innerHTML = `<source src="${V}${n}.webm" type="video/webm"><source src="${V}${n}.mp4" type="video/mp4">`;
+    v.load(); v.play().catch(() => {});
+  });
+})();
+
+// 影片進到畫面才載入、播放；離開就暫停
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { if (v.dataset.src && !v.src) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); }
+  else if (!v.paused) v.pause();
+}), {threshold: .35});
+document.querySelectorAll("video[data-src]").forEach(v => io.observe(v));
+// 實機玩法短片：英文版用英文介面（data-play＝檔名，已經載過的就直接換片）
+relang.push(() => document.querySelectorAll("video[data-play]").forEach(v => {
+  const f = M + "play/" + v.dataset.play + (isEN() ? "_en" : "");
+  v.poster = f + ".jpg"; v.dataset.src = f + ".mp4";
+  if (v.getAttribute("src") && v.getAttribute("src") !== v.dataset.src) {
+    v.src = v.dataset.src;
+    // 換片時元素會短暫沒有內容、被判定離開畫面而暫停 → 新片載好後，還在畫面裡就接著播
+    const go = () => { const r = v.getBoundingClientRect(); if (!reduce && r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); };
+    go(); v.addEventListener("loadeddata", go, {once: true});
+  }
+}));
+
+// 章節導覽：目前所在章節變金色＋捲動進度
+(() => {
+  const links = [...document.querySelectorAll(".sec-nav a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const bar = document.querySelector(".prog");
+  const f = () => {
+    const y = scrollY + innerHeight * .35, h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+    let k = -1; secs.forEach((s, i) => { if (s.offsetTop <= y) k = i; });
+    links.forEach((a, i) => a.classList.toggle("on", i === k));
+  };
+  addEventListener("scroll", f, {passive: true}); addEventListener("resize", f); f();
+})();
+
+// 技能說明裡的強調字：{b:…}藍、{r:…}紅、{g:…}綠、{o:…}橘、{…}金
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const mark = s => esc(s || "").replace(/\{([brgo]):([^}]*)\}/g, '<span class="c-$1">$2</span>').replace(/\{([^}:]*)\}/g, '<span class="c-k">$1</span>');
+
+// 英雄：遊戲裡的像素動畫格（原始像素，整數倍放大）
+(() => {
+  const imgs = {};
+  const img = (h, s) => { const k = h + "__" + s; if (!imgs[k]) { const i = new Image(); i.src = M + "hero/" + k + ".png"; imgs[k] = i; } return imgs[k]; };
+  const picker = document.querySelector(".picker"), big = document.getElementById("big"), bx = big.getContext("2d");
+  let cur = 0, skin = 0, t0 = performance.now();
+  const BW = 56, BH = 44, FOOT = 36;
+  const sizeBig = () => { const s = innerWidth >= 900 ? 7 : innerWidth >= 400 ? 6 : 5; big.style.width = BW * s + "px"; big.style.height = BH * s + "px"; };
+  sizeBig(); addEventListener("resize", sizeBig);
+  const drawFrame = (ctx, h, s, fi, cx0, foot) => {
+    const im = img(h.id, s.id); if (!im.complete || !im.naturalWidth) return false;
+    ctx.drawImage(im, fi * s.fw, 0, s.fw, s.fh, Math.round(cx0 - s.cx), Math.round(foot - s.fy), s.fw, s.fh); return true;
+  };
+  D.heroes.forEach((h, i) => {
+    const b = document.createElement("button"); b.className = "pk px"; b.setAttribute("role", "tab"); b.setAttribute("aria-label", T(h.n, h.en));
+    const c = document.createElement("canvas"); c.width = 32; c.height = 32; b.appendChild(c); picker.appendChild(b);
+    const s = h.skins[0], paint = () => { const x = c.getContext("2d"); x.clearRect(0, 0, 32, 32); drawFrame(x, h, s, s.idle[0], 16, 26); };
+    const im = img(h.id, "base"); im.complete ? paint() : im.addEventListener("load", paint);
+    b.addEventListener("click", () => show(i));
+  });
+  const skinsEl = document.getElementById("skins");
+  const skv = document.getElementById("skv"), skpo = document.getElementById("skpo");
+  let skSeen = false, skK = 0;
+  // 依目前語言畫出英雄資料（換語言時只重畫文字，不重播影片）
+  function render() {
+    const h = D.heroes[cur];
+    [...picker.children].forEach((b, k) => b.setAttribute("aria-label", T(D.heroes[k].n, D.heroes[k].en)));
+    document.getElementById("hn").textContent = T(h.n, h.en);
+    document.getElementById("hen").textContent = T(h.en, "");
+    document.getElementById("hd").textContent = T(h.d, h.den);
+    const hsk = document.getElementById("hsk");
+    hsk.innerHTML = h.sk.map((s, k) => `<button class="skb" aria-pressed="${k === skK}"><b>${esc(T(s.n, s.en))}</b><span>${mark(T(s.d, s.den))}</span></button>`).join("");
+    [...hsk.children].forEach((b, k) => b.addEventListener("click", () => pickSkill(k, true)));
+    document.getElementById("skvn").textContent = T(h.sk[skK].n, h.sk[skK].en);
+    document.getElementById("hpa").innerHTML = h.pa.map(s => `<div><dt>${esc(T(s.n, s.en))}</dt><dd>${mark(T(s.d, s.den))}</dd></div>`).join("");
+    skinsEl.innerHTML = h.skins.map((s, k) => `<button class="sk px" aria-pressed="${k === skin}">${esc(T(s.t, s.ten))}</button>`).join("");
+    [...skinsEl.children].forEach((b, k) => b.addEventListener("click", () => setSkin(k)));
+    document.getElementById("skt").textContent = T(h.skins[skin].t, h.skins[skin].ten);
+    document.getElementById("skn").textContent = T(h.skins[skin].n, h.skins[skin].en);
+  }
+  relang.push(render);
+  function show(i) {
+    cur = i; skin = 0; skK = 0; t0 = performance.now();
+    const h = D.heroes[i];
+    [...picker.children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
+    render(); pickSkill(0, false);
+    h.skins.forEach(s => img(h.id, s.id));
+  }
+  function pickSkill(k, play) {
+    skK = k; const h = D.heroes[cur];
+    [...document.getElementById("hsk").children].forEach((b, j) => b.setAttribute("aria-pressed", j === k));
+    document.getElementById("skvn").textContent = T(h.sk[k].n, h.sk[k].en);
+    skpo.src = M + "skill/" + h.id + "_" + k + ".jpg"; skpo.style.visibility = "";
+    if (play || skSeen) skLoad();
+  }
+  function skLoad() {
+    if (reduce) return;
+    const h = D.heroes[cur];
+    skv.src = M + "skill/" + h.id + "_" + skK + ".mp4";
+    skv.addEventListener("playing", () => skpo.style.visibility = "hidden", {once: true});
+    skv.play().catch(() => {});
+  }
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { if (!skSeen) { skSeen = true; skLoad(); } else skv.play().catch(() => {}); }
+    else if (!skv.paused) skv.pause();
+  }), {threshold: .35}).observe(skv);
+  function setSkin(k) {
+    skin = k; t0 = performance.now();
+    const h = D.heroes[cur], s = h.skins[k];
+    [...skinsEl.children].forEach((b, j) => b.setAttribute("aria-pressed", j === k));
+    document.getElementById("skt").textContent = T(s.t, s.ten);
+    document.getElementById("skn").textContent = T(s.n, s.en);
+  }
+  // 待機 8 格（約 2 秒一圈），每 3.2 秒出一次手（10 格）
+  function tick(now) {
+    const h = D.heroes[cur], s = h.skins[skin];
+    const t = reduce ? 0 : (now - t0) / 1000, cyc = t % 3.2;
+    let fi;
+    if (cyc > 2.4 && cyc < 2.4 + .65) fi = s.atk[0] + Math.min(s.atk[1] - 1, Math.floor((cyc - 2.4) / .065));
+    else fi = s.idle[0] + Math.floor((t % 1.963) / 1.963 * s.idle[1]) % s.idle[1];
+    bx.clearRect(0, 0, BW, BH);
+    // 腳下的台子（像素橢圓）
+    bx.fillStyle = "#2a251c"; bx.fillRect(BW / 2 - 13, FOOT - 1, 26, 3); bx.fillRect(BW / 2 - 15, FOOT, 30, 1);
+    bx.fillStyle = "#3a3326"; bx.fillRect(BW / 2 - 11, FOOT - 1, 22, 1);
+    drawFrame(bx, h, s, fi, BW / 2, FOOT);
+    if (!reduce) requestAnimationFrame(tick);
+  }
+  show(0); requestAnimationFrame(tick);
+  if (reduce) setInterval(() => requestAnimationFrame(tick), 500);
+})();
+
+// 戰場：選一個就播那個戰場的預告片（遊戲關卡卡片上的那段）
+(() => {
+  const grid = document.querySelector(".sgrid"), v = document.getElementById("sv"), po = document.getElementById("spo");
+  let seen = false, curS = 7;
+  D.stages.forEach((s, i) => {
+    const b = document.createElement("button"); b.className = "st"; b.setAttribute("role", "tab");
+    b.innerHTML = `<img src="${M}stage/${s.k}_t.jpg" alt="" loading="lazy"><span></span>`;
+    b.addEventListener("click", () => pick(i, true)); grid.appendChild(b);
+  });
+  const names = () => {
+    [...grid.children].forEach((b, k) => b.querySelector("span").textContent = T(D.stages[k].n, D.stages[k].ten));
+    const s = D.stages[curS];
+    document.getElementById("sn").textContent = T(s.n, s.ten); document.getElementById("sen").textContent = T(s.en, "");
+  };
+  relang.push(names);
+  function pick(i, play) {
+    const s = D.stages[i]; curS = i;
+    [...grid.children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
+    names();
+    po.src = M + "stage/" + s.k + ".jpg"; po.style.visibility = "";
+    v.dataset.k = s.k;
+    if (play || seen) load();
+  }
+  function load() {
+    if (reduce) return;
+    v.src = M + "stage/" + v.dataset.k + ".mp4";
+    v.addEventListener("playing", () => po.style.visibility = "hidden", {once: true});
+    v.play().catch(() => {});
+  }
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { if (!seen) { seen = true; load(); } else v.play().catch(() => {}); }
+    else if (!v.paused) v.pause();
+  }), {threshold: .35}).observe(v);
+  pick(7, false);
+})();
+relang.forEach(f => f());
+</script>
+</body>
+</html>
