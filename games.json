@@ -1,19 +1,22 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "games": [
   {
    "id": "alphapotato",
    "name": "Alpha Potato",
    "tag": "推塔 × 英雄操作",
    "desc": "波塔軍團對上野獸大軍：操作英雄、推倒敵塔、守住聖樹。",
-   "version": "V5.3.4",
+   "version": "V5.3.5",
    "date": "12/17",
-   "built": "2026-12-17T22:32:11+0800",
+   "built": "2026-12-18T00:01:20+0800",
    "path": "/AlphaPotato/",
    "icon": "games/alphapotato/icon-512.png",
    "online": "https://ap-rank.alphapotato.workers.dev/online",
    "notes": [
-    "公會廣場的翅膀改成跟商店一樣的大小"
+    "首頁「追蹤我們」按鈕改成 Facebook、Instagram、Threads 圖示輪流翻面",
+    "首頁上排重新排列：在線人數移到左上角；右上角依序是追蹤我們、排行榜、信箱",
+    "排行榜按鈕只放獎盃圖示，不再顯示名次",
+    "遊戲標題往下移一點，上面走來走去的波塔不會再被按鈕擋到"
    ],
    "media": {
     "poster": "/games/alphapotato/poster-v5.jpg",
@@ -26,7 +29,10 @@
    "badge": "開發初期",
    "badge_en": "Early Access",
    "notes_en": [
-    "Wings in the Guild Home now show at the same size as in the shop"
+    "The \"Follow Us\" button on the home screen now flips between the Facebook, Instagram and Threads icons",
+    "Home screen top bar rearranged: players online moved to the top left; Follow Us, Leaderboard and Mailbox at the top right",
+    "The Leaderboard button now shows just the trophy icon",
+    "The game title sits a little lower so the potato walking on top of it no longer hides behind the buttons"
    ],
    "rating": {
     "img": "/assets/rating-6plus.png",
