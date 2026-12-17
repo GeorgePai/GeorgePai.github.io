@@ -2,7 +2,7 @@
 import json, random, sys
 d = json.load(open('/home/claude/tools/pix3.json'))
 logo = json.load(open('/home/claude/tools/logo.json'))
-head = open('/home/claude/tools/v3_head.html').read().replace('content="#0b0a09"', 'content="#0a0a0a"').replace('/games/alphapotato/poster.jpg', '/games/alphapotato/poster-v4.jpg')
+head = open('/home/claude/tools/v3_head.html').read().replace('content="#0b0a09"', 'content="#0a0a0a"').replace('/games/alphapotato/poster.jpg', '/games/alphapotato/poster-v5.jpg')
 body = open('/home/claude/tools/v3_style_body.html').read()
 script = open('/home/claude/tools/v3_script.html').read()
 s = head + body + script

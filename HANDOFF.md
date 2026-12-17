@@ -31,7 +31,7 @@
 |---|---|
 | index.html | 整個網站（單檔，含 CSS/JS，由 tools/build3.py 組出來）：像素標題 POTATO PAI＋風吹樹林場景＋遊戲卡片（電影海報風：精華影片、像素 Logo、開始玩／更新內容） |
 | games.json | 遊戲清單 `{updated, games:[game.json…]}`；icon 改成網站內路徑；**media、badge、badge_en、rating、note、note_en 是網站自己加的欄位，從 game.json 重新整理時要保留**（note＝卡片下方一條說明，用「\n」分句：手機每句一行、電腦接成一行）；notes、notes_en（更新內容中英）照 game.json（lang_note_en 2026-12-10 已拿掉） |
-| games/alphapotato/highlight-v4.mp4/.webm、poster-v4.jpg（16:9 960×540，電腦）＋ highlight-v4s.mp4/.webm、poster-v4s.jpg（正方形 540×540，手機） | 卡片精華影片（19 秒、無縫循環，V5.0.9 實機逐格錄製：芽芽田、造型商店、梅雨竹林、無盡模式、雷鳴高原、黃沙遺跡、幽冥深淵）；手機寬度 ≤699px 自動用正方形版。遊戲只有 16:9 橫屏和直屏兩種排版、沒有正方形，所以正方形版＝戰鬥場景從寬版裁中間（tools/mksq.py 依場景微調位置，英雄和目標都在框內）＋造型商店用直屏畫面錄，文字不會被切掉。換影片要用新檔名，避免快取 |
+| games/alphapotato/highlight-v5.mp4/.webm、poster-v5.jpg（16:9 960×540，電腦）＋ highlight-v5s.mp4/.webm、poster-v5s.jpg（正方形 540×540，手機） | 卡片精華影片（20 秒、無縫循環，V5.3.2 實機逐格錄製，2026-12-17 Pai 說「影片可以」）：深淵大招爆發（開場）→ 雪原／秋楓／熔岩快切（每段換英雄、傳說／純銀／純金造型＋翅膀）→ 無盡模式蓋塔、鏡頭拉遠 → 造型商店翻英雄、小兵、翅膀 → 排行榜頒獎台 → 公會廣場營火夜（最長，接回開場）。封面＝熔岩那段。手機寬度 ≤699px 自動用正方形版：戰鬥裁中間、造型商店和排行榜用直屏畫面裁（造型商店不放翅膀頁，因為下方清單會被切到）、公會從 1920×1080 裁正方形。**公會、排行榜是遊戲內建示範資料**（錄影環境連不到伺服器）：排行榜上方的總人數藏起來（不放假的玩家數）、超長示範名字換短名；錄影時間設在 1/20（非聖誕期間，影片放整年不過時），不拿聖誕限定、支持者專屬翅膀當主角。換影片要用新檔名，避免快取 |
 | assets/lilita-one.woff2 | 標題字體 Lilita One（SIL OFL，授權檔 lilita-one-LICENSE.txt） |
 | games/<id>/icon-512.png | 從遊戲 release 複製來的圖示 |
 | assets/cubic11.woff2 | 俐方體 11 號（從遊戲 index.html 的 G_FONT 抽出的子集，5658 字；缺字自動用系統字型） |
@@ -83,11 +83,12 @@
 2. clone release（/home/claude/ap-release）與 main（/home/claude/ap-main），depth 1。
 3. 驗證：release 的 game.json version＝version.json 的 v；Playwright＋/usr/bin/google-chrome 開 index.html，0 個 pageerror。
 4. 同步：清空 ap-main（保留 .git 和 **wrangler.toml**——Cloudflare 設定只在 main）→ 複製 release 全部檔案（含 .nojekyll）→ commit「deploy V版本」→ `git -c push.negotiate=true push origin HEAD:main`；1～2 分鐘後確認 https://potatopai.com/AlphaPotato/version.json（Cloudflare 自動建置）和 https://georgepai.github.io/AlphaPotato/version.json（GitHub Pages）。（環境沒有 rsync，用 tar 複製。）
-5. 更新網站 games.json（從 game.json 整理，icon 改網站路徑並複製圖示，**保留 media、badge、badge_en、rating**；notes、notes_en 照 game.json）→ 推網站 main。
+5. 更新網站 games.json（從 game.json 整理，icon 改網站路徑並複製圖示，**保留 media、badge、badge_en、rating、note、note_en**；notes、notes_en 照 game.json）→ 推網站 main。
 6. 回報 Pai：版本、網站連結、遊戲連結。
 - 回滾：main 退回前一個 deploy commit 再推（先問 Pai）。
 
 ## 部署紀錄
+- 2026-12-17：首頁遊戲卡片精華影片換 V5（highlight-v5／v5s、poster-v5，og:image 一起換；20 秒，新增公會廣場、排行榜頒獎台、新造型，戰鬥片段改成快切不重複）。Pai 20:13 說「影片可以」。錄影工具在 tools/hl5/。
 - 2026-12-17：首頁標題下方草地加散步的波塔（偶爾打小怪物，assets/walkers.png）；標語改「免下載 · 跨平台 · 懷舊像素」；標籤「開發中」改「開發初期」（Early Access）；遊戲卡片下方加開發初期說明（games.json note）；分級標示最後一句不拆行。Pai 17:27 說「上線」。
 - 2026-12-17：AlphaPotato main ← release 7a22b90（**V5.3.2**＝V5.1.1＋V5.2～V5.3.2：公會、聖誕活動到 1/4、支持開發者「請開發者喝珍奶」、開機變快、App 內建瀏覽器排行榜走 potatopai.com/rk；Pai 15:42 在遊戲開發對話說上架、16:07 在網站管理對話說「OK 上線」）。網站同時：隱私權加「公會」「支持者」兩段、條款第 5 節加支持者禮包（條款版本 2026-12-17）、首頁公告換「12/17 隱私權政策、使用條款更新」（到 2027/1/16）、What's new 換 V5.3.2。
 - 2026-12-10：頁尾加「追蹤我們」社群連結（YouTube、Instagram、Threads、TikTok、Facebook，官方圖示原色版；Pai 23:19 說可以）；首頁公告移到遊戲卡片下面（Pai 23:19：不要夾在網站標題和遊戲入口之間）。
@@ -144,11 +145,11 @@
 ## 首頁設計備忘（2026-12-02 更新）
 - 組裝：tools/build3.py 把 v3_head.html＋v3_style_body.html＋v3_script.html 的 @@佔位符@@ 換掉 → index.html。標題、樹、圖示 SVG 來自 tools/pixgen3.py（→ pix3.json）；遊戲 Logo 來自 tools/pixlogo.py（→ logo.json）。改設計請改這些檔再重跑，不要直接手改 index.html 的 SVG。tools/ 在 .assetsignore，不會公開成網頁。
 - 遊戲卡片（.ka，電影海報風）：**文字不蓋在影片上**（Pai 12/1：Logo 擋到英雄和技能）。手機（≤699px）正方形影片在上、資訊在下；700～899px 16:9 影片在上、資訊在下；≥900px 左邊資訊欄（34%）、右邊完整 16:9 影片（66%），影片左緣 9% 淡入黑底。上下排時資訊一律置中、左右對稱（Pai 12/1：右下角不能空一塊）：置中版 Logo（.lg-c）、資訊列置中、「開始玩」「更新內容」兩顆等寬等高按鈕；左右分欄時用靠左版 Logo（.lg-l）＋金色按鈕＋文字連結。games.json 的 media 有兩組：poster/mp4/webm（16:9）、posters/mp4s/webms（正方形）；LOGOS 物件依遊戲 id 放 Logo，沒有就顯示文字名稱。
-- 精華影片：tools/rec.py（接管遊戲時鐘逐格錄製、隱藏介面、英雄機器人自動打、英雄不會倒；場景表在檔案裡）＋ tools/cut.py（場景間 0.3 秒交叉淡化，最後一段淡回第一段＝無縫循環）。用法（在放影格的工作資料夾執行）：`GAME_HTML=遊戲index.html的絕對路徑 python3 tools/rec.py all`（寬版 960×540 → frames/）→ `python3 tools/cut.py frames cut`。手機正方形版：再錄直屏造型商店 `VW=540 VH=960 OUT=frames_port python3 tools/rec.py wardrobe` → `python3 tools/mksq.py frames_sqc`（戰鬥場景從 frames/ 裁 540×540、造型商店從直屏裁中段）→ `python3 tools/cut.py frames_sqc cut_sq`。最後 ffmpeg 轉 mp4（x264 crf 29）＋webm（vp9 crf 41），封面用第 30 格。cut.py 的場景起點要避開剛開始的白色閃光（無盡從第 4 格、雷鳴從第 8 格）。錄未上線的版本要先問 Pai。
+- 精華影片（V5，2026-12-17 起）：tools/hl5/（rec5.py 錄影、lib5.py 共用設定、guild5.py 公會廣場擺位、cut5.py 剪輯＋編碼）。錄影器沿用 tools/rec.py 的做法（接管遊戲時鐘逐格錄、隱藏介面、英雄機器人），另外：英雄直接升滿、先不放技能、把英雄放進敵人最多（離塔 130 以上）的混戰再一起放大招；公會用 `G.Guild._mock`、排行榜用 `G.Rank._mock`（遊戲內建示範資料）；公會廣場要擺位，所以錄影用遊戲副本（只多一行把廣場角色狀態掛到 window.__pzR，不改遊戲原始碼）。用法：路徑寫在 lib5.py 開頭（遊戲 release、副本 apx/），`python3 rec5.py all`（寬版、直屏、公會 1920×1080 一起錄，JPEG 影格）→ `python3 cut5.py wide`、`python3 cut5.py sq`（一次編碼出 mp4 x264 crf 29＋webm vp9 crf 41）。場景、轉場（硬切或淡入格數）都在 cut5.py 的 SEQ。舊版 V4 工具（tools/rec.py、cut.py、mksq.py）留著參考。錄未上線的版本要先問 Pai。
 - 字型只用 Cubic11；字級只用 12／24／36px。新增文字前先用 fontTools 檢查缺字。
 - 色系跟遊戲一致：底色 #0a0a0a、樹綠 #2c3b24～#a6c97c、樹幹 #3d3021、新芽綠 #29713c、金 #f2c84b。
 - 動畫：標題字母 .lt 波浪；亮光子＝canvas .motes（v3_script.html 最後一段）：發光粒子像落葉一樣擺盪飄下（擺到兩端會停一下、翻面時閃光、偶爾翻滾、落地後慢慢熄掉）＋往上飄的螢火蟲，每秒 60 格以上；風用跟樹同一條陣風曲線，時間直接讀樹的 CSS 動畫（w1 的 currentTime）對齊，大風剛吹進來時從左邊吹進一小群光葉；畫面外或分頁沒顯示時停止。樹的風吹＝樹冠 9 條帶 .tree .sw（w1～w9），keyframes 由 pixgen3.py 的 wind_css() 用阻尼彈簧模擬產生（10 秒一輪、step-end、每次移整格，相鄰帶最多差 1 格）；--wd 是方向（鏡像的右邊樹＝-1）、--wdl 是各棵樹的延遲（陣風由左往右）。prefers-reduced-motion 或省流量模式時全部關閉。後排右邊小樹要用 translateX＋scale(-.62,.62) 才會跟左邊對稱。影片：回到頁面會接著播、ended 時重播（保險）。
-- games.json 的 badge 欄位（目前「開發中」／英文 badge_en「Beta」，英文太長會讓電腦版資訊欄比影片高）顯示成金框小標籤；同步 game.json 時要保留 media、badge、badge_en、rating（lang_note_en 已拿掉：遊戲 V5.1 起有英文介面）。
+- games.json 的 badge 欄位（目前「開發初期」／英文 badge_en「Early Access」）顯示成金框小標籤；note／note_en 是卡片下方的開發初期說明；同步 game.json 時要保留 media、badge、badge_en、rating、note、note_en（lang_note_en 已拿掉：遊戲 V5.1 起有英文介面）。
 - 分級標示（2026-12-02，遊戲軟體分級管理辦法第 11～13 條：連結旁明顯標示、保護級圖示至少 45×45）：games.json 的 `rating`（img、alt、alt_en、zh[]、en[]）→ 卡片最下面一整條 .ka-rate；手機置中，電腦（≥900px）跨兩欄靠左。英文版的 lang_note_en 也放在這條（不放資訊欄，免得資訊欄比影片高、影片下面多一條空白）。改卡片內容後要量：電腦版每個寬度（900～1280）資訊欄內容高度都要小於影片高度。
 - 法律頁（2026-12-10）：隱私權、使用條款、退款規則的中英全文在 tools/legal/（gen.py 產生三頁）；專案文件 claude/privacy-payment-draft.md、terms-draft.md、refund-draft.md 有同一份中文＋英文（Markdown）。經營者名字公開一律用英文名（見條款第 1 節）。
 - 首頁公告（.notice，v3_style_body.html）：放在遊戲卡片下面、頁尾上面（Pai 12/10：不要夾在網站標題和遊戲入口之間）；`data-until` 到期（台灣時間）就自動拿掉；新公告改文字和日期即可。
