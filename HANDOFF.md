@@ -90,6 +90,7 @@
 
 ## 部署紀錄
 - 2026-12-17：AlphaPotato main ← release 11390df（**V5.3.4**，公會廣場的翅膀改成跟商店一樣大），commit 96215ab，只覆蓋 3 個檔案、比對過跟 release 一樣；What's new 換 V5.3.4；首頁影片換 highlight-v6／v6s（公會廣場段重錄），poster-v5、og:image 不變（熔岩那段沒拍到廣場）。Pai 23:20 在網站管理對話說「我確認！執行吧」。
+- 2026-12-18：AlphaPotato main ← release a2eff3a（**V5.3.5**，遊戲首頁上排：追蹤我們圖示輪流翻面、在線人數移到左上、排行鈕只留獎盃、標題下移），commit 3b76faf，只覆蓋 3 個檔案、比對過跟 release 一樣；What's new 換 V5.3.5（網站 commit 882c0ae）。網站影片、封面、介紹頁素材都沒拍到遊戲首頁上排，不用重錄。Pai 00:28 在網站管理對話說「OK」。
 - 2026-12-17：AlphaPotato main ← release（**V5.3.3**，首頁「追蹤我們」、熟練度等級數字置中），commit 784d71c；What's new 換 V5.3.3。Pai 20:30 在網站管理對話說「好」。這次只有 3 個檔案改動，部署改成只覆蓋 index.html、version.json、game.json（不刪檔），推之前比對過 main 跟 release 檔案清單、內容完全一樣。
 - 2026-12-17：首頁遊戲卡片精華影片換 V5（highlight-v5／v5s、poster-v5，og:image 一起換；20 秒，新增公會廣場、排行榜頒獎台、新造型，戰鬥片段改成快切不重複）。Pai 20:13 說「影片可以」。錄影工具在 tools/hl5/。
 - 2026-12-17：首頁標題下方草地加散步的波塔（偶爾打小怪物，assets/walkers.png）；標語改「免下載 · 跨平台 · 懷舊像素」；標籤「開發中」改「開發初期」（Early Access）；遊戲卡片下方加開發初期說明（games.json note）；分級標示最後一句不拆行。Pai 17:27 說「上線」。
