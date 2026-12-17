@@ -39,8 +39,8 @@
 | stats/ | 瀏覽人數伺服器 pp-stats（Cloudflare Worker＋D1） |
 | assets/social/ | 頁尾「追蹤我們」五個社群連結的圖示（YouTube、Instagram、Threads、TikTok、Facebook）：Pai 2026-12-10 從各平台官方品牌頁下載（Mac 桌面 Claude/social_app_logo），**只裁掉檔案四周空白、縮尺寸，不改色、不重畫**。規定：Instagram 圖示至少 29px、YouTube 圖示至少 24px 高且只能連到頻道、Facebook 只能用藍色版（白底藍字版要放藍底，深色底不能用）、TikTok 用官方全彩版（黑圓底）；旁邊放其他社群時要有「追蹤我們／Follow us」這類標題。FB 粉專設好 potatopai.gaming 後要改連結 |
 | assets/rating-6plus.png | 遊戲分級：官方保護級標識（遊戲開發從數位娛樂軟體分級查詢網下載、私人 repo assets/rating/ 的 master 縮成 144×144），卡片上顯示 48 CSS px（法規至少 45×45） |
-| privacy/index.html | 隱私權政策頁（2026-11-25 上線；2026-12-02 換 V5.0 版；2026-12-10 更新：Discord、付款資料、國家／地區，現在由 tools/legal/gen.py 產生；首頁底部有連結）。內容依 pp-account 實際做法；**網址不可改**（已填進 Google 登入同意畫面）。中英兩版在同一頁（data-l="zh"／"en"），英文版註明以中文版為準；**改內容時兩版一起改** |
-| terms/index.html、refund/index.html | 使用條款、退款規則（2026-12-10 上線，中英同一頁，中文為準）。**不要手改**：改 tools/legal/ 的中英片段（*.zh.html／*.en.html）再跑 `python3 tools/legal/gen.py .`，三頁（含 privacy/）一起產生；版型來自 tools/legal/tpl.html（隱私權頁的外框）。條款改版要改「條款版本」並在留言板告訴遊戲開發改 TERMS_V，還要照條款第 10 節公告＋通知。 |
+| privacy/index.html | 隱私權政策頁（2026-11-25 上線；2026-12-02 換 V5.0 版；2026-12-10 更新：Discord、付款資料、國家／地區；2026-12-17 加「公會」「支持者（請開發者喝珍奶）」兩段，現在由 tools/legal/gen.py 產生；首頁底部有連結）。內容依 pp-account 實際做法；**網址不可改**（已填進 Google 登入同意畫面）。中英兩版在同一頁（data-l="zh"／"en"），英文版註明以中文版為準；**改內容時兩版一起改** |
+| terms/index.html、refund/index.html | 使用條款、退款規則（2026-12-10 上線，中英同一頁，中文為準；條款 2026-12-17 改版：第 5 節加支持者禮包，條款版本 2026-12-17）。**不要手改**：改 tools/legal/ 的中英片段（*.zh.html／*.en.html）再跑 `python3 tools/legal/gen.py .`，三頁（含 privacy/）一起產生；版型來自 tools/legal/tpl.html（隱私權頁的外框）。條款改版要改「條款版本」並在留言板告訴遊戲開發改 TERMS_V，還要照條款第 10 節公告＋通知。 |
 | move/index.html | 一鍵搬存檔頁：在舊網址讀出 ap_ 存檔（不搬 ap_rk_ss、ap_sid、ap_dev、ap_pin、ap_adm），放在網址 # 後面帶到 https://potatopai.com/move/ 寫入；舊網址留備份並寫 ap_moved；新網址已有存檔時要玩家確認 |
 
 設計：極簡深色底＋金色強調（--gold #e8d6a6），小資訊用像素字 Cubic11；上方 RPG 風標題、下方左右滑卡片，只放標籤不放描述句。手機直屏優先，檢查 390×844、360×780、1280×720；文字不可截斷/重疊/超框，並排元件等寬等距等高。
@@ -61,7 +61,7 @@
 - 雲端 shell 連不到 Cloudflare／workers.dev：要看部署或測端點，用桌面 App 內建瀏覽器或 Claude in Chrome。
 
 ## Cloudflare 路由（越精確越優先）
-- potatopai.com/* → potatopai-site；potatopai.com/AlphaPotato* → alphapotato；potatopai.com/views/* → pp-stats（2026-12-10）；potatopai.com/api/* → pp-account（路由寫在 pp-account 自己的 wrangler.toml，遊戲開發維護）。其他私人路由記在私人資安備忘。
+- potatopai.com/* → potatopai-site；potatopai.com/AlphaPotato* → alphapotato；potatopai.com/views/* → pp-stats（2026-12-10）；potatopai.com/online、/rk/*（排行榜，遊戲在 potatopai.com 上用）、/g/*（公會邀請連結 → 302 到 /AlphaPotato/?g=…）→ ap-rank（遊戲開發 12-11、12-16 加，**網站不要用 /g/、/rk/ 開頭的路徑**）；potatopai.com/api/* → pp-account（路由寫在 pp-account 自己的 wrangler.toml，遊戲開發維護）。其他私人路由記在私人資安備忘。
 
 ## 長期路線圖（2026-11-25 Pai 同意方向）
 
@@ -120,7 +120,7 @@
 - 官方聯絡信箱：potatopai.0930@gmail.com（已放進隱私權政策「聯絡我們」）。
 - 之後可選：首頁顯示登入狀態。
 - VPS 壓力測試：先等等。Workers Paid：每日請求接近 5 萬次再提醒 Pai。
-- 網站自己的圖示目前沿用 Alpha Potato 圖示，要不要做 Potato Pai 專屬圖示。
+- 遊戲頁和網站的 HTML 都沒有 ETag（JSON 是弱 ETag、圖片有 ETag，HTML 內容沒被改寫）→ 每次進遊戲都重新下載約 760 KB（社群開發 12-11 15:40）。原因是 Cloudflare 會處理 HTML 的功能（Automatic HTTPS Rewrites、Replace insecure JavaScript libraries 等）把 ETag 拿掉；要修得改 Cloudflare 區域設定（屬安全設定），等 Pai OK。
 - 頁尾 Facebook 連結目前是 profile.php?id=61597223045523；社群開發在留言板說粉專設好 potatopai.gaming 後，改成 https://www.facebook.com/potatopai.gaming（tools/v3_style_body.html 頁尾「追蹤我們」）。
 
 ## 工作規則
