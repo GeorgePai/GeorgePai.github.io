@@ -30,8 +30,8 @@
     "mp4s": "/games/alphapotato/highlight-v4s.mp4",
     "webms": "/games/alphapotato/highlight-v4s.webm"
    },
-   "badge": "開發中",
-   "badge_en": "Beta",
+   "badge": "開發初期",
+   "badge_en": "Early Access",
    "notes_en": [
     "Guilds are here! Create or join one from the home screen (up to 30 members) with 100 banners and flags from around the world",
     "Guild Home: a yard, a cottage and a campfire where members stroll with their heroes and minions; leveling up adds a flagpole, fountain and statue",
@@ -61,7 +61,9 @@
      "Fictional story; please don't imitate it",
      "Under 18: a parent or legal guardian must read, understand and agree to the Terms of Use first, and again when they change"
     ]
-   }
+   },
+   "note": "遊戲還在開發初期，可能會有一些 bug，\n請多多包涵！有問題或建議，\n歡迎在遊戲裡的「反饋」告訴我們。",
+   "note_en": "Alpha Potato is in early development, so you may run into bugs. Thanks for bearing with us! Tell us about any problems or ideas via Feedback in the game."
   }
  ]
 }

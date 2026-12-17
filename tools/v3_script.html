@@ -15,6 +15,8 @@ let games = [];
 // 每款遊戲的像素 Logo（tools/pixlogo.py 產生）；沒有的遊戲改用文字
 const LOGOS = { alphapotato: `@@LOGO@@` };
 
+// 說明文字用「\n」分句：手機上每句一行（不會剩一兩個字掉到下一行），電腦上接成一行
+const segs = t => String(t).split("\n").map(x => `<span class="nl">${esc(x)}</span>`).join("");
 function card(g, i){
   const m0 = g.media || {}, sq = !!m0.mp4s && matchMedia("(max-width:699px)").matches;   // 手機用正方形版影片（畫面不會被切掉）
   const m = sq ? { poster: m0.posters, mp4: m0.mp4s, webm: m0.webms } : m0;
@@ -27,6 +29,7 @@ function card(g, i){
       <div class="ka-btns"><a class="ka-play" data-game href="${esc(g.path)}">${play}${L2("開始玩", "Play")}</a><button class="ka-more" type="button" data-notes="${i}">${L2("更新內容", "What's new")}</button></div>
       ${g.lang_note_en && !g.rating ? `<p class="ka-note" data-l="en">${esc(g.lang_note_en)}</p>` : ""}
     </div>
+    ${g.note ? `<p class="ka-note">${L2(segs(g.note), segs(g.note_en || g.note))}</p>` : ""}
     ${g.rating ? `<div class="ka-rate"><img src="${esc(g.rating.img)}" width="48" height="48" alt="${esc(g.rating.alt)}" data-alt-en="${esc(g.rating.alt_en || g.rating.alt)}"><ul>${(g.rating.zh || []).map(t => `<li data-l="zh">${esc(t)}</li>`).join("")}${(g.rating.en || g.rating.zh || []).concat(g.lang_note_en ? [g.lang_note_en] : []).map(t => `<li data-l="en">${esc(t)}</li>`).join("")}</ul></div>` : ""}
   </article>`;
 }
@@ -287,6 +290,153 @@ views();
   size();
   if ("ResizeObserver" in window) new ResizeObserver(size).observe(scene); else addEventListener("resize", size);
   if ("IntersectionObserver" in window) new IntersectionObserver(es => es[0].isIntersecting ? start() : stop()).observe(scene); else start();
+})();
+// 草地上的波塔：在標題下方的草地散步、發呆、轉頭；偶爾有小怪物從旁邊走進來，最近的波塔過去打兩三下把牠打散，跳兩下再回去散步。
+// 動畫是從遊戲 V5.3.2 用 G.Rig.show 一格一格取出的原始像素（assets/walkers.png），用樹的像素倍數（--tp）整數放大。
+(() => {
+  const cv = $(".walk"), ground = $(".ground");
+  if (!cv || !ground || !cv.getContext) return;
+  const scene = cv.parentElement, ctx = cv.getContext("2d");
+  // 每個角色一列：[列的 y, 格寬, 格高, 腳底 y, 身體中心 x]；格子順序：走路 0–7、發呆 8–15、攻擊 16–25、受擊 26
+  const A = {leafy:[0,13,17,17,7],quickleafy:[18,22,17,17,10],spearleafy:[36,24,24,23,9.5],muscleleafy:[61,25,18,18,11],cannonleafy:[80,19,16,16,10.5],
+             mouse:[97,24,17,14,10.5],chipmunk:[115,20,19,17,9.5],boar:[135,26,18,15,11.5]};
+  const HEROES = ["leafy", "quickleafy", "spearleafy", "muscleleafy", "cannonleafy"], MOBS = ["mouse", "chipmunk", "boar"];
+  const WALK = 1.282, IDLE = 1.963, ATK = .65, HIT = .22;
+  const PUFF = ["#ec4a3f", "#7c211b", "#3d3d44", "#85858f"];
+  const R = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
+  const img = new Image();
+  let W = 0, H = 0, DPR = 1, K = 3, GY = 0, XW = 0, n0 = 0;   // K：一格幾 CSS px；GY：腳底；XW：草地寬（格）
+  let pals = [], mob = null, nextMob = R(5, 8), puffs = [];
+  const gap = p => p.k === "spearleafy" ? 16 : 13;           // 打得到的距離（格）
+  function size(){
+    const r = scene.getBoundingClientRect(); if (!r.width) return;
+    W = r.width; H = r.height; DPR = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    K = Math.max(2, Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tp")) || 3));
+    GY = ground.getBoundingClientRect().top - r.top; XW = W / K;
+    const n = W < 600 ? 3 : W < 1000 ? 4 : 5;
+    if (n !== n0) { n0 = n; init(n); }
+    for (const p of pals) { p.x = Math.min(Math.max(p.x, 10), XW - 10); if (p.tx) p.tx = Math.min(Math.max(p.tx, 10), XW - 10); }
+    if (calm) draw();
+  }
+  function init(n){
+    const ks = HEROES.slice().sort(() => Math.random() - .5).slice(0, n);
+    pals = ks.map((k, i) => ({ k, x: XW * (i + .5 + R(-.2, .2)) / n, face: Math.random() < .5 ? 1 : -1, st: "idle", t: 0, dur: R(.5, 3), ph: R(0, 4), v: R(9, 12), atk: -1, flash: 0, hop: 0 }));
+    mob = null; puffs = [];
+  }
+  const busy = p => p.st === "chase" || p.st === "fight" || p.st === "cheer";
+  function wander(p){
+    let tx = p.x, ok = false;
+    for (let i = 0; i < 24 && !ok; i++) {
+      tx = R(10, XW - 10);
+      ok = Math.abs(tx - p.x) > 14 && !pals.some(o => o !== p && (Math.abs(o.x - tx) < 26 || (o.st === "walk" && Math.abs(o.tx - tx) < 26))) && !(mob && Math.abs(mob.x - tx) < 34);
+    }
+    if (!ok) { p.face = -p.face; p.dur = R(1.2, 3); p.t = 0; return; }
+    p.tx = tx; p.face = tx > p.x ? 1 : -1; p.st = "walk"; p.ph = 0;
+  }
+  function move(p, goal, v, dt){   // 走到 goal 回傳 true
+    const d = goal - p.x;
+    if (Math.abs(d) < .4) { p.x = goal; return true; }
+    p.face = d > 0 ? 1 : -1; p.x += Math.sign(d) * Math.min(Math.abs(d), v * dt); p.ph += dt * v / 10.5; return false;
+  }
+  function spawn(){
+    const left = Math.random() < .5;
+    mob = { k: pick(MOBS), x: left ? -6 : XW + 6, face: left ? 1 : -1, st: "walk", t: 0, v: R(6, 8), hp: 3, atk: -1, flash: 0, ph: 0, a: 1, hop: 0 };
+    const free = pals.filter(p => !busy(p)).sort((a, b) => Math.abs(a.x - mob.x) - Math.abs(b.x - mob.x));
+    mob.hunter = free[0] || null;
+    if (mob.hunter) { mob.hunter.st = "chase"; mob.hunter.ph = 0; mob.hunter.ready = false; }
+  }
+  function strike(who, tgt, dt){   // 一次攻擊；打完回傳 true
+    const t0 = who.atk; who.atk += dt;
+    if (t0 < HIT && who.atk >= HIT) {
+      tgt.flash = .12; tgt.x += who.face * (tgt === mob ? 1.5 : .8);
+      if (tgt === mob) tgt.hp--;
+    }
+    if (who.atk >= ATK) { who.atk = -1; return true; }
+    return false;
+  }
+  function stepPal(p, dt){
+    p.t += dt; p.flash = Math.max(0, p.flash - dt);
+    if (p.st === "idle") { p.ph += dt; if (p.t >= p.dur) wander(p); }
+    else if (p.st === "walk") { if (move(p, p.tx, p.v, dt)) { p.st = "idle"; p.t = 0; p.dur = R(1.2, 3.6); p.ph = 0; } }
+    else if (p.st === "chase") {
+      if (!mob || mob.st === "die") { p.st = "idle"; p.t = 0; p.dur = R(.8, 2); return; }
+      // 在離邊緣 30 格的地方等怪物走進來，整場打架都在畫面裡
+      const side = mob.x > p.x ? 1 : -1, goal = Math.min(Math.max(mob.x - side * gap(p), 30), XW - 30);
+      p.ready = move(p, goal, p.v * 1.35, dt);
+      if (p.ready) { p.ph += dt; p.face = side; }
+      if (p.ready && Math.abs(mob.x - p.x) <= gap(p) + 1) {
+        p.st = "fight"; p.face = side; mob.st = "fight"; mob.face = -side; p.wait = .25; p.turn = "p";
+      }
+    } else if (p.st === "fight") {
+      p.ph += dt;
+      if (p.wait > 0) { p.wait -= dt; return; }
+      const who = p.turn === "p" ? p : mob, tgt = p.turn === "p" ? mob : p;
+      if (who.atk < 0) who.atk = 0;
+      if (!strike(who, tgt, dt)) return;
+      if (mob.hp <= 0) { mob.st = "die"; mob.t = 0; p.st = "cheer"; p.t = 0; return; }
+      p.wait = R(.3, .6); p.turn = p.turn === "p" && Math.random() < .5 ? "m" : "p";
+    } else if (p.st === "cheer") {   // 跳兩下
+      p.ph += dt; const c = p.t - .35;
+      p.hop = c > 0 && c < .7 ? Math.abs(Math.sin(c / .35 * Math.PI)) * 3 : 0;
+      if (p.t > 1.4) { p.st = "idle"; p.t = 0; p.dur = R(1.5, 3); p.hop = 0; }
+    }
+  }
+  function stepMob(m, dt){
+    m.t += dt; m.flash = Math.max(0, m.flash - dt); m.ph += dt;
+    if (m.st === "walk") {
+      m.x += m.face * m.v * dt; m.ph += dt * (m.v / 10.5 - 1);
+      const h = m.hunter;
+      if (h && h.st === "chase" && Math.abs(h.x - m.x) <= gap(h)) m.st = "wait";
+      if (m.x < -10 || m.x > XW + 10) { mob = null; nextMob = R(14, 24); }
+    } else if (m.st === "die") {
+      if (m.t < .32) m.flash = (m.t * 12 | 0) % 2 ? .05 : 0;
+      else {
+        if (!m.puffed) { m.puffed = 1; for (let i = 0; i < 9; i++) puffs.push({ x: m.x + R(-5, 5), y: R(2, 9), vx: R(-7, 7), vy: R(6, 15), t: 0, life: R(.45, .85), c: pick(PUFF) }); }
+        m.a = Math.max(0, 1 - (m.t - .32) / .3);
+        if (m.t > .7) { mob = null; nextMob = R(14, 24); }
+      }
+    }
+  }
+  function frameOf(e, moving){
+    if (e.flash > 0) return 26;
+    if (e.atk >= 0) return 16 + Math.min(9, e.atk / ATK * 10 | 0);
+    if (moving) return (e.ph / WALK * 8 | 0) % 8;
+    return 8 + (e.ph / IDLE * 8 | 0) % 8;
+  }
+  function blit(e, moving, alpha){
+    const a = A[e.k]; if (!a) return;
+    const fw = a[1], fh = a[2], f = frameOf(e, moving);
+    const left = Math.round((e.x - (e.face > 0 ? a[4] : fw - a[4])) * K), top = Math.round(GY - (a[3] + (e.hop || 0)) * K);
+    ctx.globalAlpha = alpha;
+    if (e.face > 0) ctx.drawImage(img, f * fw, a[0], fw, fh, left, top, fw * K, fh * K);
+    else { ctx.save(); ctx.translate(left + fw * K, top); ctx.scale(-1, 1); ctx.drawImage(img, f * fw, a[0], fw, fh, 0, 0, fw * K, fh * K); ctx.restore(); }
+  }
+  function draw(){
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H); ctx.imageSmoothingEnabled = false;
+    if (!img.complete || !img.naturalWidth) return;
+    if (mob) blit(mob, mob.st === "walk", mob.a);
+    for (const p of pals) blit(p, p.st === "walk" || (p.st === "chase" && !p.ready), 1);
+    for (const f of puffs) { ctx.globalAlpha = Math.max(0, 1 - f.t / f.life); ctx.fillStyle = f.c; ctx.fillRect(Math.round(f.x * K), Math.round(GY - f.y * K), K, K); }
+    ctx.globalAlpha = 1;
+  }
+  let last = 0, raf = 0, running = false, acc = 0;
+  function frame(now){
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now; acc += dt;
+    if (acc < 1 / 30) return;   // 30 格／秒就夠（角色動畫本身最多 15 格／秒）
+    const d = acc; acc = 0;
+    for (const p of pals) stepPal(p, d);
+    if (mob) stepMob(mob, d); else if ((nextMob -= d) <= 0) spawn();
+    for (let i = puffs.length - 1; i >= 0; i--) { const f = puffs[i]; f.t += d; f.x += f.vx * d; f.y += f.vy * d; f.vy *= .9; if (f.t > f.life) puffs.splice(i, 1); }
+    draw();
+  }
+  const start = () => { if (running || calm) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  img.onload = () => { size(); draw(); if ("IntersectionObserver" in window) new IntersectionObserver(es => es[0].isIntersecting ? start() : stop()).observe(scene); else start(); };
+  img.src = "/assets/walkers.png?v=1";
+  if ("ResizeObserver" in window) new ResizeObserver(size).observe(scene); else addEventListener("resize", size);
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
 })();
 </script>
 </body>

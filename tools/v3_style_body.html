@@ -61,6 +61,8 @@ svg{display:block}
 @@WINDCSS@@
 /* 亮光子：canvas 畫的發光粒子（像落葉一樣擺盪飄下、會翻面閃光、落地後熄掉）＋往上飄的螢火蟲；程式在 v3_script.html */
 .motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* 草地上散步的波塔（遊戲角色動畫，原始像素整數倍放大；畫在 assets/walkers.png） */
+.walk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .title{position:relative;z-index:2;margin:0;line-height:0;display:flex;justify-content:center}
 .title svg{flex:none;width:calc(var(--w)*var(--p)*1px);height:calc(var(--h)*var(--p)*1px)}
 .t-wide{display:none!important}
@@ -83,6 +85,11 @@ html:not([lang="en"]) .lang [data-set="zh"],html[lang="en"] .lang [data-set="en"
 .hero-text{width:100%;padding:0 var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center}
 .pitch{margin:clamp(22px,4vh,34px) 0 0;font-size:24px;line-height:1.35}
 @media (min-width:820px){.pitch{font-size:36px}}
+/* 標語：每段不拆開；放不下一行時排成三行、不留圓點（英文 599px 以下、中文 359px 以下）；英文 820～899px 先用 24px */
+.pitch .pi{white-space:nowrap}.pitch .pd{font-style:normal}
+@media (max-width:599px){html[lang="en"] .pitch .pd{display:none}html[lang="en"] .pitch .pi{display:block}}
+@media (max-width:359px){.pitch .pd{display:none}.pitch .pi{display:block}}
+@media (min-width:820px) and (max-width:899px){html[lang="en"] .pitch{font-size:24px}}
 .rule{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 18px}
 .rule i{display:block;height:2px;width:clamp(40px,14vw,96px);background:repeating-linear-gradient(90deg,#6fbf5a 0 4px,transparent 4px 8px);opacity:.8}
 .rule b{display:block;width:6px;height:6px;background:#f2c84b;box-shadow:0 0 0 2px var(--bg),0 0 0 4px #29713c}
@@ -123,7 +130,10 @@ main{width:100%;padding:clamp(36px,6vh,56px) var(--pad) 0;display:flex;flex-wrap
 .ka-meta .sep{display:block;width:4px;height:4px;background:#55504a}
 .ka-meta [data-on]{display:inline-flex;align-items:center;gap:8px}
 .ka-tag{padding:3px 8px;color:#f2c84b;box-shadow:inset 0 0 0 2px #f2c84b}
-.ka-note{margin:-6px 0 0;color:var(--mute)}
+/* 卡片下方一條說明（games.json 的 note／note_en，網站自己的欄位；例如開發初期請多包涵）：手機置中，電腦跨兩欄、跟分級標示對齊 */
+.ka-note{margin:0;padding:12px 20px;border-top:2px solid #1a1a1a;background:#0b0b0b;color:#a9a294;line-height:1.7;text-align:center}
+.ka-note .nl{display:block}
+@media (min-width:900px){.ka-note{grid-column:1 / -1;text-align:left;padding:12px 32px}.ka-note .nl{display:inline}}
 /* 遊戲分級標示（遊戲軟體分級管理辦法第 11～13 條：連結旁明顯標示；保護級圖示至少 45×45 像素）——卡片最下面一整條 */
 .ka-rate{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 20px 18px;border-top:2px solid #1a1a1a;background:#0b0b0b}
 .ka-rate img{flex:none;display:block;width:48px;height:48px}
@@ -206,12 +216,13 @@ footer .legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:cen
     @@treeBL@@@@treeBR@@
     @@treeL@@@@treeR@@
     <div class="ground"></div>
+    <canvas class="walk" aria-hidden="true"></canvas>
     <canvas class="motes" aria-hidden="true"></canvas>
     <h1 class="title"><span class="sr">Potato Pai</span>@@WIDE@@@@STACK@@</h1>
     <div class="lang" role="group" aria-label="語言 Language"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h3v1H3zM1 1h2v1H1zM4 1h1v1H4zM6 1h2v1H6zM1 2h1v1H1zM4 2h1v1H4zM7 2h1v1H7zM0 3h9v1H0zM0 4h1v1H0zM4 4h1v1H4zM8 4h1v1H8zM0 5h9v1H0zM1 6h1v1H1zM4 6h1v1H4zM7 6h1v1H7zM1 7h2v1H1zM4 7h1v1H4zM6 7h2v1H6zM3 8h3v1H3z"/></svg><button type="button" data-set="zh" lang="zh-Hant" aria-pressed="true">中文</button><button type="button" data-set="en" lang="en" aria-pressed="false">EN</button></div>
   </div>
   <div class="hero-text">
-    <p class="pitch soft"><span data-l="zh">免下載，打開網頁就能玩</span><span data-l="en">No download, just play</span></p>
+    <p class="pitch soft"><span data-l="zh"><span class="pi">免下載</span><i class="pd"> · </i><span class="pi">跨平台</span><i class="pd"> · </i><span class="pi">懷舊像素</span></span><span data-l="en"><span class="pi">No download</span><i class="pd"> · </i><span class="pi">Cross-platform</span><i class="pd"> · </i><span class="pi">Retro pixels</span></span></p>
     <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
     <ul class="devices" aria-label="支援的裝置與方向" data-aria-en="Supported devices and orientations">
       <li>@@phone@@<em><span data-l="zh">手機</span><span data-l="en">Phone</span></em></li>
