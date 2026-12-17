@@ -82,12 +82,13 @@
 1. `git ls-remote https://github.com/GeorgePai/AlphaPotato` 比對 release 與 main，或比對兩邊 game.json 的 version。
 2. clone release（/home/claude/ap-release）與 main（/home/claude/ap-main），depth 1。
 3. 驗證：release 的 game.json version＝version.json 的 v；Playwright＋/usr/bin/google-chrome 開 index.html，0 個 pageerror。
-4. 同步：清空 ap-main（保留 .git 和 **wrangler.toml**——Cloudflare 設定只在 main）→ 複製 release 全部檔案（含 .nojekyll）→ commit「deploy V版本」→ `git -c push.negotiate=true push origin HEAD:main`；1～2 分鐘後確認 https://potatopai.com/AlphaPotato/version.json（Cloudflare 自動建置）和 https://georgepai.github.io/AlphaPotato/version.json（GitHub Pages）。（環境沒有 rsync，用 tar 複製。）
+4. 同步（2026-12-17 起不整包清空）：把 release 的檔案複製進 ap-main 覆蓋（`git archive` 或 tar；保留 **wrangler.toml**——Cloudflare 設定只在 main）；release 已經沒有的檔案才用 `git rm` 個別拿掉（先比對 `git ls-files` 清單）→ 推之前確認 main（除 wrangler.toml）跟 release 檔案清單、內容完全一樣 → commit「deploy V版本」→ `git -c push.negotiate=true push origin HEAD:main`；1～2 分鐘後確認 https://potatopai.com/AlphaPotato/version.json（Cloudflare 自動建置）和 https://georgepai.github.io/AlphaPotato/version.json（GitHub Pages）。（環境沒有 rsync。）
 5. 更新網站 games.json（從 game.json 整理，icon 改網站路徑並複製圖示，**保留 media、badge、badge_en、rating、note、note_en**；notes、notes_en 照 game.json）→ 推網站 main。
 6. 回報 Pai：版本、網站連結、遊戲連結。
 - 回滾：main 退回前一個 deploy commit 再推（先問 Pai）。
 
 ## 部署紀錄
+- 2026-12-17：AlphaPotato main ← release（**V5.3.3**，首頁「追蹤我們」、熟練度等級數字置中），commit 784d71c；What's new 換 V5.3.3。Pai 20:30 在網站管理對話說「好」。這次只有 3 個檔案改動，部署改成只覆蓋 index.html、version.json、game.json（不刪檔），推之前比對過 main 跟 release 檔案清單、內容完全一樣。
 - 2026-12-17：首頁遊戲卡片精華影片換 V5（highlight-v5／v5s、poster-v5，og:image 一起換；20 秒，新增公會廣場、排行榜頒獎台、新造型，戰鬥片段改成快切不重複）。Pai 20:13 說「影片可以」。錄影工具在 tools/hl5/。
 - 2026-12-17：首頁標題下方草地加散步的波塔（偶爾打小怪物，assets/walkers.png）；標語改「免下載 · 跨平台 · 懷舊像素」；標籤「開發中」改「開發初期」（Early Access）；遊戲卡片下方加開發初期說明（games.json note）；分級標示最後一句不拆行。Pai 17:27 說「上線」。
 - 2026-12-17：AlphaPotato main ← release 7a22b90（**V5.3.2**＝V5.1.1＋V5.2～V5.3.2：公會、聖誕活動到 1/4、支持開發者「請開發者喝珍奶」、開機變快、App 內建瀏覽器排行榜走 potatopai.com/rk；Pai 15:42 在遊戲開發對話說上架、16:07 在網站管理對話說「OK 上線」）。網站同時：隱私權加「公會」「支持者」兩段、條款第 5 節加支持者禮包（條款版本 2026-12-17）、首頁公告換「12/17 隱私權政策、使用條款更新」（到 2027/1/16）、What's new 換 V5.3.2。

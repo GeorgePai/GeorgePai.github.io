@@ -6,21 +6,15 @@
    "name": "Alpha Potato",
    "tag": "推塔 × 英雄操作",
    "desc": "波塔軍團對上野獸大軍：操作英雄、推倒敵塔、守住聖樹。",
-   "version": "V5.3.2",
+   "version": "V5.3.3",
    "date": "12/17",
-   "built": "2026-12-17T15:44:41+0800",
+   "built": "2026-12-17T20:07:02+0800",
    "path": "/AlphaPotato/",
    "icon": "games/alphapotato/icon-512.png",
    "online": "https://ap-rank.alphapotato.workers.dev/online",
    "notes": [
-    "公會開張！首頁「公會」可以建立或加入公會（最多 30 人），100 款旗幟、全世界的國旗任你選",
-    "公會的家：庭院、小屋和營火，成員帶著英雄和小兵在廣場散步；公會升級會蓋旗桿、噴泉和雕像",
-    "公會任務（每日、每週、每月）、捐鑰匙升級（最高 Lv30）；會長選公會加成，全體成員一起變強",
-    "每週公會目標：達標的話，有貢獻的成員下週一從信箱拿鑰匙",
-    "公會排行：戰鬥力、魅力、等級、本週活躍，可以看全球或同一個國家",
-    "聖誕活動（到 1/4）：首頁和公會下雪、掛彩燈；活動期間打完任一場，送限定翅膀「雪晶之翼」",
-    "商店新增「支持」：請開發者喝杯珍奶，送珍奶徽章、專屬翅膀「珍珠之翼」、片尾名單列名和感謝信（只改外觀）",
-    "開遊戲更快；在 IG、Threads 等 App 裡打開遊戲，排行榜也連得上"
+    "首頁右上角新增「追蹤我們」：一鍵前往 YouTube、Instagram、Threads、TikTok、Facebook",
+    "熟練度徽章上的等級數字改成置中"
    ],
    "media": {
     "poster": "/games/alphapotato/poster-v5.jpg",
@@ -33,14 +27,8 @@
    "badge": "開發初期",
    "badge_en": "Early Access",
    "notes_en": [
-    "Guilds are here! Create or join one from the home screen (up to 30 members) with 100 banners and flags from around the world",
-    "Guild Home: a yard, a cottage and a campfire where members stroll with their heroes and minions; leveling up adds a flagpole, fountain and statue",
-    "Guild quests (daily, weekly, monthly) and key donations to level up (max Lv30); the leader picks guild bonuses that make every member stronger",
-    "Weekly guild goal: hit it and contributing members get keys in their mailbox next Monday",
-    "Guild rankings by power, charm, level and weekly activity, worldwide or in your country",
-    "Christmas event (until Jan 4): snow and lights on the home screen and in guilds; finish any battle during the event to get the limited Snowflake Wings",
-    "New \"Support\" button in the Shop: buy the dev a boba for a boba badge, the exclusive Boba Pearl Wings, your name in the credits and a thank-you letter (cosmetic only)",
-    "Faster start-up, and the leaderboard now works when the game is opened inside apps like Instagram and Threads"
+    "New \"Follow Us\" button at the top right of the home screen: jump to our YouTube, Instagram, Threads, TikTok and Facebook",
+    "Mastery badge level numbers are now centered"
    ],
    "rating": {
     "img": "/assets/rating-6plus.png",
