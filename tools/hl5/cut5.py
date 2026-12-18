@@ -26,7 +26,7 @@ def load(scene, i):
             return cv2.warpAffine(sm, M, (960, 540), flags=cv2.INTER_LINEAR)
         return im
     if scene == 'ward': return im[20:560, 0:540]
-    if scene == 'rank': return cv2.resize(im[78:621, 0:540], (540, 540), interpolation=cv2.INTER_AREA) if os.environ.get('FR') else im[77:617, 0:540]   # 英文版拍深淵速通：從「This week」框頂到頒獎台底框（543 高，微縮成 540）
+    if scene == 'rank': return cv2.resize(im[78:621, 0:540], (540, 540), interpolation=cv2.INTER_AREA)   # 從第一個分類框頂（y78）到頒獎台底框（y620）：543 高，微縮成 540，上下都不切到框
     if scene == 'guild': return cv2.resize(im[0:1080, 420:1500], (540, 540), interpolation=cv2.INTER_AREA)
     return im[0:540, 210:750]
 def frames():

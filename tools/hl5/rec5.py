@@ -19,11 +19,7 @@ WARD_SEQ = [('hero', 'leafy_lg', 20), ('hero', 'necro_lg', 15), ('hero', 'cannon
             ('minion', 'gun_mc', 14), ('minion', 'blower_mgd', 14), ('wing', 'phoenix', 18)]
 # 直式（給手機正方形版）不放翅膀頁：翅膀頁下方的清單會被正方形框切到
 WARD_SEQ_P = [('hero', 'leafy_lg', 22), ('hero', 'necro_lg', 17), ('hero', 'cannon_gd', 17), ('hero', 'es_sv', 17), ('minion', 'gun_mc', 18), ('minion', 'blower_mgd', 20)]
-# 英文版：傳說造型的副標（「… Exclusive Legendary Skin」）和純銀的「Silver Set · trade for keys」太長會跑馬燈，
-# 看起來像字被切掉 → 英文版只拍純金英雄、小兵、翅膀（遊戲開發修好後可以換回原本的順序）
-if os.environ.get('GLANG') == 'en':
-    WARD_SEQ = [('hero', 'cannon_gd', 24), ('hero', 'necro_gd', 20), ('minion', 'gun_mc', 18), ('minion', 'blower_mgd', 16), ('wing', 'phoenix', 33)]
-    WARD_SEQ_P = [('hero', 'cannon_gd', 28), ('hero', 'necro_gd', 24), ('minion', 'gun_mc', 30), ('minion', 'blower_mgd', 29)]
+# V5.3.6 起英文造型商店副標縮短（Legendary Skin／Silver Set）、頒獎台成績分開 → 中英文用同一組畫面
 def ward(pg, d, n, seq=None):
     pg.evaluate("(() => { window.__noUI = false; G.UI.goTitle(); if (G.Menus.devAsk) G.Menus.devAsk(false); G.Menus.ui.go('team'); })()")
     i = 0
@@ -67,8 +63,7 @@ SCENES = {
   'ward':    ((960, 540), 111, ward),
   'ward_p':  ((540, 960), 111, lambda pg, d, n: ward(pg, d, n, WARD_SEQ_P)),
   'rank':    ((960, 540), 96, rank),
-  # 英文直式：無盡的「Wave 118」在窄的頒獎台上會擠在一起 → 改拍深淵速通（時間比較短）
-  'rank_p':  ((540, 960), 96, lambda pg, d, n: rank(pg, d, n, 3 if os.environ.get('GLANG') == 'en' else 1)),
+  'rank_p':  ((540, 960), 96, rank),
   'guild':   ((1920, 1080), 190, guild),
 }
 

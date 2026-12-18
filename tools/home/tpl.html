@@ -344,7 +344,7 @@ document.querySelector(".lang").addEventListener("click", e => {
   let cur = "";
   v.addEventListener("playing", () => po.style.visibility = "hidden");
   relang.push(() => {
-    const n = "highlight-v6" + (isEN() ? "en" : "") + (sq ? "s" : "");
+    const n = "highlight-v7" + (isEN() ? "en" : "") + (sq ? "s" : "");
     if (n === cur) return; cur = n;
     v.innerHTML = `<source src="${V}${n}.webm" type="video/webm"><source src="${V}${n}.mp4" type="video/mp4">`;
     v.load(); v.play().catch(() => {});
