@@ -1,6 +1,6 @@
 # Potato Pai 網站 — 交接文件
 
-最後更新：2026-11-25 21:00（交接）
+最後更新：2026-12-18 23:40（交接）
 
 ## 網址（主網址 potatopai.com）
 - **新網站：https://potatopai.com/**（www 自動轉到這裡）；新遊戲網址：https://potatopai.com/AlphaPotato/
@@ -37,7 +37,7 @@
 | assets/lilita-one.woff2 | 標題字體 Lilita One（SIL OFL，授權檔 lilita-one-LICENSE.txt） |
 | games/<id>/icon-512.png | 從遊戲 release 複製來的圖示 |
 | assets/cubic11.woff2 | 俐方體 11 號（從遊戲 index.html 的 G_FONT 抽出的子集，5658 字；缺字自動用系統字型） |
-| assets/icon-32.png / icon-180.png / icon-192.png | 網站正方形 logo（夜光像素 pp＋波塔，2026-12-10 換上）：icon-32＝分頁小圖示（小版 p、波塔原尺寸、無外框）、icon-180＝iOS 主畫面（滿版正方形，iOS 自己切圓角）、icon-192＝Android。用 `python3 tools/logo/render_px.py <資料夾>` 產生（p 依 Pixelify Sans 700 字形換成點陣、波塔取自遊戲原始像素 16×18，每個尺寸都是整數像素，兩個 p 一模一樣）。網頁連結帶 `?v=2` 避開舊快取，**之後換圖要把版本號加 1**（templates：tools/v3_head.html、tools/legal/tpl.html，另有 move/index.html）。字標（文字版 logo）Pai 12/10 決定不換 |
+| assets/icon-32.png / icon-180.png / icon-192.png | 網站正方形 logo（夜光像素 pp＋波塔，2026-12-10 換上）：icon-32＝分頁小圖示（小版 p、波塔原尺寸、無外框）、icon-180＝iOS 主畫面（滿版正方形，iOS 自己切圓角）、icon-192＝Android。用 `python3 tools/logo/render_px.py <資料夾>` 產生（p 依 Pixelify Sans 700 字形換成點陣、波塔取自遊戲原始像素 16×18，每個尺寸都是整數像素，兩個 p 一模一樣）。網頁連結帶 `?v=2` 避開舊快取，**之後換圖要把版本號加 1**（tools/home/home_base.html、tools/legal/tpl.html、move/index.html）。字標（文字版 logo）Pai 12/10 決定不換 |
 | stats/ | 瀏覽人數伺服器 pp-stats（Cloudflare Worker＋D1） |
 | assets/walkers.png | 首頁標題下方草地散步的波塔和小怪物（leafy、quickleafy、spearleafy、muscleleafy、cannonleafy、mouse、chipmunk、boar）：從遊戲 V5.3.2 用 G.Rig.show 一格一格取出的原始像素（怪物是遊戲裡的暗色剪影＋紅光），每列：走路 0–7、發呆 8–15、攻擊 16–25、受擊 26；格子大小和腳底位置寫在 tools/v3_script.html 的 A 表。程式在 v3_script.html 最後（散步、偶爾一隻怪物進來、最近的波塔過去打散）；prefers-reduced-motion 或省流量時只畫靜止的波塔 |
 | assets/social/ | 頁尾「追蹤我們」五個社群連結的圖示（YouTube、Instagram、Threads、TikTok、Facebook）：Pai 2026-12-10 從各平台官方品牌頁下載（Mac 桌面 Claude/social_app_logo），**只裁掉檔案四周空白、縮尺寸，不改色、不重畫**。規定：Instagram 圖示至少 29px、YouTube 圖示至少 24px 高且只能連到頻道、Facebook 只能用藍色版（白底藍字版要放藍底，深色底不能用）、TikTok 用官方全彩版（黑圓底）；旁邊放其他社群時要有「追蹤我們／Follow us」這類標題。FB 粉專設好 potatopai.gaming 後要改連結 |
@@ -133,7 +133,8 @@
 - 之後可選：首頁顯示登入狀態。
 - VPS 壓力測試：先等等。Workers Paid：每日請求接近 5 萬次再提醒 Pai。
 - 遊戲頁和網站的 HTML 都沒有 ETag（JSON 是弱 ETag、圖片有 ETag，HTML 內容沒被改寫）→ 每次進遊戲都重新下載約 760 KB（社群開發 12-11 15:40）。原因是 Cloudflare 會處理 HTML 的功能（Automatic HTTPS Rewrites、Replace insecure JavaScript libraries 等）把 ETag 拿掉；要修得改 Cloudflare 區域設定（屬安全設定），等 Pai OK。
-- 頁尾 Facebook 連結目前是 profile.php?id=61597223045523；社群開發在留言板說粉專設好 potatopai.gaming 後，改成 https://www.facebook.com/potatopai.gaming（tools/v3_style_body.html 頁尾「追蹤我們」）。
+- **隱私權加「遊玩足跡」段**（遊戲開發 12-18 22:55 在留言板給了中英文字，Pai 22:46 在遊戲開發對話看過說 OK）：照網站規則要 Pai 在網站管理對話再確認一次才上線；標題照抄「遊玩足跡」、保存期限一起加，改版照條款第 10 節公告。上線後在留言板回報。
+- 頁尾 Facebook 連結目前是 profile.php?id=61597223045523；社群開發在留言板說粉專設好 potatopai.gaming 後，改成 https://www.facebook.com/potatopai.gaming（tools/home/home_base.html 頁尾「追蹤我們」，改完重建首頁）。
 
 ## 工作規則
 - 回覆繁中、結論先講、精簡，每次附網站與相關連結。
@@ -150,8 +151,9 @@
   3. 網站檔案備份到 Mac 的 PotatoPai/site/。
   4. 回覆 Pai：交接 prompt 全文放在一個程式碼區塊方便複製，附 HANDOFF.md 連結，提醒舊 session 改名。
 
-## 首頁設計備忘（2026-12-02 更新）
-- 組裝：tools/build3.py 把 v3_head.html＋v3_style_body.html＋v3_script.html 的 @@佔位符@@ 換掉 → index.html。標題、樹、圖示 SVG 來自 tools/pixgen3.py（→ pix3.json）；遊戲 Logo 來自 tools/pixlogo.py（→ logo.json）。改設計請改這些檔再重跑，不要直接手改 index.html 的 SVG。tools/ 在 .assetsignore，不會公開成網頁。
+## 首頁設計備忘（2026-12-02 更新；12-18 補）
+- **2026-12-18 起首頁只從 tools/home/ 產生**：`python3 tools/home/build_home.py live`（預覽用 `preview` 輸出到別的資料夾、相對路徑）。原本 v3_head.html＋v3_style_body.html＋v3_script.html 的內容都已經搬進 tools/home/home_base.html，下面提到 v3_*.html 的地方一律改 home_base.html；build3.py 和 v3_*.html 不再使用、留著參考。標題、樹、圖示的 SVG 要重畫時才用 pixgen3.py／pixlogo.py 產生，再換進 home_base.html。改完跑 symcheck.py。
+- （舊）組裝：tools/build3.py 把 v3_head.html＋v3_style_body.html＋v3_script.html 的 @@佔位符@@ 換掉 → index.html。標題、樹、圖示 SVG 來自 tools/pixgen3.py（→ pix3.json）；遊戲 Logo 來自 tools/pixlogo.py（→ logo.json）。改設計請改這些檔再重跑，不要直接手改 index.html 的 SVG。tools/ 在 .assetsignore，不會公開成網頁。
 - 遊戲卡片（.ka，電影海報風）：**文字不蓋在影片上**（Pai 12/1：Logo 擋到英雄和技能）。手機（≤699px）正方形影片在上、資訊在下；700～899px 16:9 影片在上、資訊在下；≥900px 左邊資訊欄（34%）、右邊完整 16:9 影片（66%），影片左緣 9% 淡入黑底。上下排時資訊一律置中、左右對稱（Pai 12/1：右下角不能空一塊）：置中版 Logo（.lg-c）、資訊列置中、「開始玩」「更新內容」兩顆等寬等高按鈕；左右分欄時用靠左版 Logo（.lg-l）＋金色按鈕＋文字連結。games.json 的 media 有兩組：poster/mp4/webm（16:9）、posters/mp4s/webms（正方形）；LOGOS 物件依遊戲 id 放 Logo，沒有就顯示文字名稱。
 - 精華影片（V5，2026-12-17 起）：tools/hl5/（rec5.py 錄影、lib5.py 共用設定、guild5.py 公會廣場擺位、cut5.py 剪輯＋編碼）。錄影器沿用 tools/rec.py 的做法（接管遊戲時鐘逐格錄、隱藏介面、英雄機器人），另外：英雄直接升滿、先不放技能、把英雄放進敵人最多（離塔 130 以上）的混戰再一起放大招；公會用 `G.Guild._mock`、排行榜用 `G.Rank._mock`（遊戲內建示範資料）；公會廣場要擺位，所以錄影用遊戲副本（只多一行把廣場角色狀態掛到 window.__pzR，不改遊戲原始碼）。用法：路徑寫在 lib5.py 開頭（遊戲 release、副本 apx/），`python3 rec5.py all`（寬版、直屏、公會 1920×1080 一起錄，JPEG 影格）→ `python3 cut5.py wide`、`python3 cut5.py sq`（一次編碼出 mp4 x264 crf 29＋webm vp9 crf 41）。場景、轉場（硬切或淡入格數）都在 cut5.py 的 SEQ。舊版 V4 工具（tools/rec.py、cut.py、mksq.py）留著參考。錄未上線的版本要先問 Pai。
 - 字型只用 Cubic11；字級只用 12／24／36px。新增文字前先用 fontTools 檢查缺字。
@@ -160,6 +162,6 @@
 - games.json 的 badge 欄位（目前「開發初期」／英文 badge_en「Early Access」）顯示成金框小標籤；note／note_en 是卡片下方的開發初期說明；同步 game.json 時要保留 media、badge、badge_en、rating、note、note_en（lang_note_en 已拿掉：遊戲 V5.1 起有英文介面）。
 - 分級標示（2026-12-02，遊戲軟體分級管理辦法第 11～13 條：連結旁明顯標示、保護級圖示至少 45×45）：games.json 的 `rating`（img、alt、alt_en、zh[]、en[]）→ 卡片最下面一整條 .ka-rate；手機置中，電腦（≥900px）跨兩欄靠左。英文版的 lang_note_en 也放在這條（不放資訊欄，免得資訊欄比影片高、影片下面多一條空白）。改卡片內容後要量：電腦版每個寬度（900～1280）資訊欄內容高度都要小於影片高度。
 - 法律頁（2026-12-10）：隱私權、使用條款、退款規則的中英全文在 tools/legal/（gen.py 產生三頁）；專案文件 claude/privacy-payment-draft.md、terms-draft.md、refund-draft.md 有同一份中文＋英文（Markdown）。經營者名字公開一律用英文名（見條款第 1 節）。
-- 首頁公告（.notice，v3_style_body.html）：放在遊戲卡片下面、頁尾上面（Pai 12/10：不要夾在網站標題和遊戲入口之間）；`data-until` 到期（台灣時間）就自動拿掉；新公告改文字和日期即可。
+- 首頁公告（.notice，tools/home/home_base.html）：放在遊戲卡片下面、頁尾上面（Pai 12/10：不要夾在網站標題和遊戲入口之間）；`data-until` 到期（台灣時間）就自動拿掉；新公告改文字和日期即可。
 - 進遊戲的連結（卡片影片、開始玩、更新內容視窗的開始玩）都有 `data-game`，applyLang() 會帶上網站目前語言 `?lang=en／zh`（遊戲 V5.1 起看網址參數）。
-- 語言（2026-12-02）：右上角「中文｜EN」。中英文字都寫在頁面裡（`data-l="zh"`／`data-l="en"`），CSS 依 `<html lang>` 只顯示一種，切換不用重新載入；動態產生的文字用 v3_script.html 的 `L2(中文, 英文)`。語言決定順序：網址 `?lang=zh|en` ＞ localStorage `pp_lang` ＞ 瀏覽器語言（zh 開頭用中文，其他用英文），在 `<head>` 一開始就決定（不會先閃中文）。aria-label 用 `data-aria-en` 存英文。英文用 Cubic11 的英文字（沒有彎引號 ’“”、–、•、©：只用直引號 ' "）。遊戲本身只有中文 → 英文版卡片顯示 games.json 的 `lang_note_en`（遊戲有英文後拿掉）。
+- 語言（2026-12-02）：右上角「中文｜EN」。中英文字都寫在頁面裡（`data-l="zh"`／`data-l="en"`），CSS 依 `<html lang>` 只顯示一種，切換不用重新載入；動態產生的文字用 v3_script.html 的 `L2(中文, 英文)`。語言決定順序：網址 `?lang=zh|en` ＞ localStorage `pp_lang` ＞ 瀏覽器語言（zh 開頭用中文，其他用英文），在 `<head>` 一開始就決定（不會先閃中文）。aria-label 用 `data-aria-en` 存英文。英文用 Cubic11 的英文字（沒有彎引號 ’“”、–、•、©：只用直引號 ' "）。（遊戲 V5.1 起有英文介面，lang_note_en 已拿掉。）
