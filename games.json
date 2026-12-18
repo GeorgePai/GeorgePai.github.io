@@ -1,20 +1,22 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "games": [
   {
    "id": "alphapotato",
    "name": "Alpha Potato",
    "tag": "推塔 × 英雄操作",
    "desc": "波塔軍團對上野獸大軍：操作英雄、推倒敵塔、守住聖樹。",
-   "version": "V5.3.6",
-   "date": "12/18",
-   "built": "2026-12-18T21:12:35+0800",
+   "version": "V5.3.7",
+   "date": "12/19",
+   "built": "2026-12-19T03:32:50+0800",
    "path": "/AlphaPotato/",
    "icon": "games/alphapotato/icon-512.png",
    "online": "https://ap-rank.alphapotato.workers.dev/online",
    "notes": [
-    "排行榜頒獎台下面的三個成績分開一點，不再黏成一行",
-    "英文介面：地名統一（Sprout Fields、Rainy Bamboo、Molten Peak、The Abyss）、造型商店副標縮短、欄頭寫全名"
+    "開場動畫重拍：在真實戰場上分鏡、運鏡；看過一次之後只播後半段",
+    "推倒聖所的最後一擊改成慢動作特寫，結算畫面停在那一刻",
+    "放大招時鏡頭會推近，周圍失焦",
+    "結算時背景戰場停下來，手機比較不會發熱"
    ],
    "media": {
     "poster": "/games/alphapotato/poster-v5.jpg",
@@ -31,8 +33,10 @@
    "badge": "開發初期",
    "badge_en": "Early Access",
    "notes_en": [
-    "The three scores under the leaderboard podium are now spaced apart instead of running together",
-    "English: place names are now consistent (Sprout Fields, Rainy Bamboo, Molten Peak, The Abyss), shorter skin shop subtitles, full column names"
+    "New opening cinematic, shot on the real battlefield. After the first time, only the second half plays.",
+    "The final blow on a sanctuary now plays in slow motion, and the results screen freezes on that moment.",
+    "The camera now pushes in when you cast your ultimate, with the background out of focus.",
+    "The battlefield stops behind the results screen, so your phone stays cooler."
    ],
    "rating": {
     "img": "/assets/rating-6plus.png",

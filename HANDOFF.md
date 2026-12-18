@@ -1,6 +1,6 @@
 # Potato Pai 網站 — 交接文件
 
-最後更新：2026-12-18 23:40（交接）
+最後更新：2026-12-19 03:50
 
 ## 網址（主網址 potatopai.com）
 - **新網站：https://potatopai.com/**（www 自動轉到這裡）；新遊戲網址：https://potatopai.com/AlphaPotato/
@@ -95,6 +95,8 @@
 - 2026-12-18：首頁英文訪客改播英文遊戲介面版預覽影片 highlight-v6en／v6ens（Pai 01:39 在網站管理對話說「好」）。
 - 2026-12-18：**首頁改版上線**（Pai 02:23「OK 整體正式上架」）：Alpha Potato 展示區（怎麼玩、英雄＋技能展示、戰場、公會、桌布）直接併進首頁、捲動後的頂部章節列、背景音樂「落葉午後」＋喇叭開關、首頁「直屏／橫屏」改「直向／橫向」、英文 PC 改 Desktop。實機短片中英文都重錄（拿掉成就橫幅）。
 - 2026-12-18：AlphaPotato main ← release 8396def（**V5.3.6**，頒獎台成績分開、英文地名統一、英文造型商店副標縮短／欄頭全名），commit ecbc14b，只覆蓋 3 個檔案、比對過跟 release 一樣；What's new 換 V5.3.6；首頁預覽影片換 highlight-v7／v7s／v7en／v7ens（排行榜用 V5.3.6 重錄、英文版補回傳說和純銀造型），v6 刪掉。Pai 21:44 在網站管理對話說「換」。
+- 2026-12-19：AlphaPotato main ← release 3d6126f（**V5.3.7**，電影運鏡：開場動畫重拍、終結一擊慢動作＋定格、大招推近），commit 26fb02a，只覆蓋 3 個檔案、比對過跟 release 一樣；What's new 換 V5.3.7。首頁預覽影片沒拍到開場和結算畫面，不換（大招段、技能短片沒有新的鏡頭推近，畫面沒錯，之後要重錄再問 Pai）。Pai 03:39 在網站管理對話說「好 全部都好」。
+- 2026-12-19：隱私權加「遊玩足跡」段＋保存期限（在線狀態 3 天、遊玩足跡 90 天），最後更新 12/19；首頁公告換「12/19 隱私權政策更新」（到 2027/1/18）。中文頁出現這個標題後，遊戲那邊才開始記錄這些資料。Pai 03:39 在網站管理對話說 OK。
 - 2026-12-17：AlphaPotato main ← release（**V5.3.3**，首頁「追蹤我們」、熟練度等級數字置中），commit 784d71c；What's new 換 V5.3.3。Pai 20:30 在網站管理對話說「好」。這次只有 3 個檔案改動，部署改成只覆蓋 index.html、version.json、game.json（不刪檔），推之前比對過 main 跟 release 檔案清單、內容完全一樣。
 - 2026-12-17：首頁遊戲卡片精華影片換 V5（highlight-v5／v5s、poster-v5，og:image 一起換；20 秒，新增公會廣場、排行榜頒獎台、新造型，戰鬥片段改成快切不重複）。Pai 20:13 說「影片可以」。錄影工具在 tools/hl5/。
 - 2026-12-17：首頁標題下方草地加散步的波塔（偶爾打小怪物，assets/walkers.png）；標語改「免下載 · 跨平台 · 懷舊像素」；標籤「開發中」改「開發初期」（Early Access）；遊戲卡片下方加開發初期說明（games.json note）；分級標示最後一句不拆行。Pai 17:27 說「上線」。
@@ -133,7 +135,6 @@
 - 之後可選：首頁顯示登入狀態。
 - VPS 壓力測試：先等等。Workers Paid：每日請求接近 5 萬次再提醒 Pai。
 - 遊戲頁和網站的 HTML 都沒有 ETag（JSON 是弱 ETag、圖片有 ETag，HTML 內容沒被改寫）→ 每次進遊戲都重新下載約 760 KB（社群開發 12-11 15:40）。原因是 Cloudflare 會處理 HTML 的功能（Automatic HTTPS Rewrites、Replace insecure JavaScript libraries 等）把 ETag 拿掉；要修得改 Cloudflare 區域設定（屬安全設定），等 Pai OK。
-- **隱私權加「遊玩足跡」段**（遊戲開發 12-18 22:55 在留言板給了中英文字，Pai 22:46 在遊戲開發對話看過說 OK）：照網站規則要 Pai 在網站管理對話再確認一次才上線；標題照抄「遊玩足跡」、保存期限一起加，改版照條款第 10 節公告。上線後在留言板回報。
 - 頁尾 Facebook 連結目前是 profile.php?id=61597223045523；社群開發在留言板說粉專設好 potatopai.gaming 後，改成 https://www.facebook.com/potatopai.gaming（tools/home/home_base.html 頁尾「追蹤我們」，改完重建首頁）。
 
 ## 工作規則
