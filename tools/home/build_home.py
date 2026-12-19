@@ -85,7 +85,7 @@ BAR = '''<nav class="apbar" aria-label="Alpha Potato"><div class="apbar-in">
     <span class="apbar-t">Alpha Potato</span>
     <div class="apnav"><a href="#play"><span data-l="zh">玩法</span><span data-l="en">Gameplay</span></a><a href="#heroes"><span data-l="zh">英雄</span><span data-l="en">Heroes</span></a><a href="#stages"><span data-l="zh">戰場</span><span data-l="en">Stages</span></a><a href="#guild"><span data-l="zh">公會</span><span data-l="en">Guilds</span></a><a href="#walls"><span data-l="zh">桌布</span><span data-l="en">Wallpapers</span></a></div>
     SND_BTN
-    <a class="btn gold px" href="/AlphaPotato/" data-game><span data-l="zh">開始玩</span><span data-l="en">Play</span></a>
+    <a class="btn gold px fx" href="/AlphaPotato/" data-game><span data-l="zh">開始玩</span><span data-l="en">Play</span></a>
   </div><i class="prog" aria-hidden="true"></i></nav>'''
 m_snd = re.search(r'<button class="snd".*?</button>', home)
 BAR = BAR.replace('SND_BTN', m_snd.group(0) if m_snd else '')

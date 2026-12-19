@@ -1,6 +1,6 @@
 # Potato Pai 網站 — 交接文件
 
-最後更新：2026-12-19 17:30
+最後更新：2026-12-19 18:20
 
 ## 網址（主網址 potatopai.com）
 - **新網站：https://potatopai.com/**（www 自動轉到這裡）；新遊戲網址：https://potatopai.com/AlphaPotato/
@@ -95,6 +95,7 @@
 - 2026-12-18：首頁英文訪客改播英文遊戲介面版預覽影片 highlight-v6en／v6ens（Pai 01:39 在網站管理對話說「好」）。
 - 2026-12-18：**首頁改版上線**（Pai 02:23「OK 整體正式上架」）：Alpha Potato 展示區（怎麼玩、英雄＋技能展示、戰場、公會、桌布）直接併進首頁、捲動後的頂部章節列、背景音樂「落葉午後」＋喇叭開關、首頁「直屏／橫屏」改「直向／橫向」、英文 PC 改 Desktop。實機短片中英文都重錄（拿掉成就橫幅）。
 - 2026-12-18：AlphaPotato main ← release 8396def（**V5.3.6**，頒獎台成績分開、英文地名統一、英文造型商店副標縮短／欄頭全名），commit ecbc14b，只覆蓋 3 個檔案、比對過跟 release 一樣；What's new 換 V5.3.6；首頁預覽影片換 highlight-v7／v7s／v7en／v7ens（排行榜用 V5.3.6 重錄、英文版補回傳說和純銀造型），v6 刪掉。Pai 21:44 在網站管理對話說「換」。
+- 2026-12-19：首頁改版（Pai 18:14 在網站管理對話說「好 上線」）：① 標題下加「懷舊像素遊戲工作室／Retro Pixel Game Studio」（.studio，上下留空間），標語改「免下載 · 跨平台 · 隨時玩」② 標題波浪改成一個字接一個字跳起來：60 格平滑弧線、跳 2 格高、落地小彈，2.2 秒一輪、字和字差 0.07 秒（Pai 不要「蠕動感」，要「一個接一個跳」）③ 標題光影：螢火蟲、光葉、滑鼠（手機點畫面）會照亮附近的字（字面暖光、立體邊亮起來，4 段亮度；亮光子程式提供 window.__ppLights）＋標題後面淡淡的光束（樹的像素大小）。第一版的像素飛入、斜光掃過、星芒 Pai 說像 2007 PowerPoint，已拿掉 ④「開始玩」：像素選取框一縮一放、金光呼吸、光澤掃過、箭頭往前推（.go 包在外面、按鈕本身 .fx；卡片、頂部列、結尾、更新內容視窗都套），手機上開始玩獨佔一行、更新內容改文字連結 ⑤ 長的說明字 12 → 16px（怎麼玩、英雄介紹、技能、被動、公會、卡片說明、更新內容清單）。
 - 2026-12-19：首頁「怎麼玩」加「單手模式」一格（三種拿法下面置中；V5.5 實機短片 media/play/auto.mp4／auto_en.mp4，用 tools/hl5/auto_rec.py 錄：開 AUTO、機器人只推搖桿，普攻技能交給遊戲；編碼 `P=<網站>/games/alphapotato/media python3 tools/home/enc.py auto|auto_en`），副標加「一隻手也能輕鬆玩」。分級標示縮到法規下限：圖示 45px（第 11 條：連結處旁、不小於 45×45）、情節＋警語併成一段暗色小字（第 12、13 條要中文標示，不能拿掉），「未滿 18 歲…同意使用條款」搬到頁尾條款連結下面。Pai 17:22 在網站管理對話說「好 可以接受 上線」。
 - 2026-12-19：AlphaPotato main ← release 293e2ef（**V5.5**＝單手模式＋V5.4 新玩家第一次＋V5.4.1 小兵召喚陣與判斷），只覆蓋 3 個檔案、比對過跟 release 一樣；What's new 換 V5.5（game.json 的 4 條）。Pai 17:10 在網站管理對話說「正式上架V5.5」。
 - 2026-12-19：AlphaPotato main ← release 5a9d6fc（**V5.3.8**，敵方獵手不再守首領坑、英雄頭上血魔條新樣式、戰鬥中拿掉被動鈕），commit e201412，只覆蓋 3 個檔案、比對過跟 release 一樣；What's new 換 V5.3.8。「怎麼玩」實機短片（port／land／desk 中英）還拍到舊的方形被動鈕和舊血條，Pai 09:26 說「影片不用重錄」。Pai 09:26 在網站管理對話說「上架就好」。
@@ -160,7 +161,7 @@
 - （舊）組裝：tools/build3.py 把 v3_head.html＋v3_style_body.html＋v3_script.html 的 @@佔位符@@ 換掉 → index.html。標題、樹、圖示 SVG 來自 tools/pixgen3.py（→ pix3.json）；遊戲 Logo 來自 tools/pixlogo.py（→ logo.json）。改設計請改這些檔再重跑，不要直接手改 index.html 的 SVG。tools/ 在 .assetsignore，不會公開成網頁。
 - 遊戲卡片（.ka，電影海報風）：**文字不蓋在影片上**（Pai 12/1：Logo 擋到英雄和技能）。手機（≤699px）正方形影片在上、資訊在下；700～899px 16:9 影片在上、資訊在下；≥900px 左邊資訊欄（34%）、右邊完整 16:9 影片（66%），影片左緣 9% 淡入黑底。上下排時資訊一律置中、左右對稱（Pai 12/1：右下角不能空一塊）：置中版 Logo（.lg-c）、資訊列置中、「開始玩」「更新內容」兩顆等寬等高按鈕；左右分欄時用靠左版 Logo（.lg-l）＋金色按鈕＋文字連結。games.json 的 media 有兩組：poster/mp4/webm（16:9）、posters/mp4s/webms（正方形）；LOGOS 物件依遊戲 id 放 Logo，沒有就顯示文字名稱。
 - 精華影片（V5，2026-12-17 起）：tools/hl5/（rec5.py 錄影、lib5.py 共用設定、guild5.py 公會廣場擺位、cut5.py 剪輯＋編碼）。錄影器沿用 tools/rec.py 的做法（接管遊戲時鐘逐格錄、隱藏介面、英雄機器人），另外：英雄直接升滿、先不放技能、把英雄放進敵人最多（離塔 130 以上）的混戰再一起放大招；公會用 `G.Guild._mock`、排行榜用 `G.Rank._mock`（遊戲內建示範資料）；公會廣場要擺位，所以錄影用遊戲副本（只多一行把廣場角色狀態掛到 window.__pzR，不改遊戲原始碼）。用法：路徑寫在 lib5.py 開頭（遊戲 release、副本 apx/），`python3 rec5.py all`（寬版、直屏、公會 1920×1080 一起錄，JPEG 影格）→ `python3 cut5.py wide`、`python3 cut5.py sq`（一次編碼出 mp4 x264 crf 29＋webm vp9 crf 41）。場景、轉場（硬切或淡入格數）都在 cut5.py 的 SEQ。舊版 V4 工具（tools/rec.py、cut.py、mksq.py）留著參考。錄未上線的版本要先問 Pai。
-- 字型只用 Cubic11；字級只用 12／24／36px。新增文字前先用 fontTools 檢查缺字。
+- 字型只用 Cubic11；字級只用 12／16／24／36px（16px 給長一點的說明字，Pai 2026-12-19 嫌 12px 太小）。新增文字前先用 fontTools 檢查缺字。
 - 色系跟遊戲一致：底色 #0a0a0a、樹綠 #2c3b24～#a6c97c、樹幹 #3d3021、新芽綠 #29713c、金 #f2c84b。
 - 動畫：標題字母 .lt 波浪；亮光子＝canvas .motes（v3_script.html 最後一段）：發光粒子像落葉一樣擺盪飄下（擺到兩端會停一下、翻面時閃光、偶爾翻滾、落地後慢慢熄掉）＋往上飄的螢火蟲，每秒 60 格以上；風用跟樹同一條陣風曲線，時間直接讀樹的 CSS 動畫（w1 的 currentTime）對齊，大風剛吹進來時從左邊吹進一小群光葉；畫面外或分頁沒顯示時停止。樹的風吹＝樹冠 9 條帶 .tree .sw（w1～w9），keyframes 由 pixgen3.py 的 wind_css() 用阻尼彈簧模擬產生（10 秒一輪、step-end、每次移整格，相鄰帶最多差 1 格）；--wd 是方向（鏡像的右邊樹＝-1）、--wdl 是各棵樹的延遲（陣風由左往右）。prefers-reduced-motion 或省流量模式時全部關閉。後排右邊小樹要用 translateX＋scale(-.62,.62) 才會跟左邊對稱。影片：回到頁面會接著播、ended 時重播（保險）。
 - games.json 的 badge 欄位（目前「開發初期」／英文 badge_en「Early Access」）顯示成金框小標籤；note／note_en 是卡片下方的開發初期說明；同步 game.json 時要保留 media、badge、badge_en、rating、note、note_en（lang_note_en 已拿掉：遊戲 V5.1 起有英文介面）。
