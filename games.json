@@ -6,16 +6,17 @@
    "name": "Alpha Potato",
    "tag": "推塔 × 英雄操作",
    "desc": "波塔軍團對上野獸大軍：操作英雄、推倒敵塔、守住聖樹。",
-   "version": "V5.3.8",
+   "version": "V5.5",
    "date": "12/19",
-   "built": "2026-12-19T09:22:00+0800",
+   "built": "2026-12-19T17:04:34+0800",
    "path": "/AlphaPotato/",
    "icon": "games/alphapotato/icon-512.png",
    "online": "https://ap-rank.alphapotato.workers.dev/online",
    "notes": [
-    "敵方獵手不再守在野生首領旁邊發呆：平常跟著小兵推進、專挑落單的；5 分鐘後升到 Lv7 才去搶首領，而且打得贏",
-    "英雄頭上的血條、魔力條換成深色底、上亮下暗，掉血的那一段先閃白再變亮黃，扣多少一眼看得出來",
-    "戰鬥中拿掉被動技能鈕，畫面更乾淨（被動說明在升級頁長按就看得到）"
+    "新增「單手模式」：點搖桿左上的 AUTO（電腦按 T）切換，只要移動，普攻和技能會自動放",
+    "自動放招會挑時機和落點：範圍技瞄準最多敵人，大招要敵人夠多或打得到首領才放；放之前地上會先亮出範圍",
+    "單手模式的技能收成右下角的小圓點，看得到冷卻和等級，點一下可以馬上放；直屏的搖桿移到正中間",
+    "設定新增「操作模式」；單手模式可以關掉「大招自動放」「自動學技能」"
    ],
    "media": {
     "poster": "/games/alphapotato/poster-v5.jpg",
@@ -32,9 +33,10 @@
    "badge": "開發初期",
    "badge_en": "Early Access",
    "notes_en": [
-    "The enemy Hunter no longer idles next to the wild boss. It pushes with its minions and picks off anyone caught alone, then goes after the wild boss at Lv7 after 5 minutes, and actually wins that fight.",
-    "Your hero's HP and MP bars now sit on a dark track with shading, and lost HP flashes white then bright yellow, so you can see exactly how much you lost.",
-    "The passive skill button is gone from the battle screen for a cleaner layout. Long-press a passive on the level-up page to read it."
+    "New One-Hand Mode: tap AUTO above the stick (or press T on a computer) and just move. Attacks and skills go off on their own.",
+    "Auto skills pick their moment and spot: area skills aim at the biggest group, and your ultimate waits for a crowd or a boss. The ground lights up just before a skill lands.",
+    "In One-Hand Mode your skills shrink into small dots at the bottom right that show cooldowns and levels. Tap one to use it right away. In portrait, the stick moves to the middle.",
+    "Settings now has Controls. In One-Hand Mode you can turn off Auto ultimate and Auto-learn skills."
    ],
    "rating": {
     "img": "/assets/rating-6plus.png",
