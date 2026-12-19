@@ -6,17 +6,16 @@
    "name": "Alpha Potato",
    "tag": "推塔 × 英雄操作",
    "desc": "波塔軍團對上野獸大軍：操作英雄、推倒敵塔、守住聖樹。",
-   "version": "V5.3.7",
+   "version": "V5.3.8",
    "date": "12/19",
-   "built": "2026-12-19T03:32:50+0800",
+   "built": "2026-12-19T09:22:00+0800",
    "path": "/AlphaPotato/",
    "icon": "games/alphapotato/icon-512.png",
    "online": "https://ap-rank.alphapotato.workers.dev/online",
    "notes": [
-    "開場動畫重拍：在真實戰場上分鏡、運鏡；看過一次之後只播後半段",
-    "推倒聖所的最後一擊改成慢動作特寫，結算畫面停在那一刻",
-    "放大招時鏡頭會推近，周圍失焦",
-    "結算時背景戰場停下來，手機比較不會發熱"
+    "敵方獵手不再守在野生首領旁邊發呆：平常跟著小兵推進、專挑落單的；5 分鐘後升到 Lv7 才去搶首領，而且打得贏",
+    "英雄頭上的血條、魔力條換成深色底、上亮下暗，掉血的那一段先閃白再變亮黃，扣多少一眼看得出來",
+    "戰鬥中拿掉被動技能鈕，畫面更乾淨（被動說明在升級頁長按就看得到）"
    ],
    "media": {
     "poster": "/games/alphapotato/poster-v5.jpg",
@@ -33,10 +32,9 @@
    "badge": "開發初期",
    "badge_en": "Early Access",
    "notes_en": [
-    "New opening cinematic, shot on the real battlefield. After the first time, only the second half plays.",
-    "The final blow on a sanctuary now plays in slow motion, and the results screen freezes on that moment.",
-    "The camera now pushes in when you cast your ultimate, with the background out of focus.",
-    "The battlefield stops behind the results screen, so your phone stays cooler."
+    "The enemy Hunter no longer idles next to the wild boss. It pushes with its minions and picks off anyone caught alone, then goes after the wild boss at Lv7 after 5 minutes, and actually wins that fight.",
+    "Your hero's HP and MP bars now sit on a dark track with shading, and lost HP flashes white then bright yellow, so you can see exactly how much you lost.",
+    "The passive skill button is gone from the battle screen for a cleaner layout. Long-press a passive on the level-up page to read it."
    ],
    "rating": {
     "img": "/assets/rating-6plus.png",
