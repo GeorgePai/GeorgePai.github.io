@@ -1,5 +1,5 @@
 import os, subprocess, cv2, numpy as np, json, sys
-P = '/home/claude/intro/page/media'
+P = os.environ.get('P', '/home/claude/intro/page/media')
 def encode(frames, w, h, out, crf264=27, crf9=38):
     raw = b''.join(f.tobytes() for f in frames)
     base = ['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{w}x{h}', '-r', '30', '-i', '-']
@@ -33,6 +33,15 @@ if what in ('play', 'play_en'):
         os.replace(out + '.tmp.mp4', out + '.mp4')
         cv2.imwrite(out + '.jpg', fr[0], [cv2.IMWRITE_JPEG_QUALITY, 85])
         print(n + suf, os.path.getsize(out + '.mp4'), flush=True)
+if what in ('auto', 'auto_en'):   # 單手模式短片（tools/hl5/auto_rec.py 錄的，手機直向 540×960）
+    suf = '_en' if what == 'auto_en' else ''
+    fr = cyc([cv2.imread(f'play/auto{suf}/{i:04d}.jpg') for i in range(180)], 10)
+    raw = b''.join(f.tobytes() for f in fr); out = f'{P}/play/auto{suf}'
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '540x960', '-r', '30', '-i', '-',
+                    '-c:v', 'libx264', '-crf', '33', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', out + '.tmp.mp4'], input=raw, check=True)
+    os.replace(out + '.tmp.mp4', out + '.mp4')
+    cv2.imwrite(out + '.jpg', fr[0], [cv2.IMWRITE_JPEG_QUALITY, 85])
+    print('auto' + suf, os.path.getsize(out + '.mp4'), flush=True)
 if what == 'guild':
     fr = [cv2.resize(cv2.imread(f'/home/claude/hl5/frames/guild/{i:04d}.jpg'), (960, 540), interpolation=cv2.INTER_AREA) for i in range(10, 170)]
     fr = cyc(fr, 12)
