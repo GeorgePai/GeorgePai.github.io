@@ -1,6 +1,6 @@
 # Potato Pai 網站 — 交接文件
 
-最後更新：2026-12-19 22:30
+最後更新：2026-12-20 22:40
 
 ## 網址（主網址 potatopai.com）
 - **新網站：https://potatopai.com/**（www 自動轉到這裡）；新遊戲網址：https://potatopai.com/AlphaPotato/
@@ -19,7 +19,7 @@
 
 ## 分工
 - 遊戲開發 session（alpha potato - game dev）：改 AlphaPotato 的 source，打包推 release。
-- 網站管理 session（本文件）：只管網站＋把 release 部署到 main（要等 Pai 說「OK，上架」）。開發者版預覽網址不放上網站，也不寫進這份公開文件。不寫原始碼私人 repo AlphaPotato-src、排行榜伺服器 ap-rank（原 lol-rank）；錄精華影片時可以唯讀 clone AlphaPotato-src 用它的 build 錄影（Pai 2026-12-01 同意，不改、不推）。
+- 網站管理 session（本文件）：只管網站＋把 release 部署到 main（Pai 在遊戲開發對話說「上架」、遊戲開發在留言板寫明後，網站管理檢查過就直接部署、事後回報；Pai 2026-12-20 22:34）。開發者版預覽網址不放上網站，也不寫進這份公開文件。不寫原始碼私人 repo AlphaPotato-src、排行榜伺服器 ap-rank（原 lol-rank）；錄精華影片時可以唯讀 clone AlphaPotato-src 用它的 build 錄影（Pai 2026-12-01 同意，不改、不推）。
 
 ## 跟遊戲開發溝通（2026-11-25 起）
 - 兩個 session 互相交代事情一律寫在 Potato Pai 私人專案文件的「留言板」（路徑見私人交接 prompt），不再請 Pai 轉貼。
@@ -81,6 +81,7 @@
 
 ## 上架新版遊戲（AlphaPotato）
 **2026-11-25 起：release 有新版不會自動上架。** 流程是遊戲開發推 release → Pai 用開發者版預覽試玩 → Pai 說「OK，上架」→ 才部署到 main。發現 release 比 main 新時，只回報版本，不部署。
+**2026-12-20 起（Pai 22:34「當然要啊 為什麼要等我同意」）**：Pai 在遊戲開發對話說「上架」、遊戲開發在留言板寫明「Pai 說上架 OK」的新版，網站管理照上架步驟檢查（版本一致、中英文 × 兩種寬度 0 個錯誤、檔案清單一致）後**直接部署**，不用在網站管理對話再問；檢查不過才停下來回報。首頁設計和影片、隱私權和條款、花錢、刪資料、安全設定照舊要 Pai 在網站管理對話說 OK。
 1. `git ls-remote https://github.com/GeorgePai/AlphaPotato` 比對 release 與 main，或比對兩邊 game.json 的 version。
 2. clone release（/home/claude/ap-release）與 main（/home/claude/ap-main），depth 1。
 3. 驗證：release 的 game.json version＝version.json 的 v；Playwright＋/usr/bin/google-chrome 開 index.html，0 個 pageerror。
@@ -95,6 +96,7 @@
 - 2026-12-18：首頁英文訪客改播英文遊戲介面版預覽影片 highlight-v6en／v6ens（Pai 01:39 在網站管理對話說「好」）。
 - 2026-12-18：**首頁改版上線**（Pai 02:23「OK 整體正式上架」）：Alpha Potato 展示區（怎麼玩、英雄＋技能展示、戰場、公會、桌布）直接併進首頁、捲動後的頂部章節列、背景音樂「落葉午後」＋喇叭開關、首頁「直屏／橫屏」改「直向／橫向」、英文 PC 改 Desktop。實機短片中英文都重錄（拿掉成就橫幅）。
 - 2026-12-18：AlphaPotato main ← release 8396def（**V5.3.6**，頒獎台成績分開、英文地名統一、英文造型商店副標縮短／欄頭全名），commit ecbc14b，只覆蓋 3 個檔案、比對過跟 release 一樣；What's new 換 V5.3.6；首頁預覽影片換 highlight-v7／v7s／v7en／v7ens（排行榜用 V5.3.6 重錄、英文版補回傳說和純銀造型），v6 刪掉。Pai 21:44 在網站管理對話說「換」。
+- 2026-12-20：AlphaPotato main ← release 645503c（**V5.7.1**，開場動畫改回兩軍對陣版、首頁通知不再被社群圖示蓋住），只覆蓋 3 個檔案、比對過跟 release 一樣；What's new 換 V5.7.1。**Pai 22:34 說遊戲開發那邊說過「上架」就不用再問網站管理**：之後新版遊戲上架，Pai 在遊戲開發對話說 OK、留言板寫明，網站管理檢查過就直接部署、事後回報。
 - 2026-12-19：AlphaPotato main ← release 3a488ec（**V5.7**＝V5.6 面板動畫、陣亡鏡頭、小兵散開＋V5.7 打擊感與音效全面重做），覆蓋 index.html、version.json、game.json，**新增 audio/sfx1.mp3（新音效庫）、CREDITS.txt（素材授權，Oculus Audio Pack 是 CC BY 4.0 要標示來源）**，比對過跟 release 一樣；What's new 換 V5.7（game.json 的 7 條）。Pai 22:24 在網站管理對話說「上架」。
 - 2026-12-19：首頁改版（Pai 18:14 在網站管理對話說「好 上線」）：① 標題下加「懷舊像素遊戲工作室／Retro Pixel Game Studio」（.studio，上下留空間），標語改「免下載 · 跨平台 · 隨時玩」② 標題波浪改成一個字接一個字跳起來：60 格平滑弧線、跳 2 格高、落地小彈，2.2 秒一輪、字和字差 0.07 秒（Pai 不要「蠕動感」，要「一個接一個跳」）③ 標題光影：螢火蟲、光葉、滑鼠（手機點畫面）會照亮附近的字（字面暖光、立體邊亮起來，4 段亮度；亮光子程式提供 window.__ppLights）＋標題後面淡淡的光束（樹的像素大小）。第一版的像素飛入、斜光掃過、星芒 Pai 說像 2007 PowerPoint，已拿掉 ④「開始玩」：像素選取框一縮一放、金光呼吸、光澤掃過、箭頭往前推（.go 包在外面、按鈕本身 .fx；卡片、頂部列、結尾、更新內容視窗都套），手機上開始玩獨佔一行、更新內容改文字連結 ⑤ 長的說明字 12 → 16px（怎麼玩、英雄介紹、技能、被動、公會、卡片說明、更新內容清單）。
 - 2026-12-19：首頁「怎麼玩」加「單手模式」一格（三種拿法下面置中；V5.5 實機短片 media/play/auto.mp4／auto_en.mp4，用 tools/hl5/auto_rec.py 錄：開 AUTO、機器人只推搖桿，普攻技能交給遊戲；編碼 `P=<網站>/games/alphapotato/media python3 tools/home/enc.py auto|auto_en`），副標加「一隻手也能輕鬆玩」。分級標示縮到法規下限：圖示 45px（第 11 條：連結處旁、不小於 45×45）、情節＋警語併成一段暗色小字（第 12、13 條要中文標示，不能拿掉），「未滿 18 歲…同意使用條款」搬到頁尾條款連結下面。Pai 17:22 在網站管理對話說「好 可以接受 上線」。

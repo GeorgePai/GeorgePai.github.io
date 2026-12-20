@@ -1,25 +1,20 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "games": [
   {
    "id": "alphapotato",
    "name": "Alpha Potato",
    "tag": "推塔 × 英雄操作",
    "desc": "波塔軍團對上野獸大軍：操作英雄、推倒敵塔、守住聖樹。",
-   "version": "V5.7",
-   "date": "12/19",
-   "built": "2026-12-19T22:19:21+0800",
+   "version": "V5.7.1",
+   "date": "12/20",
+   "built": "2026-12-20T22:28:03+0800",
    "path": "/AlphaPotato/",
    "icon": "games/alphapotato/icon-512.png",
    "online": "https://ap-rank.alphapotato.workers.dev/online",
    "notes": [
-    "打到敵人的手感更紮實：命中時亮一下光，火花順著打過去的方向噴出去",
-    "普攻子彈換成發光的光球和光尾；塔的砲彈後面拖著一道淡煙",
-    "被打時不再整隻變白：英雄被打是紅色邊光，自己受到的傷害改成紅字",
-    "大招、建築倒下的閃光改從爆炸點往外亮，畫面不會整片變灰",
-    "親手打倒敵人時，經驗光點會飛進英雄、經驗條亮一下；連續打倒，倒地聲一隻比一隻高",
-    "音效全面重做：打擊、魔法、介面、寶箱、升級都換成有層次的新音效，同一種聲音有好幾個版本，戴耳機還分得出左右",
-    "手機橫拿時，「試試單手模式」提示不再蓋住英雄"
+    "開場動畫改回兩軍對陣的版本：葉子落地、英雄冒出來，雙方大軍進場後衝鋒",
+    "首頁頂端出現通知時，右上角的社群圖示不會再浮在通知上面"
    ],
    "media": {
     "poster": "/games/alphapotato/poster-v5.jpg",
@@ -36,13 +31,8 @@
    "badge": "開發初期",
    "badge_en": "Early Access",
    "notes_en": [
-    "Hits feel weightier: impacts flash with light, and sparks fly in the direction of the hit.",
-    "Basic attacks now fire glowing orbs with light trails, and tower shells leave a faint trail of smoke.",
-    "Units no longer turn solid white when hit. Your hero glows red when hurt, and damage you take shows in red.",
-    "Flashes from ultimates and falling buildings now burst out from the blast instead of washing the whole screen gray.",
-    "Defeat an enemy yourself and XP orbs fly into your hero while the XP bar lights up. Defeat several in a row and each knockout sound climbs higher.",
-    "All-new sound effects: hits, magic, menus, chests and level-ups now use richer, layered sounds, with several versions of each so they don't repeat, plus left-right stereo on headphones.",
-    "In landscape, the One-Hand Mode tip no longer covers your hero."
+    "The opening is back to the two-army face-off: a leaf lands, your hero sprouts up, and both armies march in and charge.",
+    "The social media icon in the top-right corner no longer shows on top of notifications at the top of the home screen."
    ],
    "rating": {
     "img": "/assets/rating-6plus.png",
