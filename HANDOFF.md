@@ -45,6 +45,8 @@
 | privacy/index.html | 隱私權政策頁（2026-11-25 上線；2026-12-02 換 V5.0 版；2026-12-10 更新：Discord、付款資料、國家／地區；2026-12-17 加「公會」「支持者（請開發者喝珍奶）」兩段，現在由 tools/legal/gen.py 產生；首頁底部有連結）。內容依 pp-account 實際做法；**網址不可改**（已填進 Google 登入同意畫面）。中英兩版在同一頁（data-l="zh"／"en"），英文版註明以中文版為準；**改內容時兩版一起改** |
 | terms/index.html、refund/index.html | 使用條款、退款規則（2026-12-10 上線，中英同一頁，中文為準；條款 2026-12-17 改版：第 5 節加支持者禮包，條款版本 2026-12-17）。**不要手改**：改 tools/legal/ 的中英片段（*.zh.html／*.en.html）再跑 `python3 tools/legal/gen.py .`，三頁（含 privacy/）一起產生；版型來自 tools/legal/tpl.html（隱私權頁的外框）。條款改版要改「條款版本」並在留言板告訴遊戲開發改 TERMS_V，還要照條款第 10 節公告＋通知。 |
 | move/index.html | 一鍵搬存檔頁：在舊網址讀出 ap_ 存檔（不搬 ap_rk_ss、ap_sid、ap_dev、ap_pin、ap_adm），放在網址 # 後面帶到 https://potatopai.com/move/ 寫入；舊網址留備份並寫 ap_moved；新網址已有存檔時要玩家確認 |
+| AlphaPotato/index.html | 舊網址 georgepai.github.io/AlphaPotato/ 的轉址頁（2026-12-28，遊戲開發加）：有舊存檔 → /move/，其他人 → potatopai.com/AlphaPotato/。寫在 .assetsignore，potatopai.com 不會發佈這一份 |
+| _headers、robots.txt、.well-known/security.txt | 2026-12-28 遊戲開發加：別的網站不能把我們的頁面嵌進去；請 AI 公司不要拿去訓練（搜尋引擎照常）；發現漏洞的人寫信到客服信箱（到期日 2027-12-27，到期前更新） |
 
 設計：極簡深色底＋金色強調（--gold #e8d6a6），小資訊用像素字 Cubic11；上方 RPG 風標題、下方左右滑卡片，只放標籤不放描述句。手機直屏優先，檢查 390×844、360×780、1280×720；文字不可截斷/重疊/超框，並排元件等寬等距等高。
 

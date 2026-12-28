@@ -1,0 +1,4 @@
+Contact: mailto:potatopai.0930@gmail.com
+Expires: 2027-12-27T16:00:00.000Z
+Preferred-Languages: zh-TW, en
+Canonical: https://potatopai.com/.well-known/security.txt
