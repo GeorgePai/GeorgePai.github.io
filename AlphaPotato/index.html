@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alpha Potato 搬到 potatopai.com 了</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://potatopai.com/AlphaPotato/">
+<style>
+html,body{height:100%;margin:0}
+body{display:flex;align-items:center;justify-content:center;background:#17130f;color:#efe6d4;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+h1{font-size:20px;margin:0 0 8px}
+p{margin:0 0 20px;color:#c9bda5}
+a{display:inline-block;padding:12px 28px;border-radius:10px;background:#c98a2b;color:#1b130a;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Alpha Potato 搬家了</h1>
+  <p>新網址是 potatopai.com</p>
+  <a id="go" href="https://potatopai.com/AlphaPotato/">到新網址玩</a>
+</main>
+<script>
+// 舊網址 georgepai.github.io/AlphaPotato/ 只負責轉址（2026-12-28 起遊戲倉庫改成私人，GitHub Pages 不再放遊戲）。
+// 這台裝置還有舊存檔、而且沒搬過 → 先去 /move/ 把存檔帶過去；其他人直接到新網址。potatopai.com 不發佈這一頁（.assetsignore）。
+(function () {
+  var to = 'https://potatopai.com/AlphaPotato/', old = false;
+  try { old = !!localStorage.getItem('ap_team') && !localStorage.getItem('ap_moved'); } catch (e) {}
+  if (location.hostname !== 'georgepai.github.io') old = false;
+  var url = old ? '/move/' : to + location.search + location.hash;
+  document.getElementById('go').href = url;
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
