@@ -157,6 +157,7 @@
 - 給 Pai 的東西要簡單：能自動就自動，要他動手只給一個步驟。
 - Mac 備份資料夾：/Users/paiju/Desktop/Claude/PotatoPai/
 - 「交接」：見下方「交接機制」。
+- **給 Pai 看、等 Pai 決定的東西集中在一份 Doc**（Pai 12/31 23:01：對話裡找不到分鏡）：https://claude.ai/artifact/NiWv19NcCkvD84RHVD7sJT 。新的事寫進去、做完的移到最下面，回覆時附這個連結。
 - 用量（效率手冊 v1.2，2026-12-31）：平均每步超過 25 萬 token、或做完兩三件大事，就提醒 Pai「交接」。
 - 指令輸出用 `tools/q.sh '指令'`（濾掉代理雜訊、最多 120 行，完整的在 /tmp/q.log）；能一次做完的寫成一支腳本。
 - 設計預覽先用程式檢查跑版（symcheck.py、新首頁的 check.py），沒問題才看圖，一次只看一張合成小圖。
