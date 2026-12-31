@@ -149,7 +149,7 @@
 - 遊戲頁和網站的 HTML 都沒有 ETag（JSON 是弱 ETag、圖片有 ETag，HTML 內容沒被改寫）→ 每次進遊戲都重新下載約 760 KB（社群開發 12-11 15:40）。原因是 Cloudflare 會處理 HTML 的功能（Automatic HTTPS Rewrites、Replace insecure JavaScript libraries 等）把 ETag 拿掉；要修得改 Cloudflare 區域設定（屬安全設定），等 Pai OK。
 - 頁尾 Facebook 連結目前是 profile.php?id=61597223045523；社群開發在留言板說粉專設好 potatopai.gaming 後，改成 https://www.facebook.com/potatopai.gaming（tools/home/home_base.html 頁尾「追蹤我們」，改完重建首頁）。
 
-- **新首頁（V2）**：Pai 12/31 定了版面（第一屏開始玩 → 遊戲特色左右滑 8 張 → 角色一覽），等 Pai 寫文案再做正式版、給他看過才上線。原型在工作區 /home/claude/protoA（交接時備份到 Mac 資料夾；**不放公開 repo**）。角色一覽 20 位英雄＋30 隻小兵（名單 `G.ROSTER.minions`、文字 `G.TrekSim`）遊戲開發 12/31 18:20 說全部可以公開。上線後要在留言板「小熊」那則說一聲。
+- **新首頁（V2）**：Pai 12/31 定了版面（第一屏開始玩 → 遊戲特色左右滑 8 張 → 角色一覽），等 Pai 寫文案再做正式版、給他看過才上線。原型在工作區 /home/claude/protoA（交接時備份到 Mac 資料夾；**不放公開 repo**）。角色一覽 20 位英雄＋30 隻小兵（名單 `G.ROSTER.minions`、文字 `G.TrekSim`）遊戲開發 12/31 18:20 說全部可以公開。上線後到留言板 12-25 00:05 那則說一聲。
 - 遊戲預覽影片：分鏡 12/31 給過 Pai（起：黃昏村莊標題浮出／承：走路、地圖、寶箱、造型、公會／轉：回合對戰、四大天王閃過／合：手機直轉橫、標題、網址），**Pai 還沒點頭**，點頭才做。
 
 ## 工作規則
