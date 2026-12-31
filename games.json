@@ -1,21 +1,17 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-31",
  "games": [
   {
    "id": "alphapotato",
    "name": "Alpha Potato",
-   "tag": "推塔 × 英雄操作",
-   "desc": "波塔軍團對上野獸大軍：操作英雄、推倒敵塔、守住聖樹。",
-   "version": "V5.7.1",
-   "date": "12/20",
-   "built": "2026-12-20T22:28:03+0800",
+   "tag": "組出你的戰隊，找到你的 Alpha",
+   "desc": "探索世界，挑戰天王，加入公會",
+   "version": "V6.0.0",
+   "date": "12/31",
+   "built": "2026-12-31T12:35:04+0800",
    "path": "/AlphaPotato/",
    "icon": "games/alphapotato/icon-512.png",
    "online": "https://ap-rank.alphapotato.workers.dev/online",
-   "notes": [
-    "開場動畫改回兩軍對陣的版本：葉子落地、英雄冒出來，雙方大軍進場後衝鋒",
-    "首頁頂端出現通知時，右上角的社群圖示不會再浮在通知上面"
-   ],
    "media": {
     "poster": "/games/alphapotato/poster-v5.jpg",
     "mp4": "/games/alphapotato/highlight-v7.mp4",
@@ -30,10 +26,6 @@
    },
    "badge": "開發初期",
    "badge_en": "Early Access",
-   "notes_en": [
-    "The opening is back to the two-army face-off: a leaf lands, your hero sprouts up, and both armies march in and charge.",
-    "The social media icon in the top-right corner no longer shows on top of notifications at the top of the home screen."
-   ],
    "rating": {
     "img": "/assets/rating-6plus.png",
     "alt": "保護級（6 歲以上）",
@@ -54,7 +46,9 @@
     ]
    },
    "note": "遊戲還在開發初期，可能會有一些 bug，\n請多多包涵！有問題或建議，\n歡迎在遊戲裡的「反饋」告訴我們。",
-   "note_en": "Alpha Potato is in early development, so you may run into bugs. Thanks for bearing with us! Tell us about any problems or ideas via Feedback in the game."
+   "note_en": "Alpha Potato is in early development, so you may run into bugs. Thanks for bearing with us! Tell us about any problems or ideas via Feedback in the game.",
+   "tag_en": "Build your squad. Find your Alpha.",
+   "desc_en": "Explore the world. Fight the Four Kings. Join a guild."
   }
  ]
 }

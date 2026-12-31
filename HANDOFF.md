@@ -1,6 +1,6 @@
 # Potato Pai 網站 — 交接文件
 
-最後更新：2026-12-20 22:40
+最後更新：2026-12-31 13:40
 
 ## 網址（主網址 potatopai.com）
 - **新網站：https://potatopai.com/**（www 自動轉到這裡）；新遊戲網址：https://potatopai.com/AlphaPotato/
@@ -98,6 +98,7 @@
 - 2026-12-18：首頁英文訪客改播英文遊戲介面版預覽影片 highlight-v6en／v6ens（Pai 01:39 在網站管理對話說「好」）。
 - 2026-12-18：**首頁改版上線**（Pai 02:23「OK 整體正式上架」）：Alpha Potato 展示區（怎麼玩、英雄＋技能展示、戰場、公會、桌布）直接併進首頁、捲動後的頂部章節列、背景音樂「落葉午後」＋喇叭開關、首頁「直屏／橫屏」改「直向／橫向」、英文 PC 改 Desktop。實機短片中英文都重錄（拿掉成就橫幅）。
 - 2026-12-18：AlphaPotato main ← release 8396def（**V5.3.6**，頒獎台成績分開、英文地名統一、英文造型商店副標縮短／欄頭全名），commit ecbc14b，只覆蓋 3 個檔案、比對過跟 release 一樣；What's new 換 V5.3.6；首頁預覽影片換 highlight-v7／v7s／v7en／v7ens（排行榜用 V5.3.6 重錄、英文版補回傳說和純銀造型），v6 刪掉。Pai 21:44 在網站管理對話說「換」。
+- 2026-12-31：AlphaPotato main ← release b53f91b（**V6.0.0**，整個遊戲換新：遠征、四大天王、公會），commit 1e08d8e：audio/、prev/ 拿掉，換成 release 的檔案；wrangler.toml 的 command 最後加 `&& mv dist/AlphaPotato/_headers dist/_headers`（擋別的網站嵌遊戲）。網站 games.json 的 tag、desc（＋英文）換新、拿掉 notes（沒有更新說明就不顯示「更新內容」鈕）、icon-512 換新；og:image 換成 /AlphaPotato/share.jpg；搬家頁拿掉存檔碼的句子。
 - 2026-12-20：AlphaPotato main ← release 645503c（**V5.7.1**，開場動畫改回兩軍對陣版、首頁通知不再被社群圖示蓋住），只覆蓋 3 個檔案、比對過跟 release 一樣；What's new 換 V5.7.1。**Pai 22:34 說遊戲開發那邊說過「上架」就不用再問網站管理**：之後新版遊戲上架，Pai 在遊戲開發對話說 OK、留言板寫明，網站管理檢查過就直接部署、事後回報。
 - 2026-12-19：AlphaPotato main ← release 3a488ec（**V5.7**＝V5.6 面板動畫、陣亡鏡頭、小兵散開＋V5.7 打擊感與音效全面重做），覆蓋 index.html、version.json、game.json，**新增 audio/sfx1.mp3（新音效庫）、CREDITS.txt（素材授權，Oculus Audio Pack 是 CC BY 4.0 要標示來源）**，比對過跟 release 一樣；What's new 換 V5.7（game.json 的 7 條）。Pai 22:24 在網站管理對話說「上架」。
 - 2026-12-19：首頁改版（Pai 18:14 在網站管理對話說「好 上線」）：① 標題下加「懷舊像素遊戲工作室／Retro Pixel Game Studio」（.studio，上下留空間），標語改「免下載 · 跨平台 · 隨時玩」② 標題波浪改成一個字接一個字跳起來：60 格平滑弧線、跳 2 格高、落地小彈，2.2 秒一輪、字和字差 0.07 秒（Pai 不要「蠕動感」，要「一個接一個跳」）③ 標題光影：螢火蟲、光葉、滑鼠（手機點畫面）會照亮附近的字（字面暖光、立體邊亮起來，4 段亮度；亮光子程式提供 window.__ppLights）＋標題後面淡淡的光束（樹的像素大小）。第一版的像素飛入、斜光掃過、星芒 Pai 說像 2007 PowerPoint，已拿掉 ④「開始玩」：像素選取框一縮一放、金光呼吸、光澤掃過、箭頭往前推（.go 包在外面、按鈕本身 .fx；卡片、頂部列、結尾、更新內容視窗都套），手機上開始玩獨佔一行、更新內容改文字連結 ⑤ 長的說明字 12 → 16px（怎麼玩、英雄介紹、技能、被動、公會、卡片說明、更新內容清單）。

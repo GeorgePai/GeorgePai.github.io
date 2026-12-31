@@ -127,7 +127,7 @@ footer{text-align:center;color:#5f5b52;font-size:13px}
         location.href = NEW_ORIGIN + "/move/#" + payload;
       } catch (e) {
         btn.disabled = false; btn.textContent = "一鍵搬家";
-        const n2 = document.createElement("p"); n2.className = "note"; n2.textContent = "打包失敗，請重新整理再試一次。也可以在遊戲的「帳號」用存檔碼搬家。"; panel.appendChild(n2);
+        const n2 = document.createElement("p"); n2.className = "note"; n2.textContent = "打包失敗，請重新整理再試一次。"; panel.appendChild(n2);
       }
     };
   }
@@ -145,8 +145,7 @@ footer{text-align:center;color:#5f5b52;font-size:13px}
   }
   function failPage(msg) {
     show(`<h1>讀不到搬家資料</h1><p>${esc(msg)}</p>
-      <div class="actions two"><a class="btn sub" href="${OLD_ORIGIN}/move/">回舊網址重搬</a><a class="btn main" href="${GAME_PATH}">直接開始玩</a></div>
-      <p class="small">也可以在遊戲的「帳號」用存檔碼搬家。</p>`);
+      <div class="actions two"><a class="btn sub" href="${OLD_ORIGIN}/move/">回舊網址重搬</a><a class="btn main" href="${GAME_PATH}">直接開始玩</a></div>`);
   }
   async function newPage() {
     const hash = location.hash.slice(1);
@@ -158,7 +157,7 @@ footer{text-align:center;color:#5f5b52;font-size:13px}
     }
     history.replaceState(null, "", location.pathname);   // 存檔資料不留在網址列和歷史紀錄
     let p;
-    try { p = await decode(hash); } catch (e) { failPage(e && e.message === "nodecomp" ? "這個瀏覽器太舊，無法解開搬家資料。請更新瀏覽器，或用存檔碼搬家。" : "搬家資料不完整，可能是連結被截斷了。"); return; }
+    try { p = await decode(hash); } catch (e) { failPage(e && e.message === "nodecomp" ? "這個瀏覽器太舊，無法解開搬家資料。請更新瀏覽器再試一次。" : "搬家資料不完整，可能是連結被截斷了。"); return; }
     const d = p && p.v === 1 && p.d && typeof p.d === "object" ? p.d : null;
     if (!d || typeof d.ap_team !== "string") { failPage("搬家資料裡沒有遊戲進度。"); return; }
     const keys = Object.keys(d).filter(KEY_OK), has = !!ls.get("ap_team");

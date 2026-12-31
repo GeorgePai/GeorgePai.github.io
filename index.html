@@ -12,7 +12,7 @@ document.documentElement.lang=l==="en"?"en":"zh-Hant";})();</script>
 <meta name="description" content="Potato Pai：免下載的像素網頁遊戲，手機直拿、橫拿或用電腦都能玩。">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:title" content="Potato Pai">
-<meta property="og:image" content="https://potatopai.com/games/alphapotato/poster-v5.jpg">
+<meta property="og:image" content="https://potatopai.com/AlphaPotato/share.jpg">
 <link rel="alternate" hreflang="zh-Hant" href="https://potatopai.com/?lang=zh">
 <link rel="alternate" hreflang="en" href="https://potatopai.com/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://potatopai.com/">
@@ -607,7 +607,7 @@ function card(g, i){
     <div class="ka-info">
       <h2 class="ka-logo"><span class="sr">${esc(g.name)}</span>${LOGOS[g.id] || `<span style="font-size:36px;color:#fff">${esc(g.name)}</span>`}</h2>
       <div class="ka-meta"><span data-on="${i}" hidden></span><i class="sep" data-on-sep="${i}" hidden></i><span>${esc(g.version)}</span>${g.badge ? `<i class="sep"></i><span class="ka-tag">${L2(esc(g.badge), esc(g.badge_en || g.badge))}</span>` : ""}</div>
-      <div class="ka-btns"><span class="go"><a class="ka-play fx" data-game href="${esc(g.path)}">${play}${L2("開始玩", "Play")}</a></span><button class="ka-more" type="button" data-notes="${i}">${L2("更新內容", "What's new")}</button></div>
+      <div class="ka-btns"><span class="go"><a class="ka-play fx" data-game href="${esc(g.path)}">${play}${L2("開始玩", "Play")}</a></span>${(g.notes || []).length ? `<button class="ka-more" type="button" data-notes="${i}">${L2("更新內容", "What's new")}</button>` : ""}</div>
       ${g.lang_note_en && !g.rating ? `<p class="ka-note" data-l="en">${esc(g.lang_note_en)}</p>` : ""}
     </div>
     ${g.note ? `<p class="ka-note">${L2(segs(g.note), segs(g.note_en || g.note))}</p>` : ""}
