@@ -219,8 +219,11 @@ img{display:block;max-width:100%}
 .dhead h3{margin:0;font-weight:normal;font-size:24px;line-height:1.3;color:var(--g2)}
 .dhead p{margin:6px 0 0;color:var(--cream)}
 .view{aspect-ratio:356/232}
-.ppc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ppc[hidden]{display:none}
+.ppc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ppc[hidden]{display:none!important}
 .view video,.view .ppc{--c:10px;width:100%;height:100%;object-fit:cover;display:block;background:#0d0b14}
+.view .ldt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;padding:9px 18px;font-size:12px;line-height:14px;white-space:nowrap;color:var(--g2);background:rgba(13,11,20,.86);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
+.view.ldg .ldt{display:block}.ldt b{font-weight:400;margin-right:2px}.ldt i{font-style:normal;animation:ldt 1.2s steps(1) infinite}.ldt i:nth-of-type(2){animation-delay:.3s}.ldt i:nth-of-type(3){animation-delay:.6s}
+@keyframes ldt{0%{opacity:.2}25%{opacity:1}75%{opacity:.2}}
 .view .cap{position:absolute;left:10px;top:9px;padding:5px 12px 5px;font-size:12px;line-height:14px;color:var(--g2);background:rgba(13,11,20,.78);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}
 .sks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sks li{--c:8px;position:relative;display:flex;gap:12px;align-items:center;padding:12px 14px;background:rgba(13,11,20,.5);cursor:pointer}
@@ -299,7 +302,7 @@ img{display:block;max-width:100%}
 @keyframes tw{0%,100%{opacity:.55;transform:rotate(45deg) scale(.8)}50%{opacity:1;transform:rotate(45deg) scale(1.15)}}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
 @media (max-width:359px){.go .ln{display:none}}
-@media (prefers-reduced-motion:reduce){.bw,.btn::after,.btn svg,.go .ln::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.ldt i,.bw,.btn::after,.btn svg,.go .ln::after{animation:none}}
 
 @media (min-width:900px){
   .top{padding:18px 32px}
@@ -384,7 +387,7 @@ img{display:block;max-width:100%}
     <div class="dlist"></div>
     <div class="dcard fr"><i class="bgd"></i>
       <div class="dhead"><div class="port"><img alt=""></div><div><h3></h3><p class="ph"></p></div></div>
-      <div class="view"><video muted loop playsinline preload="none"></video><span class="cap"></span></div>
+      <div class="view"><video muted loop playsinline preload="none"></video><span class="cap"></span><span class="ldt"><b>載入中</b><i>.</i><i>.</i><i>.</i></span></div>
       <ul class="sks"></ul>
     </div>
   </div>
@@ -454,7 +457,12 @@ T.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});D.for
 const rich=t=>t.replace(/\{([rgbo]):([^}]*)\}/g,'<em class="c$1">$2</em>').replace(/\{([^}]*)\}/g,'<em>$1</em>');
 const sun='<svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="#ecca88"><path d="M3 0h1v1H3zM0 3h1v1H0zM6 3h1v1H6zM3 6h1v1H3zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5zM2 2h3v3H2z"/></svg>';
 const sword='<svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="#ecca88"><path d="M5 0h2v1H5zM4 1h2v1H4zM3 2h2v1H3zM2 3h2v1H2zM1 3h1v3H1zM0 5h1v2H0zM2 5h1v1H2z"/></svg>';
-function play(name,v){C.textContent=name;V.poster=P+v+'_p.jpg';PP.play(V,P+v+'.mp4')}
+// 載入中：等超過 0.4 秒才出現，一開始播就收掉；播到一半卡住也一樣。第一支播起來以後，先把這個角色的其他技能抓好，點了馬上播
+const W=V.parentNode,pre={},sv=!!(navigator.connection||{}).saveData;let pn=0,lt=0;
+const busy=on=>{clearTimeout(lt);if(on)lt=setTimeout(()=>W.classList.add('ldg'),400);else if(W.classList.contains('ldg'))W.classList.remove('ldg')};
+V.addEventListener('waiting',()=>busy(1));['playing','timeupdate'].forEach(e=>V.addEventListener(e,()=>{if(!V.paused&&V.readyState>2)busy(0)}));
+const warm=async(c,my)=>{if(sv||!c||!c.sk)return;for(const sk of c.sk){const v=lang&&sk.ve||sk.v;if(my!==pn)return;if(v in pre)continue;pre[v]='';try{const r=await fetch(P+v+'.mp4',{priority:'low'});if(!r.ok)throw 0;pre[v]=URL.createObjectURL(await r.blob())}catch(e){delete pre[v]}}};
+function play(name,v){const my=++pn,c=cur;C.textContent=name;busy(0);busy(1);V.poster=P+v+'_p.jpg';PP.play(V,pre[v]||P+v+'.mp4').then(ok=>{if(my!==pn||ok===null)return;busy(0);if(ok){if(!pre[v]&&!(v in pre))pre[v]='';warm(c,my)}})}
 function row(html,on,fn){const li=document.createElement('li');li.innerHTML=html;if(fn)li.onclick=()=>{[...K.children].forEach(e=>e.classList.remove('on'));li.classList.add('on');fn()};else li.className='pv';K.appendChild(li);return li}
 function pick(c,btn){cur=c;[...L.children].forEach(b=>b.classList.toggle('on',b===btn));btn.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
  $('.port img').src=P+c.k+'_idle2.webp';$('.dhead h3').textContent=c.n[lang];$('.dhead p').textContent=c.i[lang];K.innerHTML='';
@@ -463,7 +471,7 @@ function pick(c,btn){cur=c;[...L.children].forEach(b=>b.classList.toggle('on',b=
  else{row(`<span class="ic">${sword}</span><div><b>能力</b><span>${rich(c.ab[lang])}</span></div>`,0,()=>play(c.n[lang],lang&&c.ve||c.v));K.children[0].click()}}
 function list(){L.innerHTML='';D[tab].forEach((c,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="${P+c.k}_f.webp" alt="${c.n[lang]}" loading="lazy">`;b.onclick=()=>pick(c,b);L.appendChild(b)});pick(D[tab][0],L.children[0])}
 document.querySelectorAll('.dtabs button').forEach(b=>b.onclick=()=>{if(!D)return;tab=b.dataset.t;document.querySelectorAll('.dtabs button').forEach(x=>x.classList.toggle('on',x===b));list()});
-new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fetch(P+'dex.json?v=2').then(r=>r.json()).then(j=>{D=j;list()})},{rootMargin:'600px'}).observe($('.dex'))})();
+new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fetch(P+'dex.json?v=3').then(r=>r.json()).then(j=>{D=j;list()})},{rootMargin:'600px'}).observe($('.dex'))})();
 </script>
 <script>
 // 第一屏的預覽影片：看得到才播、靜音循環；只有省流量模式才留封面加播放鈕（播放方式見 PP）

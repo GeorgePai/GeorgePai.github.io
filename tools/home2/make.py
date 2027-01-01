@@ -12,7 +12,7 @@ head=f'''<meta charset="utf-8">
 {lang}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Potato Pai</title>
-<meta name="description" content="Alpha Potato：回合制RPG × 探索冒險。超豐富的角色種類，打造你的 Alpha 戰隊。" data-en="Alpha Potato: a turn-based RPG of exploration. Build your Alpha squad from a huge cast of characters.">
+<meta name="description" content="Alpha Potato：回合制RPG × 探索冒險。超豐富的角色種類，打造你的 Alpha 戰隊。" data-en="Alpha Potato is a turn-based RPG with a world to explore. Build your Alpha squad from a huge cast of characters.">
 <meta name="theme-color" content="#0d0b14">
 <meta property="og:title" content="Potato Pai">
 <meta property="og:image" content="https://potatopai.com/AlphaPotato/share.jpg">
@@ -56,7 +56,7 @@ s=s.replace('<a class="btn" href="#">',f'<a class="btn" {game}>').replace('</svg
 # ---- 特色 ----
 sub('<h2>遊戲特色</h2>','<h2>'+L('遊戲特色','Features')+'</h2>'); sub('<h2>角色一覽</h2>','<h2>'+L('角色一覽','Characters')+'</h2>')
 sub('aria-label="上一張"','aria-label="上一張" data-aria-en="Previous"'); sub('aria-label="下一張"','aria-label="下一張" data-aria-en="Next"'); sub('aria-label="關閉"','aria-label="關閉" data-aria-en="Close"')
-F=[('探索世界','Explore the World'),('回合對戰','Turn-Based Battles'),('挑戰四大天王','Fight the Four Kings'),('開寶箱免課金，|抽傳說英雄','Free chests.| Legendary heroes.'),('豐富的角色造型','Plenty of Skins'),('多人公會','Guilds'),('多人排行榜','Leaderboards'),('直向橫向|都能玩','Portrait or Landscape')]
+F=[('探索世界','Explore the World'),('回合對戰','Turn-Based Battles'),('挑戰四大天王','Fight the Four Kings'),('開寶箱免課金，|抽傳說英雄','Free Chests, |Legendary Heroes'),('豐富的角色造型','Tons of Skins'),('多人公會','Guilds'),('多人排行榜','Leaderboards'),('直向橫向|都能玩','Portrait or Landscape')]
 nb=lambda t:''.join(f'<span class="nb">{q.strip()}</span>'+(' ' if re.match('[A-Z]',q.strip()) else '') for q in t.split('|')).strip()
 for z,e in F: sub(f'<h3>{nb(z)}</h3>',f'<h3>{L(nb(z),nb(e))}</h3>')
 for z,e in (('探索世界','Explore the World'),('回合對戰','Turn-Based Battles'),('挑戰四大天王','Fight the Four Kings'),('寶箱','Chests'),('造型','Skins'),('多人公會','Guilds'),('多人排行榜','Leaderboards'),('直向橫向都能玩','Portrait or Landscape')): sub(f'aria-label="{z}"',f'aria-label="{z}" data-aria-en="{e}"')
@@ -73,7 +73,8 @@ if 'H_home' in EN and 'm_home' in EN: s=re.sub(r'<img src="a/f/([Hm])_home\.jpg"
 sub('data-t="h">英雄<','data-t="h">'+L('英雄','Heroes')+'<'); sub('data-t="m">小兵<','data-t="m">'+L('小兵','Minions')+'<')
 sub("P='a/dex/',lang=0;","P='a/dex/';let lang=document.documentElement.lang==='en'?1:0;"); sub('<b>特性</b>',"<b>${['特性','Trait'][lang]}</b>"); sub('<b>能力</b>',"<b>${['能力','Ability'][lang]}</b>")
 sub("btn.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});","if(btn.offsetParent)L.scrollTo({left:btn.offsetLeft+btn.offsetWidth/2-L.clientWidth/2,behavior:'smooth'});")
-sub("new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fetch(P+'dex.json?v=2')","addEventListener('pp-lang',()=>{lang=document.documentElement.lang==='en'?1:0;if(D){[...L.children].forEach((b,i)=>b.firstChild.alt=D[tab][i].n[lang]);const i=D[tab].indexOf(cur);pick(cur,L.children[i<0?0:i])}});\nnew IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fetch(P+'dex.json?v=2')")
+sub("new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fetch(P+'dex.json?v=3')","addEventListener('pp-lang',()=>{lang=document.documentElement.lang==='en'?1:0;if(D){[...L.children].forEach((b,i)=>b.firstChild.alt=D[tab][i].n[lang]);const i=D[tab].indexOf(cur);pick(cur,L.children[i<0?0:i])}});\nnew IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fetch(P+'dex.json?v=3')")
+sub('<b>載入中</b>','<b>'+L('載入中','Loading')+'</b>')
 # ---- 頁尾 ----
 fl=re.search(r'<nav class="fl".*?</nav>',hb,re.S).group(0); fl=fl.replace(' aria-labelledby="flH"',' aria-label="追蹤我們" data-aria-en="Follow us"').replace('<span class="fl-i">','<i>').replace('"></span><span>','"></i><span>').replace('/assets/',AS)
 r=g['rating']; dot='<span aria-hidden="true">·</span>'
@@ -81,11 +82,11 @@ rate=f'<div class="rt"><img src="{r["img"].replace("/assets/",AS)}" width="45" h
 until=re.search(r'data-until="([^"]+)"',hb).group(1); u=lambda p:p if live else 'https://potatopai.com'+p
 copy=re.search(r'<svg class="copy".*?</svg>',hb,re.S).group(0)
 foot=f'''<footer class="foot">
-  <div class="ntc" id="notice" data-until="{until}"><b>{L("公告","Notice")}</b>{L("12/31 隱私權政策更新","Dec 31: Privacy Policy updated")}<a href="{u("/privacy/")}">{L("看內容","Read it")}</a></div>
+  <div class="ntc" id="notice" data-until="{until}"><b>{L("公告","Notice")}</b>{L("12/31 隱私權政策更新","Privacy Policy updated Dec 31")}<a href="{u("/privacy/")}">{L("看內容","View")}</a></div>
   <p>{L("追蹤我們","Follow us")}</p>
   {fl}
   {rate}
-  <p class="min">{L("未滿 18 歲請由家長或法定代理人閱讀、瞭解並同意使用條款後再使用；條款修改時亦同。","Under 18: a parent or legal guardian must read, understand and agree to the Terms of Use first, and again when they change.")}</p>
+  <p class="min">{L("未滿 18 歲請由家長或法定代理人閱讀、瞭解並同意使用條款後再使用；條款修改時亦同。","If you're under 18, a parent or legal guardian must read, understand and agree to the Terms of Use before you play, and again whenever they change.")}</p>
   <nav><a href="{u("/terms/")}">{L("使用條款","Terms of Use")}</a><a href="{u("/refund/")}">{L("退款規則","Refund Policy")}</a><a href="{u("/privacy/")}">{L("隱私權政策","Privacy Policy")}</a><a href="mailto:potatopai.0930@gmail.com">{L("聯絡我們","Contact")} <span class="nw">potatopai.0930@gmail.com</span></a></nav>
   <div class="meta"><span>{copy}<span class="sr">©</span>2026 Potato Pai</span><span id="on" hidden>{L("在線 ","")}<b style="font-weight:normal"></b>{L(" 人"," online")}</span><span id="vw" hidden>{L("瀏覽 ","")}<b style="font-weight:normal"></b>{L(" 次"," views")}</span></div>
 </footer>'''
@@ -125,6 +126,9 @@ for f in sorted(used):
     src=f'/home/claude/v2/en/{f[5:]}' if f.startswith('f/en_') else '/home/claude/v2/'+f if f.startswith('preview-en') else P+'a/'+f
     assert os.path.exists(src),src; shutil.copy(src,dst+f)
 shutil.copytree(P+'a/dex',dst+'dex',dirs_exist_ok=True)
+# 角色介紹的英文修正（en_fix.json：遊戲原文 → 改寫）。遊戲那邊改好以後就會對不上，自動不套用
+def fixen(o): return [fixen(x) for x in o] if isinstance(o,list) else {k:fixen(x) for k,x in o.items()} if isinstance(o,dict) else FX.pop(o,o) if isinstance(o,str) else o
+FX=json.load(open(R+'tools/home2/en_fix.json')); DX=fixen(json.load(open(dst+'dex/dex.json'))); json.dump(DX,open(dst+'dex/dex.json','w'),ensure_ascii=False,separators=(',',':')); print('英文修正沒用到的',list(FX)[:5])
 if not live:
     for f in ('cubic11.woff2','icon-32.png','icon-192.png','icon-180.png','rating-6plus.png','social/youtube.svg','social/instagram.png','social/threads.svg','social/tiktok.png','social/facebook.svg'): os.makedirs(os.path.dirname(f'{out}/assets/{f}'),exist_ok=True); shutil.copy(R+'assets/'+f,f'{out}/assets/{f}')
 print('完成',len(s),sorted(used)); print('沒換到的',re.findall(r'.{30}@@.{30}',s)[:3], re.findall(r'["\'(]a/[\w/.-]+',s)[:5])
@@ -138,7 +142,7 @@ if not live:   # 私人預覽頁一次只能放 256 個檔案：角色的小圖�
     shutil.rmtree(dx)
     def r1(a,b_):
         global s; assert a in s,a; s=s.replace(a,b_)
-    r1("V.poster=P+v+'_p.jpg';PP.play(V,P+v+'.mp4')","const c=cur;(Q[c.k]=Q[c.k]||fetch('h/x/'+c.k+'.json').then(r=>r.json())).then(j=>{if(c!==cur)return;V.poster=j[v][0];PP.play(V,j[v][1])})")
-    r1("fetch(P+'dex.json?v=2').then(r=>r.json()).then(j=>{D=j;list()})","fetch('h/x/base.json').then(r=>r.json()).then(j=>{I=j.t;D=j.d;list()})")
+    r1("V.poster=P+v+'_p.jpg';PP.play(V,pre[v]||P+v+'.mp4')","(Q[c.k]=Q[c.k]||fetch('h/x/'+c.k+'.json').then(r=>r.json())).then(j=>{if(c!==cur)return null;V.poster=j[v][0];return PP.play(V,j[v][1])})")
+    r1("fetch(P+'dex.json?v=3').then(r=>r.json()).then(j=>{D=j;list()})","fetch('h/x/base.json').then(r=>r.json()).then(j=>{I=j.t;D=j.d;list()})")
     r1("let D=null,tab='h',cur=null;","let D=null,tab='h',cur=null,I={};const Q={};"); r1("$('.port img').src=P+c.k+'_idle2.webp'","$('.port img').src=I[c.k+'_idle2.webp']"); r1('<img src="${P+sk.ic}"','<img src="${I[sk.ic]}"'); r1('<img src="${P+c.k}_f.webp"','<img src="${I[c.k+\'_f.webp\']}"')
     open(f'{out}/index.html','w').write(s)
