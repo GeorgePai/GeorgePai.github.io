@@ -19,9 +19,9 @@ head=f'''<meta charset="utf-8">
 <link rel="alternate" hreflang="zh-Hant" href="https://potatopai.com/?lang=zh">
 <link rel="alternate" hreflang="en" href="https://potatopai.com/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://potatopai.com/">
-<link rel="icon" type="image/png" sizes="32x32" href="{AS}icon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="{AS}icon-192.png?v=2">
-<link rel="apple-touch-icon" href="{AS}icon-180.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="{AS}icon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="{AS}icon-192.png?v=3">
+<link rel="apple-touch-icon" href="{AS}icon-180.png?v=3">
 <link rel="preload" href="{AS}cubic11.woff2" as="font" type="font/woff2" crossorigin>
 '''
 i=s.index('<style>'); s='<!doctype html>\n<html lang="zh-Hant">\n<head>\n'+head+s[i:]
