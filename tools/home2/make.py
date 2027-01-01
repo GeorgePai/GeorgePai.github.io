@@ -138,7 +138,7 @@ if not live:   # 私人預覽頁一次只能放 256 個檔案：角色的小圖�
     shutil.rmtree(dx)
     def r1(a,b_):
         global s; assert a in s,a; s=s.replace(a,b_)
-    r1("V.poster=P+v+'_p.jpg';V.src=P+v+'.mp4';V.play().catch(()=>{})","const c=cur;(Q[c.k]=Q[c.k]||fetch('h/x/'+c.k+'.json').then(r=>r.json())).then(j=>{if(c!==cur)return;V.poster=j[v][0];V.src=j[v][1];V.play().catch(()=>{})})")
+    r1("V.poster=P+v+'_p.jpg';PP.play(V,P+v+'.mp4')","const c=cur;(Q[c.k]=Q[c.k]||fetch('h/x/'+c.k+'.json').then(r=>r.json())).then(j=>{if(c!==cur)return;V.poster=j[v][0];PP.play(V,j[v][1])})")
     r1("fetch(P+'dex.json?v=2').then(r=>r.json()).then(j=>{D=j;list()})","fetch('h/x/base.json').then(r=>r.json()).then(j=>{I=j.t;D=j.d;list()})")
     r1("let D=null,tab='h',cur=null;","let D=null,tab='h',cur=null,I={};const Q={};"); r1("$('.port img').src=P+c.k+'_idle2.webp'","$('.port img').src=I[c.k+'_idle2.webp']"); r1('<img src="${P+sk.ic}"','<img src="${I[sk.ic]}"'); r1('<img src="${P+c.k}_f.webp"','<img src="${I[c.k+\'_f.webp\']}"')
     open(f'{out}/index.html','w').write(s)

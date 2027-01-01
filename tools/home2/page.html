@@ -94,7 +94,7 @@ img{display:block;max-width:100%}
 .fr::before{content:"";position:absolute;inset:26px;z-index:-1;box-shadow:0 12px 44px 22px rgba(0,0,0,.5)}
 .fr>.ct,.sc.fr>picture,.sc.fr>.kgrid,.sc.fr>.dev{--c:15px;display:block;width:100%;height:100%;overflow:hidden}
 .pvb .ct{position:relative}
-.fr>.ct,.sc.fr>picture,.sc.fr>.kgrid,.sc.fr>.dev,.bgd,.dlist button img,.port img,.view video,.sks li{clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.fr>.ct,.sc.fr>picture,.sc.fr>.kgrid,.sc.fr>.dev,.bgd,.dlist button img,.port img,.view video,.view .ppc,.sks li{clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
 /* 遊戲特色 */
 .feat{padding:72px 16px 64px;display:grid;gap:30px;max-width:1280px;margin:0 auto}
 .ph .nb{display:inline-block;white-space:nowrap}
@@ -219,7 +219,8 @@ img{display:block;max-width:100%}
 .dhead h3{margin:0;font-weight:normal;font-size:24px;line-height:1.3;color:var(--g2)}
 .dhead p{margin:6px 0 0;color:var(--cream)}
 .view{aspect-ratio:356/232}
-.view video{--c:10px;width:100%;height:100%;object-fit:cover;display:block;background:#0d0b14}
+.ppc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ppc[hidden]{display:none}
+.view video,.view .ppc{--c:10px;width:100%;height:100%;object-fit:cover;display:block;background:#0d0b14}
 .view .cap{position:absolute;left:10px;top:9px;padding:5px 12px 5px;font-size:12px;line-height:14px;color:var(--g2);background:rgba(13,11,20,.78);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}
 .sks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sks li{--c:8px;position:relative;display:flex;gap:12px;align-items:center;padding:12px 14px;background:rgba(13,11,20,.5);cursor:pointer}
@@ -399,6 +400,47 @@ img{display:block;max-width:100%}
 </footer>
 <div class="lb" hidden><div class="lbin fr"><span class="ct"><video src="a/preview.mp4" poster="a/preview.jpg" controls playsinline preload="none"></video></span></div><button class="lbx" type="button" aria-label="關閉"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h1v1H0zM1 1h1v1H1zM2 2h3v3H2zM5 1h1v1H5zM6 0h1v1H6zM1 5h1v1H1zM0 6h1v1H0zM5 5h1v1H5zM6 6h1v1H6z"/></svg></button></div>
 <script>
+// 靜音影片自動播放。手機開低耗電模式、或某些 App 內建瀏覽器會擋影片自動播放：這時改用 VideoDecoder 解同一個 mp4，一格一格畫在 canvas 上，不用使用者點
+// PP.play(影片元素, 網址) → true＝在播、false＝播不了（太舊的手機，留封面）、null＝播之前就被暫停；PP.pause(影片元素)
+const PP=(()=>{let no=false;const S=new WeakMap();
+function demux(b){const D=new DataView(b.buffer),nm=a=>String.fromCharCode(b[a],b[a+1],b[a+2],b[a+3]),U=a=>D.getUint32(a);
+ const kid=(a,e,n)=>{for(;a+8<=e;){const z=U(a);if(z<8)break;if(nm(a+4)===n)return[a+8,a+z];a+=z}},dig=(r,...n)=>{for(const k of n)r=r&&kid(r[0],r[1],k);return r};
+ const mv=kid(0,b.length,'moov');let t=null;for(let a=mv[0];a+8<=mv[1];a+=U(a))if(nm(a+4)==='trak'){const r=[a+8,a+U(a)],h=dig(r,'mdia','hdlr');if(nm(h[0]+8)==='vide'){t=r;break}}
+ const mh=dig(t,'mdia','mdhd')[0],ts=b[mh]?U(mh+20):U(mh+12),st=dig(t,'mdia','minf','stbl'),B=n=>{const r=kid(st[0],st[1],n);return r&&r[0]};
+ const e=B('stsd')+8,w=D.getUint16(e+32),h=D.getUint16(e+34),ac=kid(e+86,e+U(e),'avcC'),av=b.slice(ac[0],ac[1]),codec='avc1.'+[1,2,3].map(i=>av[i].toString(16).padStart(2,'0')).join('');
+ const q=[],sz=B('stsz'),n=U(sz+8),fx=U(sz+4);for(let i=0;i<n;i++)q.push({z:fx||U(sz+12+i*4)});
+ let a=B('stts'),i=0,t0=0;for(let k=0,c=U(a+4);k<c;k++)for(let j=U(a+8+k*8),d=U(a+12+k*8);j--;){q[i++].t=t0;t0+=d}
+ if(a=B('ctts')){i=0;for(let k=0,c=U(a+4);k<c;k++)for(let j=U(a+8+k*8),d=D.getInt32(a+12+k*8);j--;)q[i++].t+=d}
+ if(a=B('stss'))for(let k=0,c=U(a+4);k<c;k++)q[U(a+8+k*4)-1].k=1;else q.forEach(x=>x.k=1);
+ const sc=B('stsc'),sn=U(sc+4),co=B('stco');i=0;for(let c=0,m=U(co+4),r=0;c<m;c++){while(r+1<sn&&U(sc+8+(r+1)*12)<=c+1)r++;let o=U(co+8+c*4);for(let j=U(sc+12+r*12);j--&&i<n;i++){q[i].o=o;o+=q[i].z}}
+ const mn=Math.min(...q.map(x=>x.t));q.forEach(x=>x.t=Math.round((x.t-mn)*1e6/ts));return{q,w,h,dur:Math.round(t0*1e6/ts),cfg:{codec,description:av,codedWidth:w,codedHeight:h}}}
+const kid0=(b,e)=>{const D=new DataView(b.buffer);for(let a=0;a+8<=e;){const z=D.getUint32(a);if(z<8)return;if(D.getUint32(a+4)===0x6d6f6f76)return[a,a+z];a+=z}};
+function canvas(v){const c=document.createElement('canvas'),x=c.getContext('2d',{alpha:false});c.className='ppc';c.hidden=true;v.after(c);
+ let url='',id=0,m=null,b=null,have=0,dec=null,i=0,base=0,fr=[],t0=-1,on=false,vis=true,raf=0,bad=0,done=null;
+ const drop=()=>{fr.forEach(f=>f.close());fr=[];if(dec&&dec.state!=='closed')dec.close();dec=null;i=0;base=0;t0=-1};
+ const end=ok=>{if(done){done(ok);done=null}};
+ const open=()=>{const d=dec=new VideoDecoder({output:f=>{d===dec?fr.push(f):f.close()},error:()=>{if(d!==dec)return;drop();if(++bad>3){m=null;c.hidden=true;end(false)}}});d.configure(m.cfg)};
+ function tick(now){raf=0;if(!on||!vis)return;raf=requestAnimationFrame(tick);if(!m)return;
+  try{if(!dec)open();while(fr.length<4&&dec&&dec.decodeQueueSize<4){const s=m.q[i];if(s.o+s.z>have)break;dec.decode(new EncodedVideoChunk({type:s.k?'key':'delta',timestamp:base+s.t,data:b.subarray(s.o,s.o+s.z)}));if(++i===m.q.length){i=0;base+=m.dur}}}catch(e){drop();if(++bad>3){m=null;end(false)}return}
+  if(!fr.length)return;now*=1e3;if(t0<0||now-t0-fr[0].timestamp>25e4)t0=now-fr[0].timestamp;let f=null;while(fr.length&&fr[0].timestamp<=now-t0+4e3){if(f)f.close();f=fr.shift()}
+  if(f){if(c.width!==m.w||c.height!==m.h){c.width=m.w;c.height=m.h}x.drawImage(f,0,0,m.w,m.h);f.close();c.hidden=false;bad=0;end(true)}}
+ const run=()=>{if(on&&vis&&!raf)raf=requestAnimationFrame(tick)};
+ new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;run()}).observe(v);
+ async function load(u){const k=++id;url=u;drop();m=null;have=0;c.hidden=true;try{const r=await fetch(u),n=+r.headers.get('content-length');if(!r.ok)throw 0;
+   if(r.body&&n){b=new Uint8Array(n);const g=r.body.getReader();for(;;){const{done:z,value:y}=await g.read();if(k!==id){g.cancel();return}if(z)break;if(have+y.length>b.length){const w=new Uint8Array(have+y.length);w.set(b);b=w}b.set(y,have);have+=y.length;
+     if(!m&&have>40){const q=kid0(b,have);if(q&&q[1]<=have)m=demux(b)}}}
+   else{b=new Uint8Array(await r.arrayBuffer());if(k!==id)return;have=b.length;m=demux(b)}}catch(e){if(k===id){url='';end(false)}}}
+ return{play(u){on=true;bad=0;if(u!==url)load(u);run();return c.hidden||u!==url?new Promise(r=>{end(null);done=r}):Promise.resolve(true)},pause(){on=false;end(null)}}}
+const cv=v=>{let s=S.get(v);if(!s)S.set(v,s=canvas(v));return s};
+const VD=()=>!!window.VideoDecoder;
+function soft(v,u){if(!VD())return Promise.resolve(false);if(v.getAttribute('src')){v.removeAttribute('src');v.load()}return cv(v).play(u)}
+return{play(v,u){if(no&&VD())return soft(v,u);v.muted=true;if(v.getAttribute('src')!==u)v.src=u;const mine=v.ppn=(v.ppn||0)+1;
+  return new Promise(r=>{let w=0,sw=false;const fin=x=>{clearTimeout(w);if(!sw)r(x)},alt=()=>{clearTimeout(w);if(sw)return;if(v.ppn!==mine)return r(null);sw=true;soft(v,u).then(r)};
+   if(VD())w=setTimeout(()=>{if(v.ppn===mine&&v.readyState===0){no=true;alt()}},6000);
+   v.play().then(()=>fin(true),e=>{if(v.ppn!==mine||e.name==='AbortError')return fin(null);if(e.name==='NotAllowedError')no=true;alt()})})},
+ pause(v){v.ppn=(v.ppn||0)+1;v.pause();if(S.has(v))S.get(v).pause()}}})();
+</script>
+<script>
 // 左右滑：找最靠中間的那張當目前這張，換背景、圓點、箭頭
 (()=>{const T=document.querySelector('.trk'),S=[...T.children],D=[...document.querySelectorAll('.dots button')],B=[...document.querySelectorAll('.bgs i')],sec=document.querySelector('.feats'),L=document.querySelector('.arw.l'),R=document.querySelector('.arw.r');let cur=0;
 function upd(){const m=T.scrollLeft+T.clientWidth/2;let k=0,bd=1e9;S.forEach((e,i)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-m);if(d<bd){bd=d;k=i}});if(k===cur)return;cur=k;
@@ -412,7 +454,7 @@ T.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});D.for
 const rich=t=>t.replace(/\{([rgbo]):([^}]*)\}/g,'<em class="c$1">$2</em>').replace(/\{([^}]*)\}/g,'<em>$1</em>');
 const sun='<svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="#ecca88"><path d="M3 0h1v1H3zM0 3h1v1H0zM6 3h1v1H6zM3 6h1v1H3zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5zM2 2h3v3H2z"/></svg>';
 const sword='<svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="#ecca88"><path d="M5 0h2v1H5zM4 1h2v1H4zM3 2h2v1H3zM2 3h2v1H2zM1 3h1v3H1zM0 5h1v2H0zM2 5h1v1H2z"/></svg>';
-function play(name,v){C.textContent=name;V.poster=P+v+'_p.jpg';V.src=P+v+'.mp4';V.play().catch(()=>{})}
+function play(name,v){C.textContent=name;V.poster=P+v+'_p.jpg';PP.play(V,P+v+'.mp4')}
 function row(html,on,fn){const li=document.createElement('li');li.innerHTML=html;if(fn)li.onclick=()=>{[...K.children].forEach(e=>e.classList.remove('on'));li.classList.add('on');fn()};else li.className='pv';K.appendChild(li);return li}
 function pick(c,btn){cur=c;[...L.children].forEach(b=>b.classList.toggle('on',b===btn));btn.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
  $('.port img').src=P+c.k+'_idle2.webp';$('.dhead h3').textContent=c.n[lang];$('.dhead p').textContent=c.i[lang];K.innerHTML='';
@@ -424,11 +466,11 @@ document.querySelectorAll('.dtabs button').forEach(b=>b.onclick=()=>{if(!D)retur
 new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fetch(P+'dex.json?v=2').then(r=>r.json()).then(j=>{D=j;list()})},{rootMargin:'600px'}).observe($('.dex'))})();
 </script>
 <script>
-// 第一屏的預覽影片：看得到才播、靜音循環；省流量模式、減少動態、或瀏覽器不給自動播放，就留封面加播放鈕
-(()=>{const B=document.querySelector('.pvb'),V=B.querySelector('video'),C=navigator.connection||{},off=C.saveData||matchMedia('(prefers-reduced-motion: reduce)').matches;let see=false,box=false,k='';V.muted=true;
-const go=()=>{if(off||box||!see){V.pause();return}const q=(document.documentElement.lang==='en'?'en':'zh')+(innerWidth<760?'m':'');if(q!==k){k=q;V.src=V.dataset[q]}V.play().then(()=>B.classList.remove('np')).catch(()=>{if(V.paused)B.classList.add('np')})};
-if(off)B.classList.add('np');new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting;go()},{threshold:.15}).observe(B);
-addEventListener('pp-lang',()=>{if(k)go()});addEventListener('pp-film',()=>{box=true;go()});addEventListener('pp-film-end',()=>{box=false;go()});addEventListener('pointerup',()=>{if(B.classList.contains('np')&&!off)go()},{passive:true})})();
+// 第一屏的預覽影片：看得到才播、靜音循環；只有省流量模式才留封面加播放鈕（播放方式見 PP）
+(()=>{const B=document.querySelector('.pvb'),V=B.querySelector('video'),sv=!!(navigator.connection||{}).saveData;let see=false,box=false,k='';
+const go=()=>{if(sv||box||!see){PP.pause(V);return}k=(document.documentElement.lang==='en'?'en':'zh')+(innerWidth<760?'m':'');PP.play(V,V.dataset[k]).then(ok=>{if(ok!==null)B.classList.toggle('np',!ok)})};
+V.addEventListener('playing',()=>B.classList.remove('np'));if(sv)B.classList.add('np');new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting;go()},{threshold:.15}).observe(B);
+addEventListener('pp-lang',()=>{if(k)go()});addEventListener('pp-film',()=>{box=true;go()});addEventListener('pp-film-end',()=>{box=false;go()})})();
 // 觀看預覽：彈出播放器（影片做好後換成影片）
 (()=>{const L=document.querySelector('.lb'),V=L.querySelector('video'),x=()=>{L.hidden=true;V.pause()};document.querySelector('.pvb').onclick=()=>{L.hidden=false;V.currentTime=0;V.play().catch(()=>{})};L.onclick=e=>{if(e.target===L||e.target.closest('.lbx'))x()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!L.hidden)x()})})();
 </script>
