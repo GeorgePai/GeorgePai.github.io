@@ -12,18 +12,6 @@
    "path": "/AlphaPotato/",
    "icon": "games/alphapotato/icon-512.png",
    "online": "https://ap-rank.alphapotato.workers.dev/online",
-   "media": {
-    "poster": "/games/alphapotato/poster-v5.jpg",
-    "mp4": "/games/alphapotato/highlight-v7.mp4",
-    "webm": "/games/alphapotato/highlight-v7.webm",
-    "posters": "/games/alphapotato/poster-v5s.jpg",
-    "mp4s": "/games/alphapotato/highlight-v7s.mp4",
-    "webms": "/games/alphapotato/highlight-v7s.webm",
-    "mp4_en": "/games/alphapotato/highlight-v7en.mp4",
-    "webm_en": "/games/alphapotato/highlight-v7en.webm",
-    "mp4s_en": "/games/alphapotato/highlight-v7ens.mp4",
-    "webms_en": "/games/alphapotato/highlight-v7ens.webm"
-   },
    "badge": "開發初期",
    "badge_en": "Early Access",
    "rating": {
