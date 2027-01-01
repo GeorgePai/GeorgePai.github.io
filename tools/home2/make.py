@@ -12,7 +12,7 @@ head=f'''<meta charset="utf-8">
 {lang}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Potato Pai</title>
-<meta name="description" content="Alpha Potato：回合制RPG × 探索冒險。超豐富的角色種類，打造你的 Alpha 戰隊。" data-en="Alpha Potato: a turn-based RPG of exploration. So many characters. Build your own Alpha squad.">
+<meta name="description" content="Alpha Potato：回合制RPG × 探索冒險。超豐富的角色種類，打造你的 Alpha 戰隊。" data-en="Alpha Potato: a turn-based RPG of exploration. Build your Alpha squad from a huge cast of characters.">
 <meta name="theme-color" content="#0d0b14">
 <meta property="og:title" content="Potato Pai">
 <meta property="og:image" content="https://potatopai.com/AlphaPotato/share.jpg">
@@ -29,12 +29,6 @@ i=s.index('<style>'); s='<!doctype html>\n<html lang="zh-Hant">\n<head>\n'+head+
 css='''
 html[lang="en"] [data-l="zh"],html:not([lang="en"]) [data-l="en"]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tools{display:flex;align-items:center;gap:8px}
-.lang button{position:relative;height:28px;padding:0 10px;border:0;background:none;font:inherit;font-size:12px;line-height:1;color:var(--dim);cursor:pointer}
-.lang button::after,.snd::after{content:"";position:absolute;inset:-8px 0}
-.lang button[aria-pressed="true"]{background:var(--g3);color:#2a160a}
-.snd{position:relative;flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:2px solid rgba(201,162,90,.7);background:rgba(27,24,40,.7);color:var(--dim);cursor:pointer}
-.snd svg{width:18px;height:18px}.snd .on,.snd[aria-pressed="true"] .off{display:none}.snd[aria-pressed="true"] .on{display:block}.snd[aria-pressed="true"]{color:var(--g3)}
 :focus-visible{outline:2px solid var(--g3);outline-offset:2px}
 html[lang="en"] .tag{white-space:normal;text-wrap:balance}html[lang="en"] .tag .nb{white-space:nowrap}
 .foot{padding:28px 20px calc(36px + env(safe-area-inset-bottom));gap:20px}
@@ -53,11 +47,10 @@ html[lang="en"] .tag{white-space:normal;text-wrap:balance}html[lang="en"] .tag .
 .dhead .ph{margin:6px 0 0;width:auto;text-align:left;text-wrap:wrap}
 '''
 s=s.replace('</style>',css+'</style>',1)
-snd=re.search(r'<button class="snd".*?</button>',hb,re.S).group(0)
-sub('<span class="lang"><span class="on">中文</span><span>EN</span></span>',f'<span class="tools">{snd}<span class="lang" role="group" aria-label="語言 Language"><button type="button" data-set="zh">中文</button><button type="button" data-set="en">EN</button></span></span>')
+sub('<span class="lang"><span class="on">中文</span><span>EN</span></span>',f'<span class="tools"><span class="lang" role="group" aria-label="語言 Language"><button type="button" data-set="zh">中文</button><button type="button" data-set="en">EN</button></span></span>')
 # ---- 第一屏 ----
 GO='href="#"'; game='data-game href="/AlphaPotato/"' if live else 'data-game href="https://potatopai.com/AlphaPotato/"'
-sub('超豐富的角色種類，打造你的 <i>Alpha</i> 戰隊',L('超豐富的角色種類，打造你的 <i>Alpha</i> 戰隊','<span class="nb">So many characters.</span> <span class="nb">Build your own <i>Alpha</i> squad.</span>'))
+sub('超豐富的角色種類，打造你的 <i>Alpha</i> 戰隊',L('超豐富的角色種類，打造你的 <i>Alpha</i> 戰隊','<span class="nb">Build your <i>Alpha</i> squad</span> <span class="nb">from a huge cast of characters</span>'))
 sub('<li><span>回合制RPG</span></li><li><span>探索冒險</span></li>',f'<li><span>{L("回合制RPG","Turn-Based RPG")}</span></li><li><span>{L("探索冒險","Exploration")}</span></li>')
 s=s.replace('<a class="btn" href="#">',f'<a class="btn" {game}>').replace('</svg>開始玩</a>','</svg>'+L('開始玩','Play')+'</a>').replace('</i>觀看預覽</button>','</i>'+L('觀看預覽','Watch Preview')+'</button>')
 # ---- 特色 ----
@@ -80,7 +73,7 @@ if 'H_home' in EN and 'm_home' in EN: s=re.sub(r'<img src="a/f/([Hm])_home\.jpg"
 sub('data-t="h">英雄<','data-t="h">'+L('英雄','Heroes')+'<'); sub('data-t="m">小兵<','data-t="m">'+L('小兵','Minions')+'<')
 sub("P='a/dex/',lang=0;","P='a/dex/';let lang=document.documentElement.lang==='en'?1:0;"); sub('<b>特性</b>',"<b>${['特性','Trait'][lang]}</b>"); sub('<b>能力</b>',"<b>${['能力','Ability'][lang]}</b>")
 sub("btn.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});","if(btn.offsetParent)L.scrollTo({left:btn.offsetLeft+btn.offsetWidth/2-L.clientWidth/2,behavior:'smooth'});")
-sub("new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fetch(P+'dex.json')","addEventListener('pp-lang',()=>{lang=document.documentElement.lang==='en'?1:0;if(D){[...L.children].forEach((b,i)=>b.firstChild.alt=D[tab][i].n[lang]);const i=D[tab].indexOf(cur);pick(cur,L.children[i<0?0:i])}});\nnew IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fetch(P+'dex.json')")
+sub("new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fetch(P+'dex.json?v=2')","addEventListener('pp-lang',()=>{lang=document.documentElement.lang==='en'?1:0;if(D){[...L.children].forEach((b,i)=>b.firstChild.alt=D[tab][i].n[lang]);const i=D[tab].indexOf(cur);pick(cur,L.children[i<0?0:i])}});\nnew IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fetch(P+'dex.json?v=2')")
 # ---- 頁尾 ----
 fl=re.search(r'<nav class="fl".*?</nav>',hb,re.S).group(0); fl=fl.replace(' aria-labelledby="flH"',' aria-label="追蹤我們" data-aria-en="Follow us"').replace('<span class="fl-i">','<i>').replace('"></span><span>','"></i><span>').replace('/assets/',AS)
 r=g['rating']; dot='<span aria-hidden="true">·</span>'
@@ -103,11 +96,6 @@ sub('<video src="a/preview.mp4" poster="a/preview.jpg"',f'<video data-zh="a/prev
 sub("document.querySelector('.pvb').onclick=()=>{L.hidden=false;V.currentTime=0;V.play().catch(()=>{})}","document.querySelector('.pvb').onclick=()=>{const k=document.documentElement.lang==='en'?'en':'zh';if(V.dataset.k!==k){V.dataset.k=k;V.poster=V.dataset['p'+k];V.src=V.dataset[k]}else V.currentTime=0;L.hidden=false;dispatchEvent(new Event('pp-film'));V.play().catch(()=>{})}")
 sub("x=()=>{L.hidden=true;V.pause()}","x=()=>{L.hidden=true;V.pause();dispatchEvent(new Event('pp-film-end'))}")
 # ---- 共用程式：語言、公告到期、在線／瀏覽、背景音樂 ----
-bgm=hb[hb.index('(() => {\n  const SRC = "/assets/bgm/afternoon.mp3?v=2"'):]; bgm=bgm[:bgm.index('\n})();')+6]
-bgm=bgm.replace('closest("[data-snd]")) return; start(); };','closest("[data-snd],.pvb,a")) return; start(); };').replace('  paint();\n})();','''  // 看預覽影片的時候先停，關掉再接著播
-  let film = false; addEventListener("pp-film", () => { film = playing; if (playing) stop(); arm(false); }); addEventListener("pp-film-end", () => { if (film) start(); else if (want) arm(true); });
-  paint();
-})();''')
 js='''<script>
 // 語言：只改 <html lang>，文字靠 CSS 切換；進遊戲的連結帶同一個語言
 (()=>{const H=document.documentElement,Q=q=>document.querySelectorAll(q),D=document.querySelector('meta[name="description"]'),zh=D.content;
@@ -124,13 +112,13 @@ const n=document.getElementById('notice');if(n&&Date.now()>Date.parse(n.dataset.
 @@VIEWS@@
 const on=async()=>{if(document.hidden)return;try{const j=await J('/online',{cache:'no-store'});if(j.ok&&Number.isFinite(+j.n))show('on',j.n)}catch(e){}};on();setInterval(on,30000)})();
 </script>
-''' if live else '')+'<script>\n// 網站背景音樂「落葉午後」：第一次點畫面淡入；右上角喇叭可以關（記住選擇）\n'+bgm+'\n</script>\n'
+''' if live else '')
 v=hb[hb.index('async function views(){'):]; v=v[:v.index('\n}')+2]
 js=js.replace('@@VIEWS@@',(v.rstrip()+'\nviews();').replace('getJSON(','J(').replace('STATS_URL',"'/views'").replace('wait(','W(')); js=re.sub(r'\$\("#views"\)\.textContent = .*?\$\("#vwDot"\)\.hidden = false;',"show('vw',j.views);",js)
 s=s.replace('<canvas id="motes"></canvas>',js+'<canvas id="motes"></canvas>',1)
 # ---- 路徑、檔案 ----
 s=re.sub(r'url\(a/cubic11\.woff2\) format\("woff2"\)',f'url({AS}cubic11.woff2) format("woff2");font-display:swap',s); s=s.replace('/assets/bgm/',AS+'bgm/')
-used=set(re.findall(r'a/((?:f|b)/[\w.-]+|[\w.-]+\.(?:jpg|png|mp4))',s)); s=re.sub(r'(["\'(=,\s])a/',lambda m:m[1]+A,s)
+used=set(re.findall(r'a/((?:f|b)/[\w.-]+|[\w.-]+\.(?:jpg|png|mp4|webp))',s)); s=re.sub(r'(["\'(=,\s])a/',lambda m:m[1]+A,s)
 open(f'{out}/index.html','w').write(s)
 dst=out+(A if live else '/'+A); os.makedirs(dst+'f',exist_ok=True); os.makedirs(dst+'b',exist_ok=True)
 for f in sorted(used):
@@ -138,19 +126,19 @@ for f in sorted(used):
     assert os.path.exists(src),src; shutil.copy(src,dst+f)
 shutil.copytree(P+'a/dex',dst+'dex',dirs_exist_ok=True)
 if not live:
-    for f in ('cubic11.woff2','icon-32.png','icon-192.png','icon-180.png','rating-6plus.png','bgm/afternoon.mp3','social/youtube.svg','social/instagram.png','social/threads.svg','social/tiktok.png','social/facebook.svg'): os.makedirs(os.path.dirname(f'{out}/assets/{f}'),exist_ok=True); shutil.copy(R+'assets/'+f,f'{out}/assets/{f}')
+    for f in ('cubic11.woff2','icon-32.png','icon-192.png','icon-180.png','rating-6plus.png','social/youtube.svg','social/instagram.png','social/threads.svg','social/tiktok.png','social/facebook.svg'): os.makedirs(os.path.dirname(f'{out}/assets/{f}'),exist_ok=True); shutil.copy(R+'assets/'+f,f'{out}/assets/{f}')
 print('完成',len(s),sorted(used)); print('沒換到的',re.findall(r'.{30}@@.{30}',s)[:3], re.findall(r'["\'(]a/[\w/.-]+',s)[:5])
 if not live:   # 私人預覽頁一次只能放 256 個檔案：角色的小圖包成一包，動畫一個角色一包
     import base64,glob
     dx=dst+'dex/'; D=json.load(open(dx+'dex.json')); b=lambda f:base64.b64encode(open(dx+f,'rb').read()).decode()
-    T={f:('data:image/'+{'jpg':'jpeg'}.get(f.rsplit('.',1)[1],f.rsplit('.',1)[1])+';base64,'+b(f)) for f in sorted(os.listdir(dx)) if f.endswith(('_t.jpg','_idle.webp','.png'))}
+    T={f:('data:image/'+{'jpg':'jpeg'}.get(f.rsplit('.',1)[1],f.rsplit('.',1)[1])+';base64,'+b(f)) for f in sorted(os.listdir(dx)) if f.endswith(('_f.webp','_idle2.webp','.png'))}
     pk=out+'/h/x/'; os.makedirs(pk,exist_ok=True); json.dump({'d':D,'t':T},open(pk+'base.json','w'),ensure_ascii=False)
     for c in D['h']+D['m']:
-        vs=[q['v'] for q in c['sk']] if c.get('sk') else [c['v']]; json.dump({v:['data:image/jpeg;base64,'+b(v+'_p.jpg'),'data:video/mp4;base64,'+b(v+'.mp4')] for v in vs},open(pk+c['k']+'.json','w'))
+        vs=[q[z] for q in (c.get('sk') or [c]) for z in ('v','ve') if q.get(z)]; json.dump({v:['data:image/jpeg;base64,'+b(v+'_p.jpg'),'data:video/mp4;base64,'+b(v+'.mp4')] for v in vs},open(pk+c['k']+'.json','w'))
     shutil.rmtree(dx)
     def r1(a,b_):
         global s; assert a in s,a; s=s.replace(a,b_)
     r1("V.poster=P+v+'_p.jpg';V.src=P+v+'.mp4';V.play().catch(()=>{})","const c=cur;(Q[c.k]=Q[c.k]||fetch('h/x/'+c.k+'.json').then(r=>r.json())).then(j=>{if(c!==cur)return;V.poster=j[v][0];V.src=j[v][1];V.play().catch(()=>{})})")
-    r1("fetch(P+'dex.json').then(r=>r.json()).then(j=>{D=j;list()})","fetch('h/x/base.json').then(r=>r.json()).then(j=>{I=j.t;D=j.d;list()})")
-    r1("let D=null,tab='h',cur=null;","let D=null,tab='h',cur=null,I={};const Q={};"); r1("$('.port img').src=P+c.k+'_idle.webp'","$('.port img').src=I[c.k+'_idle.webp']"); r1('<img src="${P+sk.ic}"','<img src="${I[sk.ic]}"'); r1('<img src="${P+c.k}_t.jpg"','<img src="${I[c.k+\'_t.jpg\']}"')
+    r1("fetch(P+'dex.json?v=2').then(r=>r.json()).then(j=>{D=j;list()})","fetch('h/x/base.json').then(r=>r.json()).then(j=>{I=j.t;D=j.d;list()})")
+    r1("let D=null,tab='h',cur=null;","let D=null,tab='h',cur=null,I={};const Q={};"); r1("$('.port img').src=P+c.k+'_idle2.webp'","$('.port img').src=I[c.k+'_idle2.webp']"); r1('<img src="${P+sk.ic}"','<img src="${I[sk.ic]}"'); r1('<img src="${P+c.k}_f.webp"','<img src="${I[c.k+\'_f.webp\']}"')
     open(f'{out}/index.html','w').write(s)
