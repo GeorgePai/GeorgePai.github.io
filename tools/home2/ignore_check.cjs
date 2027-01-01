@@ -1,0 +1,3 @@
+const ig=require('ignore')().add(require('fs').readFileSync(process.cwd()+'/.assetsignore','utf8'));const old=require('ignore')().add('AlphaPotato');
+const f=require('child_process').execSync('git ls-files -z',{maxBuffer:1e8}).toString().split('\0').filter(Boolean);
+console.log('舊規則擋掉',f.filter(x=>old.ignores(x)).length,'個');const pub=f.filter(x=>!ig.ignores(x));console.log('現在公開',pub.length,'個；games',pub.filter(x=>x.startsWith('games/')).length,'；不該公開的',pub.filter(x=>/^(tools|stats|AlphaPotato|HANDOFF|wrangler|\.assets)/.test(x)));console.log([...new Set(pub.map(x=>x.split('/')[0]))].join(' '))
