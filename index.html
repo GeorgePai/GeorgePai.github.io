@@ -306,10 +306,8 @@ html[lang="en"] [data-l="zh"],html:not([lang="en"]) [data-l="en"]{display:none!i
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tools{display:flex;align-items:center;gap:8px}
 .lang button{position:relative;height:28px;padding:0 10px;border:0;background:none;font:inherit;font-size:12px;line-height:1;color:var(--dim);cursor:pointer}
-.lang button::after,.snd::after{content:"";position:absolute;inset:-8px 0}
+.lang button::after{content:"";position:absolute;inset:-8px 0}
 .lang button[aria-pressed="true"]{background:var(--g3);color:#2a160a}
-.snd{position:relative;flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:2px solid rgba(201,162,90,.7);background:rgba(27,24,40,.7);color:var(--dim);cursor:pointer}
-.snd svg{width:18px;height:18px}.snd .on,.snd[aria-pressed="true"] .off{display:none}.snd[aria-pressed="true"] .on{display:block}.snd[aria-pressed="true"]{color:var(--g3)}
 :focus-visible{outline:2px solid var(--g3);outline-offset:2px}
 html[lang="en"] .tag{white-space:normal;text-wrap:balance}html[lang="en"] .tag .nb{white-space:nowrap}
 .foot{padding:28px 20px calc(36px + env(safe-area-inset-bottom));gap:20px}
@@ -329,7 +327,7 @@ html[lang="en"] .tag{white-space:normal;text-wrap:balance}html[lang="en"] .tag .
 </style>
 </head>
 <body>
-<header class="top"><span class="brand"><b>POTATO PAI</b></span><span class="tools"><button class="snd" type="button" data-snd aria-pressed="false" aria-label="背景音樂" data-aria-en="Background music"><svg class="on" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 3h2v3H0zM2 2h1v5H2zM3 1h1v7H3zM6 3h1v3H6zM7 1h1v1H7zM8 2h1v5H8zM7 7h1v1H7z"/></svg><svg class="off" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 3h2v3H0zM2 2h1v5H2zM3 1h1v7H3zM5 3h1v1H5zM7 3h1v1H7zM6 4h1v1H6zM5 5h1v1H5zM7 5h1v1H7z"/></svg></button><span class="lang" role="group" aria-label="語言 Language"><button type="button" data-set="zh">中文</button><button type="button" data-set="en">EN</button></span></span></header>
+<header class="top"><span class="brand"><b>POTATO PAI</b></span><span class="tools"><span class="lang" role="group" aria-label="語言 Language"><button type="button" data-set="zh">中文</button><button type="button" data-set="en">EN</button></span></span></header>
 
 <section class="hero">
   <picture><source media="(min-width:700px)" srcset="/games/alphapotato/home/h_5.6.jpg"><img src="/games/alphapotato/home/v_5.6.jpg" alt=""></picture>
@@ -443,42 +441,6 @@ async function views(){
 }
 views();
 const on=async()=>{if(document.hidden)return;try{const j=await J('/online',{cache:'no-store'});if(j.ok&&Number.isFinite(+j.n))show('on',j.n)}catch(e){}};on();setInterval(on,30000)})();
-</script>
-<script>
-// 網站背景音樂「落葉午後」：第一次點畫面淡入；右上角喇叭可以關（記住選擇）
-(() => {
-  const SRC = "/assets/bgm/afternoon.mp3?v=2", VOL = .5;
-  let want = true; try { want = localStorage.getItem("pp_bgm") !== "0"; } catch (e) {}
-  let a = null, playing = false, hidPause = false, ft = null;
-  const paint = () => document.querySelectorAll("[data-snd]").forEach(b => b.setAttribute("aria-pressed", String(playing)));
-  const el = () => { if (!a) { a = new Audio(SRC); a.loop = true; a.preload = "auto"; try { a.volume = 0; } catch (e) {} } return a; };
-  const fade = (to, ms, done) => { clearInterval(ft); const x = el(), from = x.volume, t0 = performance.now();
-    ft = setInterval(() => { const u = Math.min(1, (performance.now() - t0) / ms); try { x.volume = from + (to - from) * u; } catch (e) {} if (u >= 1) { clearInterval(ft); if (done) done(); } }, 50); };
-  const EV = ["pointerdown", "touchend", "keydown"];
-  const onGesture = e => { if (e.target && e.target.closest && e.target.closest("[data-snd],.pvb,a")) return; start(); };
-  const arm = on => EV.forEach(t => on ? addEventListener(t, onGesture, {capture: true, passive: true}) : removeEventListener(t, onGesture, {capture: true}));
-  function start(){
-    if (!want || playing) return;
-    const x = el(); playing = true; paint();
-    x.play().then(() => { arm(false); fade(VOL, 2500); }).catch(() => { playing = false; paint(); });
-  }
-  function stop(){ if (!a) return; playing = false; paint(); fade(0, 400, () => { if (!playing) a.pause(); }); }
-  addEventListener("scroll", function first(){ removeEventListener("scroll", first); start(); }, {passive: true});
-  arm(true);
-  document.addEventListener("click", e => {
-    const b = e.target.closest("[data-snd]"); if (!b) return;
-    want = !playing; try { localStorage.setItem("pp_bgm", want ? "1" : "0"); } catch (err) {}
-    want ? start() : stop();
-  });
-  document.addEventListener("visibilitychange", () => {
-    if (!a) return;
-    if (document.hidden) { if (playing && !a.paused) { hidPause = true; a.pause(); } }
-    else if (hidPause) { hidPause = false; if (playing) a.play().catch(() => {}); }
-  });
-  // 看預覽影片的時候先停，關掉再接著播
-  let film = false; addEventListener("pp-film", () => { film = playing; if (playing) stop(); arm(false); }); addEventListener("pp-film-end", () => { if (film) start(); else if (want) arm(true); });
-  paint();
-})();
 </script>
 <canvas id="motes"></canvas>
 <script>
