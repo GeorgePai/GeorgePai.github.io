@@ -1,10 +1,10 @@
 .git
 .github
-stats
+/stats
 wrangler.toml
 .assetsignore
 HANDOFF.md
 node_modules
 .wrangler
-tools
-AlphaPotato
+/tools
+/AlphaPotato
