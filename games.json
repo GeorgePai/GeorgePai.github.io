@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-02",
  "games": [
   {
    "id": "alphapotato",
    "name": "Alpha Potato",
    "tag": "組出你的戰隊，找到你的 Alpha",
    "desc": "探索世界，挑戰天王，加入公會",
-   "version": "V1.0.0",
-   "date": "12/31",
-   "built": "2026-12-31T12:35:04+0800",
+   "version": "V1.0.3",
+   "date": "1/2",
+   "built": "2027-01-02T17:38:21+0800",
    "path": "/AlphaPotato/",
    "icon": "games/alphapotato/icon-512.png",
    "online": "https://ap-rank.alphapotato.workers.dev/online",
@@ -36,7 +36,13 @@
    "note": "遊戲還在開發初期，可能會有一些 bug，\n請多多包涵！有問題或建議，\n歡迎在遊戲裡的「反饋」告訴我們。",
    "note_en": "Alpha Potato is in early development, so you may run into bugs. Thanks for bearing with us! Tell us about any problems or ideas via Feedback in the game.",
    "tag_en": "Build your squad. Find your Alpha.",
-   "desc_en": "Explore the world. Fight the Four Kings. Join a guild."
+   "desc_en": "Explore the world. Fight the Four Kings. Join a guild.",
+   "notes": [
+    "角色的英文介紹重寫過，標題的小瑕疵修好了。"
+   ],
+   "notes_en": [
+    "Rewrote the English character descriptions and fixed a small flaw in the title."
+   ]
   }
  ]
 }
